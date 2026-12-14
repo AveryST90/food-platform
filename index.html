@@ -315,7 +315,7 @@ const PATHS={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><pa
   ${a.length?`<div><p class="small muted" style="margin-bottom:6px">Drepturile tale \xEEn administrare</p><div class="chips">${a.map(s=>`<span class="tag">${PERM_L[s]}</span>`).join("")}</div></div>`:""}</div>
  <div class="card panel"><h3>${monetOn()?"Abonament":"Acces"}</h3>${n}</div>
  ${typeof myBodyPanel=="function"?myBodyPanel():""}
- <div class="card panel wide setlink"><span class="grow"><b>${I("settings")} Set\u0103ri</b><br><span class="small muted">Familie, date de s\u0103n\u0103tate, notific\u0103ri, aspect, limb\u0103, parol\u0103, meniul t\u0103u \u0219i datele tale.</span></span><button class="btn" onclick="go('setari')">Deschide set\u0103rile ${I("arrow")}</button></div></div>`},PAGES.setari=function(){const e=ME(),t=(a,i,n,s)=>s&&s.trim()?`<section class="setsec" id="set-${a}"><h2 class="seth">${I(n)}${i}</h2><div class="panels">${s}</div></section>`:"";return pagehead("Set\u0103ri","Familia, s\u0103n\u0103tatea, notific\u0103rile, aspectul \u0219i securitatea contului.",`<button class="btn" onclick="go('cont')">${I("user")}Contul meu</button>`)+`<nav class="settoc" aria-label="Sec\u021Biuni">${[["fam","Familie"],["san","S\u0103n\u0103tate"],["ai","Func\u021Bii cu AI"],...(typeof appCan=="function"&&appCan("health")?[["hk","Apple Health"]]:[]),["not","Notific\u0103ri"],["asp","Aspect \u0219i limb\u0103"],["meniu","Meniul meu"],["sec","Securitate \u0219i date"]].map(([a,i])=>`<a href="#set-${a}" onclick="event.preventDefault();const e=document.getElementById('set-${a}');e&&e.scrollIntoView({behavior:'smooth'})">${i}</a>`).join("")}</nav>`+t("fam","Familie \u0219i frigider comun","users",famPanel(e))+t("san","Date de s\u0103n\u0103tate","leaf",typeof healthPanel=="function"?healthPanel():"")+t("ai","Func\u021Bii cu AI","spark",typeof aiPanel=="function"?aiPanel():"")+t("hk","Apple Health","leaf",typeof appHealthPanel=="function"?appHealthPanel():"")+t("not","Notific\u0103ri","bell",(typeof weeklyPanel=="function"?weeklyPanel():"")+(typeof pushPanel=="function"?pushPanel():"")+(typeof notifyPanel=="function"?notifyPanel():""))+t("asp","Aspect \u0219i limb\u0103","palette",(typeof themePanel=="function"?themePanel():"")+(typeof langPanel=="function"?langPanel():""))+t("meniu","Meniul meu","more",typeof myMenuPanel=="function"?myMenuPanel():"")+t("sec","Securitate \u0219i date","shield",`
+ <div class="card panel wide setlink"><span class="grow"><b>${I("settings")} Set\u0103ri</b><br><span class="small muted">Familie, date de s\u0103n\u0103tate, notific\u0103ri, aspect, limb\u0103, parol\u0103, meniul t\u0103u \u0219i datele tale.</span></span><button class="btn" onclick="go('setari')">Deschide set\u0103rile ${I("arrow")}</button></div></div>`},PAGES.setari=function(){const e=ME(),t=(a,i,n,s)=>s&&s.trim()?`<section class="setsec" id="set-${a}"><h2 class="seth">${I(n)}${i}</h2><div class="panels">${s}</div></section>`:"";return pagehead("Set\u0103ri","Familia, s\u0103n\u0103tatea, notific\u0103rile, aspectul \u0219i securitatea contului.",`<button class="btn" onclick="go('cont')">${I("user")}Contul meu</button>`)+`<nav class="settoc" aria-label="Sec\u021Biuni">${[["fam","Familie"],["san","S\u0103n\u0103tate"],["ai","Func\u021Bii cu AI"],...(typeof appCan=="function"&&appCan("health")?[["hk","Apple Health"]]:[]),["dieta","Diet\u0103 \u0219i post"],["not","Notific\u0103ri"],["asp","Aspect \u0219i limb\u0103"],["meniu","Meniul meu"],["sec","Securitate \u0219i date"]].map(([a,i])=>`<a href="#set-${a}" onclick="event.preventDefault();const e=document.getElementById('set-${a}');e&&e.scrollIntoView({behavior:'smooth'})">${i}</a>`).join("")}</nav>`+t("fam","Familie \u0219i frigider comun","users",famPanel(e))+t("san","Date de s\u0103n\u0103tate","leaf",typeof healthPanel=="function"?healthPanel():"")+t("ai","Func\u021Bii cu AI","spark",typeof aiPanel=="function"?aiPanel():"")+t("hk","Apple Health","leaf",typeof appHealthPanel=="function"?appHealthPanel():"")+t("dieta","Diet\u0103 \u0219i post","leaf",typeof mpPrefsPanel=="function"?mpPrefsPanel():"")+t("not","Notific\u0103ri","bell",(typeof weeklyPanel=="function"?weeklyPanel():"")+(typeof pushPanel=="function"?pushPanel():"")+(typeof notifyPanel=="function"?notifyPanel():""))+t("asp","Aspect \u0219i limb\u0103","palette",(typeof themePanel=="function"?themePanel():"")+(typeof langPanel=="function"?langPanel():""))+t("meniu","Meniul meu","more",typeof myMenuPanel=="function"?myMenuPanel():"")+t("sec","Securitate \u0219i date","shield",`
  <div class="card panel"><h3>Schimb\u0103 parola</h3><form onsubmit="doChangePw(event)" class="stack" novalidate>
   <label class="lbl">Parola actual\u0103<input id="cp0" class="field" type="password" autocomplete="current-password"></label>
   <label class="lbl">Parola nou\u0103<input id="cp1" class="field" type="password" autocomplete="new-password"><small class="muted">${PW_HINT}</small></label>
@@ -840,7 +840,7 @@ Stretching 5 min">${esc(i&&i.plan||"")}</textarea></label>${typeof wtBar=="funct
   <div class="rowacts"><button class="btn primary" id="rbtn">Salveaz\u0103 parola</button></div></form></div>`,1,"#rp1")}async function resetGo(){const e=$("rp1").value,t=$("rp2").value,a=$("rerr");a.textContent="";{const n=pwProblem(e,1);if(n)return a.textContent=n}if(e!==t)return a.textContent="Parolele nu coincid.";$("rbtn").disabled=!0;const i=await srvAuth("/auth/reset",{token:RESET_TOKEN,password:e});if($("rbtn").disabled=!1,i.err)return a.textContent=i.err;RESET_TOKEN=null,closeModal(),draw(),toast("Parola a fost schimbat\u0103. E\u0219ti \xEEn cont.")}async function resetLinkUI(e){const t=acct(e);if(!t)return;const a=await api("/admin/users/"+encodeURIComponent(e)+"/reset-link",{method:"POST"});if(!a.ok)return toast(a.data&&a.data.error||"Nu am putut genera linkul.");openModal(`<div class="sheet-b"><div style="padding-right:36px"><p class="eyebrow">${I("key")} Resetare parol\u0103</p><h2 style="font-size:22px">${esc(t.name)}</h2>
   <p class="muted small">Trimite-i acest link (valabil o or\u0103, o singur\u0103 folosire). Cu el \xEE\u0219i alege singur o parol\u0103 nou\u0103; tu nu o vezi.</p></div>
   <textarea id="rlink" class="field mono" rows="3" readonly>${esc(a.data.link)}</textarea>
-  <div class="rowacts"><button class="btn primary" onclick="copyTxt('rlink')">${I("copy")}Copiaz\u0103</button>${navigator.share?`<button class="btn" onclick="navigator.share({text:$('rlink').value}).catch(()=>{})">${I("share")}Trimite</button>`:""}<button class="btn" onclick="closeModal()">Gata</button></div></div>`,1)}function openLegal(e){LEGAL_TAB=e,closeModal(),go("legal")}PAGES.legal=function(){const e=esc(txt("legalCompany")),t=esc(txt("legalEmail")),a=esc(S.theme.brand||"Try To Be FIT"),i="26.11.2026",n=c=>`<p>${c}</p>`,s=c=>`<h2>${c}</h2>`,l=c=>`<ul>${c.map(u=>`<li>${u}</li>`).join("")}</ul>`,r=s("Cine suntem")+n(`${a} este administrat de ${e}. Pentru orice \xEEntrebare despre datele tale scrie-ne la ${t}.`)+s("Ce date colect\u0103m")+l(["<b>Contul:</b> numele, emailul, parola (stocat\u0103 doar criptat), rolul \u0219i abonamentul.","<b>Ce adaugi tu:</b> frigiderul, listele de cump\u0103r\u0103turi, planificatorul, favoritele, cheltuielile, bonurile scanate, greutatea \u0219i jurnalul alimentar, alergiile, poza de profil, galeria \u0219i, pentru antrenorii Pro, pozele diplomelor.","<b>Mesajele private</b> dintre utilizatori, vizibile doar celor doi participan\u021Bi.","<b>Date tehnice:</b> adresa IP \u0219i browserul, pentru securitate (blocarea \xEEncerc\u0103rilor de spargere a contului), \u0219i rapoartele de eroare (ce nu a mers, pe ce pagin\u0103), ca s\u0103 repar\u0103m problemele."])+s("Datele despre s\u0103n\u0103tate")+n("Greutatea, \xEEn\u0103l\u021Bimea, m\u0103sur\u0103torile corporale \u0219i jurnalul alimentar sunt date despre s\u0103n\u0103tate (categorie special\u0103 de date, art. 9 GDPR). Le salv\u0103m <b>doar dup\u0103 ce \xEE\u021Bi dai acordul explicit</b>, care \u021Bi se cere \xEEnainte de prima salvare. Alergiile le p\u0103str\u0103m doar ca s\u0103 ascundem re\u021Betele nepotrivite.")+l(["po\u021Bi retrage acordul oric\xE2nd din Contul meu \u2192 Date de s\u0103n\u0103tate, \u0219i po\u021Bi alege s\u0103 \u0219tergi definitiv datele salvate;","antrenorul t\u0103u vede aceste date doar c\xE2t timp e\u0219ti \xEEn grupul lui; dac\u0103 ie\u0219i din grup, accesul lui \xEEnceteaz\u0103;","retragerea acordului nu afecteaz\u0103 restul contului."])+s("Apple Health (aplica\u021Bia pentru iPhone)")+n("Dac\u0103 porne\u0219ti sincronizarea din Set\u0103ri \u2192 Apple Health, aplica\u021Bia pentru iPhone scrie \xEEn aplica\u021Bia S\u0103n\u0103tate apa, greutatea \u0219i caloriile din jurnal \u0219i cite\u0219te de acolo pa\u0219ii zilnici, pe care \xEEi salv\u0103m \xEEn contul t\u0103u, la \u201EAp\u0103 \u0219i pa\u0219i\u201D. Datele din S\u0103n\u0103tate nu le folosim pentru reclame, nu le vindem \u0219i nu le d\u0103m altor firme. Accesul \xEEl opre\u0219ti oric\xE2nd din Set\u0103ri \u2192 Apple Health sau din aplica\u021Bia S\u0103n\u0103tate (poza ta de profil \u2192 Aplica\u021Bii \u2192 TryToBeFIT).")+s("De ce le folosim")+l(["ca s\u0103 func\u021Bioneze serviciile pe care le alegi (re\u021Bete, frigider, planificare, familie, antrenor);","ca s\u0103 protej\u0103m conturile \u0219i site-ul;","ca s\u0103 gestion\u0103m abonamentele Premium."])+n("Nu vindem datele \u0219i nu le folosim pentru reclame.")+s("Cine le mai vede")+l(["membrii familiei tale, doar pentru ce alegi s\u0103 \xEEmpar\u021Bi (frigider, cheltuieli, cas\u0103 \u0219i igien\u0103);","antrenorul t\u0103u, dac\u0103 e\u0219ti \xEEn grupul lui: meniurile, greutatea \u0219i jurnalul alimentar;","furnizorii tehnici: g\u0103zduirea serverului \u0219i a bazei de date (Railway) \u0219i a site-ului (GitHub Pages);","serviciile de AI, doar pentru poza sau textul pe care le trimi\u021Bi la func\u021Biile cu AI \u0219i doar cu acordul t\u0103u (vezi mai jos);","Open Food Facts, c\xE2nd cau\u021Bi un produs dup\u0103 nume sau cod de bare (se trimite doar textul c\u0103utat);","serviciul de email (Resend), pentru emailurile de confirmare, resetare a parolei, invita\u021Bii \u0219i rezumatul s\u0103pt\u0103m\xE2nal.","Pozele publice (bannere, re\u021Bete publice) se public\u0103 pe site \u0219i pot fi v\u0103zute de oricine; pozele private (profil, galerie, diplome) r\u0103m\xE2n doar pe server."])+s("Func\u021Biile cu inteligen\u021B\u0103 artificial\u0103 (AI)")+n("Poza farfuriei din jurnalul alimentar, scanarea bonurilor \u0219i importul re\u021Betelor din text sau link folosesc servicii de inteligen\u021B\u0103 artificial\u0103 ale unor furnizori externi. Le folosim doar dac\u0103 \xEE\u021Bi dai acordul, care \u021Bi se cere \xEEnainte de prima folosire.")+l(["<b>Ce trimitem:</b> doar poza sau textul pe care \xEEl alegi tu (pentru un link, textul paginii respective). Nu trimitem numele, emailul sau alte date din contul t\u0103u.","<b>Cui:</b> furnizorul principal este Google (Gemini) sau Anthropic (Claude); c\xE2nd acesta nu r\u0103spunde, putem folosi ca rezerv\u0103 Groq, Cerebras, OpenRouter sau Mistral. Furnizorii folosi\u021Bi acum \xEEi vezi \xEEn fereastra de acord \u0219i \xEEn Set\u0103ri \u2192 Func\u021Bii cu AI.","<b>De ce:</b> ca s\u0103 recunoa\u0219tem alimentele \u0219i gramele din poz\u0103, produsele de pe bon sau ingredientele \u0219i pa\u0219ii unei re\u021Bete. Rezultatul \xEEl verifici tu \xEEnainte de salvare.","<b>C\xE2t timp:</b> pozele trimise la analiz\u0103 nu le p\u0103str\u0103m dup\u0103 ce primim rezultatul; textele importate \u0219i re\u021Betele ob\u021Binute r\u0103m\xE2n \xEEn contul t\u0103u, la \u201EImporturi recente\u201D, p\xE2n\u0103 le \u0219tergi.","<b>Retragerea acordului:</b> oric\xE2nd, din Set\u0103ri \u2192 Func\u021Bii cu AI. Dup\u0103 retragere nu mai trimitem nimic la serviciile de AI; restul func\u021Bioneaz\u0103 la fel."])+s("C\xE2t timp le p\u0103str\u0103m")+n("C\xE2t timp ai cont. C\xE2nd \xEE\u021Bi \u0219tergi contul (Contul meu \u2192 Set\u0103ri \u2192 Securitate \u0219i date \u2192 \u0218terge contul), datele tale se \u0219terg definitiv, cu excep\u021Bia celor pe care legea ne oblig\u0103 s\u0103 le p\u0103str\u0103m. Re\u021Betele publice r\u0103m\xE2n pe site f\u0103r\u0103 numele t\u0103u, iar cheltuielile comune r\u0103m\xE2n la familie. Copiile de siguran\u021B\u0103 ale bazei de date se p\u0103streaz\u0103 cel mult 30 de zile, apoi se \u0219terg automat. Rapoartele de eroare se \u0219terg dup\u0103 90 de zile.")+n(`<button type="button" class="link" onclick="openLegal('stergere')">\u0218tergerea contului: pa\u0219ii, ce se \u0219terge \u0219i ce r\u0103m\xE2ne</button>`)+s("Drepturile tale")+l(["s\u0103 \xEE\u021Bi vezi \u0219i s\u0103 \xEE\u021Bi descarci datele (Contul meu \u2192 Descarc\u0103 datele mele);","s\u0103 le corectezi sau s\u0103 le \u0219tergi;","s\u0103 ne scrii la "+t+" sau s\u0103 depui o pl\xE2ngere la autoritatea pentru protec\u021Bia datelor (\xEEn Republica Moldova: CNPDCP; \xEEn Rom\xE2nia: ANSPDCP)."])+s("Cookie-uri \u0219i stocare local\u0103")+n("Folosim stocarea local\u0103 a browserului \u0219i un singur cookie strict necesar (pentru sesiunea de autentificare), ca s\u0103 r\u0103m\xE2i conectat \u0219i s\u0103-\u021Bi p\u0103str\u0103m preferin\u021Bele. Aceste elemente nu au nevoie de acord, fiind necesare pentru func\u021Bionare. Nu folosim cookie-uri de urm\u0103rire, statistici externe sau reclame.")+s("V\xE2rsta minim\u0103")+n("Contul se poate crea de la 16 ani. Sub aceast\u0103 v\xE2rst\u0103, doar cu acordul unui p\u0103rinte, de exemplu \xEEn familia acestuia.")+s("Camera, microfonul \u0219i fotografiile")+n("\xCEn aplica\u021Bie, camera se folose\u0219te doar c\xE2nd fotografiezi un bon, o re\u021Bet\u0103 sau farfuria pentru jurnal ori scanezi un cod de bare; microfonul doar pentru comenzile vocale din modul de g\u0103tit. Pozele se trimit pe server doar c\xE2nd ape\u0219i tu pe \xEEnc\u0103rcare."),o=s("Despre serviciu")+n(`${a} te ajut\u0103 s\u0103 g\u0103se\u0219ti re\u021Bete dup\u0103 ce ai \xEEn frigider, s\u0103 \xEE\u021Bi planifici mesele, s\u0103 \xEE\u021Bi \u021Bii listele \u0219i cheltuielile. Serviciul este administrat de ${e}.`)+s("Contul t\u0103u")+l(["r\u0103spunzi de p\u0103strarea parolei;","nu folosi contul pentru con\u021Binut ilegal, jignitor sau spam (inclusiv \xEEn mesajele private);","putem suspenda sau \xEEnchide conturile care \xEEncalc\u0103 aceste reguli sau Regulile comunit\u0103\u021Bii."])+s("Regulile comunit\u0103\u021Bii")+n("Vrem ca toat\u0103 lumea s\u0103 se simt\u0103 \xEEn siguran\u021B\u0103 aici. Nu toler\u0103m con\u021Binutul ofensator \u0219i nici utilizatorii abuzivi.")+l(["este interzis con\u021Binutul ilegal, jignitor, discriminatoriu, violent sau sexual explicit, h\u0103r\u021Buirea, amenin\u021B\u0103rile \u0219i spamul: \xEEn re\u021Bete, comentarii, poze, profiluri \u0219i mesajele private;","re\u021Betele, pozele, profilurile \u0219i mesajele pot fi raportate cu butonul \u201ERaporteaz\u0103\u201D, iar din mesaje po\u021Bi bloca oric\xE2nd un utilizator;","verific\u0103m fiecare raportare \xEEn cel mult 24 de ore: \u0219tergem con\u021Binutul care \xEEncalc\u0103 regulile \u0219i suspend\u0103m sau \xEEnchidem contul celui care l-a publicat;","re\u021Betele trimise de utilizatori devin publice doar dup\u0103 aprobarea unui moderator;","ne po\u021Bi scrie oric\xE2nd despre un con\u021Binut sau un utilizator, la adresa de la Contact."])+s("Abonamentele Premium")+n("Func\u021Biile fiec\u0103rui pachet sunt cele descrise la activarea lui. Abonamentul este valabil pentru perioada aleas\u0103; zilele noi se adaug\u0103 la cele r\u0103mase. Pachetele oferite de administrator pot fi modificate sau oprite de acesta.")+s("Re\u021Bete, valori nutri\u021Bionale \u0219i s\u0103n\u0103tate")+n("Re\u021Betele, caloriile, filtrele pentru alergii \u0219i informa\u021Biile despre produse sunt orientative \u0219i pot con\u021Bine gre\u0219eli. Verific\u0103 \xEEntotdeauna eticheta produselor, mai ales dac\u0103 ai alergii. Informa\u021Biile nu \xEEnlocuiesc sfatul unui medic sau nutri\u021Bionist.")+n("Rezultatele func\u021Biilor cu AI (alimentele \u0219i gramele din poza farfuriei, produsele de pe bon, re\u021Betele importate) sunt estim\u0103ri \u0219i pot con\u021Bine gre\u0219eli: verific\u0103-le \xEEnainte s\u0103 le salvezi.")+s("Con\u021Binutul t\u0103u")+n("R\u0103m\xE2i proprietarul re\u021Betelor, pozelor \u0219i textelor pe care le adaugi. Ne permi\u021Bi s\u0103 le afi\u0219\u0103m \xEEn serviciu, dup\u0103 set\u0103rile tale (de ex. re\u021Betele publice dup\u0103 aprobare).")+s("R\u0103spundere")+n("Facem tot posibilul ca serviciul s\u0103 func\u021Bioneze f\u0103r\u0103 \xEEntreruperi, dar nu putem garanta asta. Nu r\u0103spundem pentru pierderi indirecte din folosirea serviciului.")+s("Contact")+n(`\xCEntreb\u0103ri: ${t}.`);return pagehead(LEGAL_TAB==="termeni"?"Termeni de utilizare":"Politica de confiden\u021Bialitate",`Actualizat la ${i}`)+`<div class="atabs" role="tablist"><button role="tab" aria-selected="${LEGAL_TAB!=="termeni"}" onclick="LEGAL_TAB='confidentialitate';draw()">${I("shield")}Confiden\u021Bialitate</button><button role="tab" aria-selected="${LEGAL_TAB==="termeni"}" onclick="LEGAL_TAB='termeni';draw()">${I("info")}Termeni</button><button role="tab" aria-selected="false" onclick="LEGAL_TAB='stergere';draw()">${I("trash")}\u0218tergerea contului</button></div>
+  <div class="rowacts"><button class="btn primary" onclick="copyTxt('rlink')">${I("copy")}Copiaz\u0103</button>${navigator.share?`<button class="btn" onclick="navigator.share({text:$('rlink').value}).catch(()=>{})">${I("share")}Trimite</button>`:""}<button class="btn" onclick="closeModal()">Gata</button></div></div>`,1)}function openLegal(e){LEGAL_TAB=e,closeModal(),go("legal")}PAGES.legal=function(){const e=esc(txt("legalCompany")),t=esc(txt("legalEmail")),a=esc(S.theme.brand||"Try To Be FIT"),i="11.12.2026",n=c=>`<p>${c}</p>`,s=c=>`<h2>${c}</h2>`,l=c=>`<ul>${c.map(u=>`<li>${u}</li>`).join("")}</ul>`,r=s("Cine suntem")+n(`${a} este administrat de ${e}. Pentru orice \xEEntrebare despre datele tale scrie-ne la ${t}.`)+s("Ce date colect\u0103m")+l(["<b>Contul:</b> numele, emailul, parola (stocat\u0103 doar criptat), rolul \u0219i abonamentul.","<b>Ce adaugi tu:</b> frigiderul, listele de cump\u0103r\u0103turi, planificatorul, favoritele, cheltuielile, bonurile scanate, greutatea \u0219i jurnalul alimentar, alergiile, preferin\u021Bele pentru meniu (dieta, postul, ce nu-\u021Bi place, pentru c\xE2te persoane g\u0103te\u0219ti), poza de profil, galeria \u0219i, pentru antrenorii Pro, pozele diplomelor.","<b>Programul de recomandare:</b> codul t\u0103u de invita\u021Bie, codul cu care \u021Bi-ai f\u0103cut contul (dac\u0103 ai avut unul) \u0219i, pentru cine recomand\u0103, c\xE2\u021Bi prieteni s-au \xEEnscris \u0219i au cump\u0103rat, zilele primite \u0219i comisionul. Celui care te-a recomandat nu-i ar\u0103t\u0103m numele t\u0103u, doar num\u0103rul de \xEEnscrieri \u0219i de cump\u0103r\u0103ri.","<b>Mesajele private</b> dintre utilizatori, vizibile doar celor doi participan\u021Bi.","<b>Date tehnice:</b> adresa IP \u0219i browserul, pentru securitate (blocarea \xEEncerc\u0103rilor de spargere a contului), \u0219i rapoartele de eroare (ce nu a mers, pe ce pagin\u0103), ca s\u0103 repar\u0103m problemele."])+s("Datele despre s\u0103n\u0103tate")+n("Greutatea, \xEEn\u0103l\u021Bimea, m\u0103sur\u0103torile corporale \u0219i jurnalul alimentar sunt date despre s\u0103n\u0103tate (categorie special\u0103 de date, art. 9 GDPR). Le salv\u0103m <b>doar dup\u0103 ce \xEE\u021Bi dai acordul explicit</b>, care \u021Bi se cere \xEEnainte de prima salvare. Alergiile le p\u0103str\u0103m doar ca s\u0103 ascundem re\u021Betele nepotrivite.")+l(["po\u021Bi retrage acordul oric\xE2nd din Contul meu \u2192 Date de s\u0103n\u0103tate, \u0219i po\u021Bi alege s\u0103 \u0219tergi definitiv datele salvate;","antrenorul t\u0103u vede aceste date doar c\xE2t timp e\u0219ti \xEEn grupul lui; dac\u0103 ie\u0219i din grup, accesul lui \xEEnceteaz\u0103;","retragerea acordului nu afecteaz\u0103 restul contului."])+s("Apple Health (aplica\u021Bia pentru iPhone)")+n("Dac\u0103 porne\u0219ti sincronizarea din Set\u0103ri \u2192 Apple Health, aplica\u021Bia pentru iPhone scrie \xEEn aplica\u021Bia S\u0103n\u0103tate apa, greutatea \u0219i caloriile din jurnal \u0219i cite\u0219te de acolo pa\u0219ii zilnici, pe care \xEEi salv\u0103m \xEEn contul t\u0103u, la \u201EAp\u0103 \u0219i pa\u0219i\u201D. Datele din S\u0103n\u0103tate nu le folosim pentru reclame, nu le vindem \u0219i nu le d\u0103m altor firme. Accesul \xEEl opre\u0219ti oric\xE2nd din Set\u0103ri \u2192 Apple Health sau din aplica\u021Bia S\u0103n\u0103tate (poza ta de profil \u2192 Aplica\u021Bii \u2192 TryToBeFIT).")+s("De ce le folosim")+l(["ca s\u0103 func\u021Bioneze serviciile pe care le alegi (re\u021Bete, frigider, planificare, familie, antrenor);","ca s\u0103 protej\u0103m conturile \u0219i site-ul;","ca s\u0103 gestion\u0103m abonamentele Premium."])+n("Nu vindem datele \u0219i nu le folosim pentru reclame.")+s("Cine le mai vede")+l(["membrii familiei tale, doar pentru ce alegi s\u0103 \xEEmpar\u021Bi (frigider, cheltuieli, cas\u0103 \u0219i igien\u0103);","antrenorul t\u0103u, dac\u0103 e\u0219ti \xEEn grupul lui: meniurile, greutatea \u0219i jurnalul alimentar;","furnizorii tehnici: g\u0103zduirea serverului \u0219i a bazei de date (Railway) \u0219i a site-ului (GitHub Pages);","serviciile de AI, doar pentru poza sau textul pe care le trimi\u021Bi la func\u021Biile cu AI \u0219i doar cu acordul t\u0103u (vezi mai jos);","Open Food Facts, c\xE2nd cau\u021Bi un produs dup\u0103 nume sau cod de bare (se trimite doar textul c\u0103utat);","serviciul de email (Resend), pentru emailurile de confirmare, resetare a parolei, invita\u021Bii \u0219i rezumatul s\u0103pt\u0103m\xE2nal.","Pozele publice (bannere, re\u021Bete publice) se public\u0103 pe site \u0219i pot fi v\u0103zute de oricine; pozele private (profil, galerie, diplome) r\u0103m\xE2n doar pe server."])+s("Func\u021Biile cu inteligen\u021B\u0103 artificial\u0103 (AI)")+n("Poza farfuriei din jurnalul alimentar, scanarea bonurilor \u0219i importul re\u021Betelor din text sau link folosesc servicii de inteligen\u021B\u0103 artificial\u0103 ale unor furnizori externi. Le folosim doar dac\u0103 \xEE\u021Bi dai acordul, care \u021Bi se cere \xEEnainte de prima folosire.")+l(["<b>Ce trimitem:</b> doar poza sau textul pe care \xEEl alegi tu (pentru un link, textul paginii respective). Nu trimitem numele, emailul sau alte date din contul t\u0103u.","<b>Cui:</b> furnizorul principal este Google (Gemini) sau Anthropic (Claude); c\xE2nd acesta nu r\u0103spunde, putem folosi ca rezerv\u0103 Groq, Cerebras, OpenRouter sau Mistral. Furnizorii folosi\u021Bi acum \xEEi vezi \xEEn fereastra de acord \u0219i \xEEn Set\u0103ri \u2192 Func\u021Bii cu AI.","<b>De ce:</b> ca s\u0103 recunoa\u0219tem alimentele \u0219i gramele din poz\u0103, produsele de pe bon sau ingredientele \u0219i pa\u0219ii unei re\u021Bete. Rezultatul \xEEl verifici tu \xEEnainte de salvare.","<b>C\xE2t timp:</b> pozele trimise la analiz\u0103 nu le p\u0103str\u0103m dup\u0103 ce primim rezultatul; textele importate \u0219i re\u021Betele ob\u021Binute r\u0103m\xE2n \xEEn contul t\u0103u, la \u201EImporturi recente\u201D, p\xE2n\u0103 le \u0219tergi.","<b>Retragerea acordului:</b> oric\xE2nd, din Set\u0103ri \u2192 Func\u021Bii cu AI. Dup\u0103 retragere nu mai trimitem nimic la serviciile de AI; restul func\u021Bioneaz\u0103 la fel."])+s("C\xE2t timp le p\u0103str\u0103m")+n("C\xE2t timp ai cont. C\xE2nd \xEE\u021Bi \u0219tergi contul (Contul meu \u2192 Set\u0103ri \u2192 Securitate \u0219i date \u2192 \u0218terge contul), datele tale se \u0219terg definitiv, cu excep\u021Bia celor pe care legea ne oblig\u0103 s\u0103 le p\u0103str\u0103m. Re\u021Betele publice r\u0103m\xE2n pe site f\u0103r\u0103 numele t\u0103u, iar cheltuielile comune r\u0103m\xE2n la familie. Copiile de siguran\u021B\u0103 ale bazei de date se p\u0103streaz\u0103 cel mult 30 de zile, apoi se \u0219terg automat. Rapoartele de eroare se \u0219terg dup\u0103 90 de zile.")+n(`<button type="button" class="link" onclick="openLegal('stergere')">\u0218tergerea contului: pa\u0219ii, ce se \u0219terge \u0219i ce r\u0103m\xE2ne</button>`)+s("Drepturile tale")+l(["s\u0103 \xEE\u021Bi vezi \u0219i s\u0103 \xEE\u021Bi descarci datele (Contul meu \u2192 Descarc\u0103 datele mele);","s\u0103 le corectezi sau s\u0103 le \u0219tergi;","s\u0103 ne scrii la "+t+" sau s\u0103 depui o pl\xE2ngere la autoritatea pentru protec\u021Bia datelor (\xEEn Republica Moldova: CNPDCP; \xEEn Rom\xE2nia: ANSPDCP)."])+s("Cookie-uri \u0219i stocare local\u0103")+n("Folosim stocarea local\u0103 a browserului \u0219i un singur cookie strict necesar (pentru sesiunea de autentificare), ca s\u0103 r\u0103m\xE2i conectat \u0219i s\u0103-\u021Bi p\u0103str\u0103m preferin\u021Bele. Aceste elemente nu au nevoie de acord, fiind necesare pentru func\u021Bionare. Nu folosim cookie-uri de urm\u0103rire, statistici externe sau reclame.")+s("V\xE2rsta minim\u0103")+n("Contul se poate crea de la 16 ani. Sub aceast\u0103 v\xE2rst\u0103, doar cu acordul unui p\u0103rinte, de exemplu \xEEn familia acestuia.")+s("Camera, microfonul \u0219i fotografiile")+n("\xCEn aplica\u021Bie, camera se folose\u0219te doar c\xE2nd fotografiezi un bon, o re\u021Bet\u0103 sau farfuria pentru jurnal ori scanezi un cod de bare; microfonul doar pentru comenzile vocale din modul de g\u0103tit. Pozele se trimit pe server doar c\xE2nd ape\u0219i tu pe \xEEnc\u0103rcare."),o=s("Despre serviciu")+n(`${a} te ajut\u0103 s\u0103 g\u0103se\u0219ti re\u021Bete dup\u0103 ce ai \xEEn frigider, s\u0103 \xEE\u021Bi planifici mesele, s\u0103 \xEE\u021Bi \u021Bii listele \u0219i cheltuielile. Serviciul este administrat de ${e}.`)+s("Contul t\u0103u")+l(["r\u0103spunzi de p\u0103strarea parolei;","nu folosi contul pentru con\u021Binut ilegal, jignitor sau spam (inclusiv \xEEn mesajele private);","putem suspenda sau \xEEnchide conturile care \xEEncalc\u0103 aceste reguli sau Regulile comunit\u0103\u021Bii."])+s("Regulile comunit\u0103\u021Bii")+n("Vrem ca toat\u0103 lumea s\u0103 se simt\u0103 \xEEn siguran\u021B\u0103 aici. Nu toler\u0103m con\u021Binutul ofensator \u0219i nici utilizatorii abuzivi.")+l(["este interzis con\u021Binutul ilegal, jignitor, discriminatoriu, violent sau sexual explicit, h\u0103r\u021Buirea, amenin\u021B\u0103rile \u0219i spamul: \xEEn re\u021Bete, comentarii, poze, profiluri \u0219i mesajele private;","re\u021Betele, pozele, profilurile \u0219i mesajele pot fi raportate cu butonul \u201ERaporteaz\u0103\u201D, iar din mesaje po\u021Bi bloca oric\xE2nd un utilizator;","verific\u0103m fiecare raportare \xEEn cel mult 24 de ore: \u0219tergem con\u021Binutul care \xEEncalc\u0103 regulile \u0219i suspend\u0103m sau \xEEnchidem contul celui care l-a publicat;","re\u021Betele trimise de utilizatori devin publice doar dup\u0103 aprobarea unui moderator;","ne po\u021Bi scrie oric\xE2nd despre un con\u021Binut sau un utilizator, la adresa de la Contact."])+s("Abonamentele Premium")+n("Func\u021Biile fiec\u0103rui pachet sunt cele descrise la activarea lui. Abonamentul este valabil pentru perioada aleas\u0103; zilele noi se adaug\u0103 la cele r\u0103mase. Pachetele oferite de administrator pot fi modificate sau oprite de acesta.")+s("Programul de recomandare")+n("Fiecare cont are un cod de invitație. Prietenul care \xEEși face cont cu codul primește zile de Premium, iar cel care l-a recomandat primește zile de Premium (și, pentru antrenori și creatori, un comision) c\xE2nd prietenul \xEEși cumpără primul pachet. Recompensele sunt cele afișate \xEEn Contul meu → Invită prieteni; le putem schimba sau opri oric\xE2nd, fără să le afectăm pe cele deja primite. Comisionul se plătește manual, după verificare. Conturile făcute doar ca să obțină recompense le pierd.")+s("Re\u021Bete, valori nutri\u021Bionale \u0219i s\u0103n\u0103tate")+n("Re\u021Betele, caloriile, filtrele pentru alergii \u0219i informa\u021Biile despre produse sunt orientative \u0219i pot con\u021Bine gre\u0219eli. Verific\u0103 \xEEntotdeauna eticheta produselor, mai ales dac\u0103 ai alergii. Informa\u021Biile nu \xEEnlocuiesc sfatul unui medic sau nutri\u021Bionist.")+n("Rezultatele func\u021Biilor cu AI (alimentele \u0219i gramele din poza farfuriei, produsele de pe bon, re\u021Betele importate) sunt estim\u0103ri \u0219i pot con\u021Bine gre\u0219eli: verific\u0103-le \xEEnainte s\u0103 le salvezi.")+s("Con\u021Binutul t\u0103u")+n("R\u0103m\xE2i proprietarul re\u021Betelor, pozelor \u0219i textelor pe care le adaugi. Ne permi\u021Bi s\u0103 le afi\u0219\u0103m \xEEn serviciu, dup\u0103 set\u0103rile tale (de ex. re\u021Betele publice dup\u0103 aprobare).")+s("R\u0103spundere")+n("Facem tot posibilul ca serviciul s\u0103 func\u021Bioneze f\u0103r\u0103 \xEEntreruperi, dar nu putem garanta asta. Nu r\u0103spundem pentru pierderi indirecte din folosirea serviciului.")+s("Contact")+n(`\xCEntreb\u0103ri: ${t}.`);return pagehead(LEGAL_TAB==="termeni"?"Termeni de utilizare":"Politica de confiden\u021Bialitate",`Actualizat la ${i}`)+`<div class="atabs" role="tablist"><button role="tab" aria-selected="${LEGAL_TAB!=="termeni"}" onclick="LEGAL_TAB='confidentialitate';draw()">${I("shield")}Confiden\u021Bialitate</button><button role="tab" aria-selected="${LEGAL_TAB==="termeni"}" onclick="LEGAL_TAB='termeni';draw()">${I("info")}Termeni</button><button role="tab" aria-selected="false" onclick="LEGAL_TAB='stergere';draw()">${I("trash")}\u0218tergerea contului</button></div>
   <article class="card legal">${LEGAL_TAB==="termeni"?o:r}</article>
   ${/^\[/.test(txt("legalCompany"))&&can("frontend")?'<div class="box honey small">Administrator: completeaz\u0103 numele firmei \u0219i emailul \xEEn Administrare \u2192 Aspect \u2192 Texte (c\xE2mpurile \u201EPagini legale\u201D). Textul este un model general; verific\u0103-l cu un jurist.</div>':""}`};const KCAL_NOTE="Valorile calorice sunt orientative \u0219i pot fi incorecte.",NUTRI_SRC="Sursa: USDA FoodData Central (Foundation Foods \u0219i SR Legacy)",macroStd=e=>{const t=NUTRI[e];if(t&&t[2]!=null)return{p:t[2],f:t[3],c:t[4]};const a=S.products[e];if(a&&a.pr!=null)return{p:+a.pr,f:+a.fa,c:+a.ca};const i=foodOf(e);return i&&i[3]!=null?{p:i[3],f:i[5]??0,c:i[4]??0}:null},macroTxt=(e,t)=>e?`P ${num(Math.round(e.p*t*10)/10)} g \xB7 G ${num(Math.round(e.f*t*10)/10)} g \xB7 C ${num(Math.round(e.c*t*10)/10)} g`:"",pnorm=e=>String(e||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 -]/g," ").replace(/\s+/g," ").trim(),capF=e=>e&&e[0].toUpperCase()+e.slice(1);function canonProd(e,t){const a=String(e||"").trim().toLowerCase().slice(0,80),i=pnorm(a);return i&&[...Object.keys(S.products),...t||[]].find(s=>pnorm(s)===i)||a}function prodMatches(e,t,a){const i=pnorm(e);if(!i)return[];const n=[],s=[];for(const l of new Set([...Object.keys(S.products),...a||[]])){const r=pnorm(l);r===i||r.startsWith(i)||r.split(" ").some(o=>o.startsWith(i))?n.push(l):r.includes(i)&&s.push(l)}return n.sort((l,r)=>(pnorm(l)===i?-1:0)-(pnorm(r)===i?-1:0)||l.length-r.length||l.localeCompare(r,"ro")),[...n,...s].slice(0,t||8)}let FOODX=null;const foodOf=e=>(FOODX||(FOODX=new Map,FDB.forEach(t=>{t[2]!=null&&FOODX.set(pnorm(t[0]),t)})),FOODX.get(pnorm(e))||null),foodNames=()=>FDB.filter(e=>e[2]!=null).map(e=>e[0].toLowerCase()),kcalStd=e=>{const t=NUTRI[e];if(t)return t[0];const a=S.products[e];if(a&&a.k!=null)return+a.k;const i=foodOf(e);return i?Math.round(i[2]):null},kcalOvMap=()=>(SRV?ME()&&ME().kcalOv:S.kcalOv)||{},kcalMine=e=>{const t=kcalOvMap();return t[e]!=null?+t[e]:null},kcalOf=e=>{const t=kcalMine(e);return t??kcalStd(e)},pieceG=e=>{const t=NUTRI[e];return t&&t[1]?t[1]:null};function kcalChip(e){const t=kcalOf(e),a=kcalMine(e)!=null;return`<button type="button" class="kchip ${a?"mine":""}" onclick="event.stopPropagation();kcalModal(${jsq(e)})" title="${a?"Valoarea ta personal\u0103. ":""}${KCAL_NOTE} Apas\u0103 ca s-o modifici.">${t!=null?`${num(t)} kcal/100 g`:"kcal ?"}${a?" \u270E":""}</button>`}function kcalModal(e){if(!ME())return authModal("login");const t=kcalStd(e),a=kcalMine(e);openModal(`<div class="sheet-b"><div style="padding-right:36px"><p class="eyebrow">${I("chart")} Calorii</p><h2 style="font-size:22px">${esc(capF(e))}</h2></div>
   <div class="box"><div class="kv"><span>Valoarea standard (pentru to\u021Bi)</span><b>${t!=null?num(t)+" kcal / 100 g":"necunoscut\u0103"}</b></div>${macroStd(e)?`<div class="kv"><span>Proteine \xB7 Gr\u0103simi \xB7 Carbohidra\u021Bi</span><b>${macroTxt(macroStd(e),1)}</b></div><p class="small muted">${NUTRI_SRC}</p>`:""}${a!=null?`<div class="kv"><span>Valoarea ta</span><b>${num(a)} kcal / 100 g</b></div>`:""}</div>
@@ -1066,7 +1066,7 @@ Stretching 5 min">${esc(i&&i.plan||"")}</textarea></label>${typeof wtBar=="funct
  <span class="small muted">F\u0103r\u0103 alcool, cafea \u0219i iute${(S.kidAge||"4-7")==="1-3"?"; f\u0103r\u0103 nuci \xEEntregi, crud sau buc\u0103\u021Bi de care se pot \xEEneca":""}. Verific\u0103 oricum alergiile copilului.</span></div>`}RCATS.includes("Copii")||RCATS.splice(RCATS.indexOf("Rapid")+1,0,"Copii");const LBX={d:null,busy:!1};async function lbLoad(){if(LBX.busy)return;LBX.busy=!0;const e=await api("/family/leaderboard");LBX.busy=!1,LBX.d=e.ok?e.data:{on:!1,rows:[]},S.page==="familie"&&!editing()&&draw()}function lbPanel(){if(!SRV)return"";if(!LBX.d)return lbLoad(),"";const e=LBX.d;return`<div class="card panel wide famx"><h3>${I("star")} Clasamentul s\u0103pt\u0103m\xE2nii</h3>
   <p class="small muted">Ultimele 7 zile: puncte pentru zilele cu 2 litri de ap\u0103 (2), cu jurnal alimentar (2), cu g\u0103tit acas\u0103 (3); minus c\xE2te un punct pentru fiecare produs aruncat. Apar doar cei care aleg s\u0103 participe.</p>
   <label class="chk consentchk"><input type="checkbox" ${e.on?"checked":""} onchange="lbSet(this.checked)"> <span>Particip: familia vede c\xE2te zile am bifat apa, jurnalul \u0219i g\u0103titul (nu ce am m\xE2ncat)</span></label>
-  ${e.rows.length?`<ol class="lb">${e.rows.map((t,a)=>`<li class="${t.me?"me":""}"><span class="lbpos">${a+1}</span><b class="grow">${esc(t.name)}${t.me?" (tu)":""}</b><span class="small muted">${I("drop")}${t.water} \xB7 ${I("chart")}${t.journal} \xB7 ${I("cook")}${t.cooked}${t.wasted?` \xB7 ${I("trash")}${t.wasted}`:""}</span><b class="lbsc">${t.score} p</b></li>`).join("")}</ol>`:'<p class="small muted">\xCEnc\u0103 nu particip\u0103 nimeni.</p>'}</div>`}async function lbSet(e){const t=await api("/family/leaderboard",{method:"PUT",body:{on:e}});if(!t.ok)return toast(t.data&&t.data.error||"Nu am putut salva.");LBX.d=null,draw()}let I18N_RU=null,LANG="ro";try{LANG=localStorage.getItem("tbf_lang")==="ru"?"ru":"ro"}catch{}function langToggle(){try{localStorage.setItem("tbf_lang",LANG==="ru"?"ro":"ru")}catch{}location.reload()}function langPanel(){return`<div class="card panel wide"><h3>${I("chat")} Limba / \u042F\u0437\u044B\u043A</h3><div class="themeseg"><button class="chip" aria-pressed="${LANG==="ro"}" onclick="LANG!=='ro'&&langToggle()">Rom\xE2n\u0103</button><button class="chip" aria-pressed="${LANG==="ru"}" onclick="LANG!=='ru'&&langToggle()">\u0420\u0443\u0441\u0441\u043A\u0438\u0439</button></div><p class="small muted">${LANG==="ru"?"\u041F\u0435\u0440\u0435\u0432\u0435\u0434\u0451\u043D \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0441\u0430\u0439\u0442\u0430. \u0420\u0435\u0446\u0435\u043F\u0442\u044B \u0438 \u0442\u0435\u043A\u0441\u0442\u044B \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0440\u0443\u043C\u044B\u043D\u0441\u043A\u043E\u043C.":"Interfa\u021Ba se traduce \xEEn rus\u0103. Re\u021Betele \u0219i textele utilizatorilor r\u0103m\xE2n \xEEn rom\xE2n\u0103."}</p></div>`}const I18N_SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/;function i18nTxt(e){const t=e.trim();if(!t)return null;const a=I18N_RU[t];if(a)return e.replace(t,a);let i=t.match(/^(\d+) (min|porții|zile|săptămâni|membri|mese)$/);if(i){const n={min:"\u043C\u0438\u043D",por\u021Bii:"\u043F\u043E\u0440\u0446\u0438\u0439",zile:"\u0434\u043D.",s\u0103pt\u0103m\u00E2ni:"\u043D\u0435\u0434.",membri:"\u0443\u0447\u0430\u0441\u0442\u043D.",mese:"\u0431\u043B\u044E\u0434"}[i[2]];return e.replace(t,i[1]+" "+n)}return i=t.match(/^(\d+) din (\d+) ingrediente disponibile$/),i?e.replace(t,i[1]+" \u0438\u0437 "+i[2]+" \u0438\u043D\u0433\u0440\u0435\u0434\u0438\u0435\u043D\u0442\u043E\u0432 \u0432 \u043D\u0430\u043B\u0438\u0447\u0438\u0438"):(i=t.match(/^(\d+) rețete, ordonate după ce ai în frigider$/),i?e.replace(t,"\u0420\u0435\u0446\u0435\u043F\u0442\u043E\u0432: "+i[1]+", \u043F\u043E \u0442\u043E\u043C\u0443, \u0447\u0442\u043E \u0435\u0441\u0442\u044C \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435"):(i=t.match(/^Fără cont: ai deschis (\d+) din (\d+) rețete luna aceasta\./),i?e.replace(t,"\u0411\u0435\u0437 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430: \u043E\u0442\u043A\u0440\u044B\u0442\u043E "+i[1]+" \u0438\u0437 "+i[2]+" \u0440\u0435\u0446\u0435\u043F\u0442\u043E\u0432 \u0432 \u044D\u0442\u043E\u043C \u043C\u0435\u0441\u044F\u0446\u0435. \u041D\u0435\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u043D\u044B\u0435 \u0440\u0435\u0446\u0435\u043F\u0442\u044B \u0438 \u043F\u0438\u0449\u0435\u0432\u0430\u044F \u0446\u0435\u043D\u043D\u043E\u0441\u0442\u044C \u2014 \u0432 Premium Essential."):i18nMore(e,t)))}const I18N_MON={ianuarie:"\u044F\u043D\u0432\u0430\u0440\u044C",februarie:"\u0444\u0435\u0432\u0440\u0430\u043B\u044C",martie:"\u043C\u0430\u0440\u0442",aprilie:"\u0430\u043F\u0440\u0435\u043B\u044C",mai:"\u043C\u0430\u0439",iunie:"\u0438\u044E\u043D\u044C",iulie:"\u0438\u044E\u043B\u044C",august:"\u0430\u0432\u0433\u0443\u0441\u0442",septembrie:"\u0441\u0435\u043D\u0442\u044F\u0431\u0440\u044C",octombrie:"\u043E\u043A\u0442\u044F\u0431\u0440\u044C",noiembrie:"\u043D\u043E\u044F\u0431\u0440\u044C",decembrie:"\u0434\u0435\u043A\u0430\u0431\u0440\u044C"},i18nW=e=>{const t=I18N_RU[e.trim()];if(t)return t;const a=i18nTxt(e);return a??e},I18N_PAT=[[/^Bună, (.+)!$/,e=>"\u041F\u0440\u0438\u0432\u0435\u0442, "+e[1]+"!"],[/^(\d+) produse? în frigider$/,e=>"\u041F\u0440\u043E\u0434\u0443\u043A\u0442\u043E\u0432 \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435: "+e[1]],[/^(\d+) de cumpărat$/,e=>"\u041A\u0443\u043F\u0438\u0442\u044C: "+e[1]],[/^(\d+) de cumpărat, aproximativ ([\d.,]+) MDL$/,e=>"\u041A\u0443\u043F\u0438\u0442\u044C: "+e[1]+", \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E "+e[2]+" MDL"],[/^(\d+) de cumpărat din (\d+)$/,e=>"\u041A\u0443\u043F\u0438\u0442\u044C: "+e[1]+" \u0438\u0437 "+e[2]],[/^· (\d+) din (\d+)$/,e=>"\xB7 "+e[1]+" \u0438\u0437 "+e[2]],[/^(\d+) din (\d+)$/,e=>e[1]+" \u0438\u0437 "+e[2]],[/^(\d+) din (\d+) în stoc$/,e=>e[1]+" \u0438\u0437 "+e[2]+" \u0432 \u043D\u0430\u043B\u0438\u0447\u0438\u0438"],[/^(Plan gratuit|Fără cont): ai deschis (\d+) din (\d+) rețete luna aceasta\. Rețetele nelimitate și valorile nutriționale sunt în Premium Essential\.$/,e=>(e[1]==="Plan gratuit"?"\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u044B\u0439 \u0442\u0430\u0440\u0438\u0444":"\u0411\u0435\u0437 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430")+": \u043E\u0442\u043A\u0440\u044B\u0442\u043E "+e[2]+" \u0438\u0437 "+e[3]+" \u0440\u0435\u0446\u0435\u043F\u0442\u043E\u0432 \u0432 \u044D\u0442\u043E\u043C \u043C\u0435\u0441\u044F\u0446\u0435. \u041D\u0435\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u043D\u044B\u0435 \u0440\u0435\u0446\u0435\u043F\u0442\u044B \u0438 \u043F\u0438\u0449\u0435\u0432\u0430\u044F \u0446\u0435\u043D\u043D\u043E\u0441\u0442\u044C \u2014 \u0432 Premium Essential."],[/^tot ce ai în frigider \((\d+) produse?\)$/,e=>"\u0432\u0441\u0451, \u0447\u0442\u043E \u0435\u0441\u0442\u044C \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435 ("+e[1]+" \u043F\u0440\u043E\u0434.)"],[/^Planifică mesele săptămânii după ce ai în frigider\. (\d+) din (\d+) mese planificate$/,e=>"\u041F\u043B\u0430\u043D\u0438\u0440\u0443\u0439\u0442\u0435 \u0431\u043B\u044E\u0434\u0430 \u043D\u0430 \u043D\u0435\u0434\u0435\u043B\u044E \u043F\u043E \u0442\u043E\u043C\u0443, \u0447\u0442\u043E \u0435\u0441\u0442\u044C \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435. \u0417\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043E: "+e[1]+" \u0438\u0437 "+e[2]],[/^(\d+) din (\d+) mese planificate$/,e=>"\u0417\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043E: "+e[1]+" \u0438\u0437 "+e[2]],[/^Săptămâna (.+)$/,e=>"\u041D\u0435\u0434\u0435\u043B\u044F "+e[1]],[/^Opțiunile zilei (.+)$/,e=>I18N_RU[e[1]]?"\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u0434\u043B\u044F \u0434\u043D\u044F: "+I18N_RU[e[1]]:null],[/^(.+) în meniu$/,e=>I18N_RU[e[1]]?I18N_RU[e[1]]+" \u0432 \u043C\u0435\u043D\u044E":null],[/^țintă (.+)$/,e=>"\u0446\u0435\u043B\u044C "+e[1]],[/^din ([\d.,]+) l$/,e=>"\u0438\u0437 "+e[1]+" \u043B"],[/^Ți-ai dat acordul pe ([\d.]+)\. Greutatea, măsurătorile și jurnalul alimentar se salvează în contul tău\.$/,e=>"\u0412\u044B \u0434\u0430\u043B\u0438 \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u0435 "+e[1]+". \u0412\u0435\u0441, \u0437\u0430\u043C\u0435\u0440\u044B \u0438 \u0434\u043D\u0435\u0432\u043D\u0438\u043A \u043F\u0438\u0442\u0430\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0432 \u0432\u0430\u0448\u0435\u043C \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0435."],[/^(\d+) provocări$/,e=>"\u0427\u0435\u043B\u043B\u0435\u043D\u0434\u0436\u0435\u0439: "+e[1]],[/^(\d+) insigne câștigate$/,e=>"\u041F\u043E\u043B\u0443\u0447\u0435\u043D\u043E \u0437\u043D\u0430\u0447\u043A\u043E\u0432: "+e[1]],[/^Automat: (.+)$/,e=>"\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438: "+i18nW(e[1])],[/^(\d+) zile$/,e=>e[1]+" \u0434\u043D."],[/^Total în (\S+)$/,e=>I18N_MON[e[1]]?"\u0418\u0442\u043E\u0433\u043E \u0437\u0430 "+I18N_MON[e[1]]:null],[/^Nicio cheltuială în (\S+) (\d{4})\. Adaug-o mai sus sau scanează un bon\.$/,e=>"\u041D\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434\u043E\u0432 \u0437\u0430 "+(I18N_MON[e[1]]||e[1])+" "+e[2]+" \u0433. \u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0440\u0430\u0441\u0445\u043E\u0434 \u0432\u044B\u0448\u0435 \u0438\u043B\u0438 \u043E\u0442\u0441\u043A\u0430\u043D\u0438\u0440\u0443\u0439\u0442\u0435 \u0447\u0435\u043A."],[/^Îți lipsesc (\d+) ingrediente?\.$/,e=>"\u041D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0438\u043D\u0433\u0440\u0435\u0434\u0438\u0435\u043D\u0442\u043E\u0432: "+e[1]+"."],[/^Îți lipsește un ingredient\.$/,()=>"\u041D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u043E\u0434\u043D\u043E\u0433\u043E \u0438\u043D\u0433\u0440\u0435\u0434\u0438\u0435\u043D\u0442\u0430."],[/^Tot din (.+?), plus: (.+)$/,e=>"\u0412\u0441\u0451 \u0438\u0437 "+e[1]+", \u043F\u043B\u044E\u0441: "+i18nW(e[2])],[/^(.+) și încă (\d+)\.$/,e=>e[1].split(", ").map(i18nW).join(", ")+" \u0438 \u0435\u0449\u0451 "+e[2]+"."],[/^Pagina nu există · (.+)$/,e=>"\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430 \xB7 "+e[1]],[/^Procurat: (.+) \(merge în Frigider\)$/,e=>"\u041A\u0443\u043F\u043B\u0435\u043D\u043E: "+e[1]+" (\u043F\u0435\u0440\u0435\u0439\u0434\u0451\u0442 \u0432 \u0425\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A)"],[/^Pune la Produse recomandate: (.+)$/,e=>"\u0412 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u043C\u044B\u0435 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u044B: "+e[1]],[/^Șterge ([^.?!]{1,40})$/,e=>"\u0423\u0434\u0430\u043B\u0438\u0442\u044C: "+e[1]],[/^Bifează tot din (.+)$/,e=>"\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u0432\u0441\u0451: "+i18nW(e[1])],[/^Gătește cu ([^.?!]{1,40})$/,e=>"\u041F\u0440\u0438\u0433\u043E\u0442\u043E\u0432\u0438\u0442\u044C \u0441: "+e[1]],[/^Scoate (.+) din frigider$/,e=>"\u0423\u0431\u0440\u0430\u0442\u044C \u0438\u0437 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0430: "+e[1]],[/^Elimină ([^.?!]{1,40})$/,e=>"\u0423\u0431\u0440\u0430\u0442\u044C: "+e[1]],[/^Salvează la favorite$/,()=>"\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0432 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435"],[/^Arată mai multe rețete \(încă (\d+)\)$/,e=>"\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0435\u0449\u0451 \u0440\u0435\u0446\u0435\u043F\u0442\u044B (\u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C "+e[1]+")"]];function i18nMore(e,t){for(const[a,i]of I18N_PAT){const n=t.match(a);if(n){const s=i(n);if(s!=null&&s!==t)return e.replace(t,s)}}if(t.includes(" \xB7 ")){const a=t.split(" \xB7 ");let i=!1;const n=a.map(s=>{const l=s.trim()?i18nTxt(s):null;return l!=null&&l!==s?(i=!0,l):s});if(i)return e.replace(t,n.join(" \xB7 "))}if(/, /.test(t)&&t.length<400){const a=t.split(", ");if(a.length>1&&a.every(i=>I18N_RU[i.trim()]||I18N_RU[i.trim().replace(/\.$/,"")]))return e.replace(t,a.map(i=>{const n=i.trim().replace(/\.$/,"");return I18N_RU[i.trim()]||I18N_RU[n]+(i.trim().endsWith(".")?".":"")}).join(", "))}return null}function i18nNode(e){if(LANG!=="ru"||!e)return;if(e.nodeType===3){const s=e.parentNode;if(s&&!I18N_SKIP.test(s.nodeName)&&!(s.closest&&s.closest("[contenteditable],.noi18n"))){const l=i18nTxt(e.nodeValue);l!=null&&l!==e.nodeValue&&(e.nodeValue=l)}return}if(e.nodeType!==1||I18N_SKIP.test(e.nodeName)&&e.nodeName!=="INPUT"&&e.nodeName!=="TEXTAREA"||e.closest&&e.closest("[contenteditable],.noi18n"))return;const t=s=>{for(const l of["placeholder","aria-label","title"]){const r=s.getAttribute&&s.getAttribute(l);if(r){const o=i18nTxt(r);o!=null&&o!==r&&s.setAttribute(l,o)}}};t(e),e.querySelectorAll&&e.querySelectorAll("[placeholder],[aria-label],[title]").forEach(t);const a=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let i;const n=[];for(;i=a.nextNode();)n.push(i);n.forEach(i18nNode)}function i18nStart(){if(LANG==="ru"){if(!I18N_RU)if(window.I18N_RU_DATA)I18N_RU=window.I18N_RU_DATA;else{const e=document.createElement("script");e.src="i18n-ru.js?v=f7ebdf83",e.onload=()=>{I18N_RU=window.I18N_RU_DATA||{},i18nStart()},document.head.appendChild(e);return}document.documentElement.lang="ru",i18nNode(document.body),new MutationObserver(e=>{for(const t of e)if(t.type==="characterData")i18nNode(t.target);else if(t.type==="attributes"){const a=t.target.getAttribute(t.attributeName),i=a&&i18nTxt(a);i!=null&&i!==a&&t.target.setAttribute(t.attributeName,i)}else t.addedNodes.forEach(i18nNode)}).observe(document.body,{childList:!0,subtree:!0,characterData:!0,attributes:!0,attributeFilter:["placeholder","aria-label","title"]})}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",i18nStart):i18nStart();function quickPrefs(){const e=typeof themeGet=="function"?themeGet():"light",t={light:"dark",dark:"auto",auto:"light"}[e]||"dark",a={light:"Luminos",dark:"\xCEntunecat",auto:"Automat"}[e];return`<div class="qprefs"><button class="chip" onclick="themeSet('${t}');drawPop()">${I("palette")}${a}</button><button class="chip" onclick="langToggle()">${I("chat")}${LANG==="ru"?"Rom\xE2n\u0103":"\u0420\u0443\u0441\u0441\u043A\u0438\u0439"}</button></div>`}function moreOpen(){moreClose(),POP=null,drawPop();const e=ME(),t=new Set(BNAV.map(c=>c[0])),a=c=>c==="mesaje"?e&&S.msgUnread||0:c==="familie"&&e?invitesTo(e.id).length:0,i=c=>`<button class="mtile" ${c.t!=="l"&&S.page===c.p?'aria-current="page"':""} onclick="moreClose();${navGo(c)}"><span class="mic">${I(navIc(c))}${a(c.p)?`<span class="badge red">${a(c.p)}</span>`:""}</span><span>${esc(navLabel(c))}</span></button>`,n=[];let s=[];navModel().forEach(({g:c,items:u})=>{const d=u.filter(p=>p.t==="l"||!t.has(p.p));d.length&&(c?n.push([c.l,d]):s=s.concat(d))}),s.length&&n.push([n.length?"Altele":"",s]);const l=e?[["Contul meu",[["cont","Contul meu","user"],["setari","Set\u0103ri","settings"],...pageOff("premium")?[]:[["premium","Premium","crown"]]]]]:[],r=document.createElement("div");r.id="moresheet",r.className="moresheet",r.setAttribute("role","dialog"),r.setAttribute("aria-modal","true"),r.setAttribute("aria-label","Mai mult"),r.innerHTML=`<div class="mback" onclick="moreClose()"></div><div class="mpanel"><div class="mhead"><b>Mai mult</b><button class="iconbtn" onclick="moreClose()" aria-label="\xCEnchide">${I("x")}</button></div>
+  ${e.rows.length?`<ol class="lb">${e.rows.map((t,a)=>`<li class="${t.me?"me":""}"><span class="lbpos">${a+1}</span><b class="grow">${esc(t.name)}${t.me?" (tu)":""}</b><span class="small muted">${I("drop")}${t.water} \xB7 ${I("chart")}${t.journal} \xB7 ${I("cook")}${t.cooked}${t.wasted?` \xB7 ${I("trash")}${t.wasted}`:""}</span><b class="lbsc">${t.score} p</b></li>`).join("")}</ol>`:'<p class="small muted">\xCEnc\u0103 nu particip\u0103 nimeni.</p>'}</div>`}async function lbSet(e){const t=await api("/family/leaderboard",{method:"PUT",body:{on:e}});if(!t.ok)return toast(t.data&&t.data.error||"Nu am putut salva.");LBX.d=null,draw()}let I18N_RU=null,LANG="ro";try{LANG=localStorage.getItem("tbf_lang")==="ru"?"ru":"ro"}catch{}function langToggle(){try{localStorage.setItem("tbf_lang",LANG==="ru"?"ro":"ru")}catch{}location.reload()}function langPanel(){return`<div class="card panel wide"><h3>${I("chat")} Limba / \u042F\u0437\u044B\u043A</h3><div class="themeseg"><button class="chip" aria-pressed="${LANG==="ro"}" onclick="LANG!=='ro'&&langToggle()">Rom\xE2n\u0103</button><button class="chip" aria-pressed="${LANG==="ru"}" onclick="LANG!=='ru'&&langToggle()">\u0420\u0443\u0441\u0441\u043A\u0438\u0439</button></div><p class="small muted">${LANG==="ru"?"\u041F\u0435\u0440\u0435\u0432\u0435\u0434\u0451\u043D \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0441\u0430\u0439\u0442\u0430. \u0420\u0435\u0446\u0435\u043F\u0442\u044B \u0438 \u0442\u0435\u043A\u0441\u0442\u044B \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u0440\u0443\u043C\u044B\u043D\u0441\u043A\u043E\u043C.":"Interfa\u021Ba se traduce \xEEn rus\u0103. Re\u021Betele \u0219i textele utilizatorilor r\u0103m\xE2n \xEEn rom\xE2n\u0103."}</p></div>`}const I18N_SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE)$/;function i18nTxt(e){const t=e.trim();if(!t)return null;const a=I18N_RU[t];if(a)return e.replace(t,a);let i=t.match(/^(\d+) (min|porții|zile|săptămâni|membri|mese)$/);if(i){const n={min:"\u043C\u0438\u043D",por\u021Bii:"\u043F\u043E\u0440\u0446\u0438\u0439",zile:"\u0434\u043D.",s\u0103pt\u0103m\u00E2ni:"\u043D\u0435\u0434.",membri:"\u0443\u0447\u0430\u0441\u0442\u043D.",mese:"\u0431\u043B\u044E\u0434"}[i[2]];return e.replace(t,i[1]+" "+n)}return i=t.match(/^(\d+) din (\d+) ingrediente disponibile$/),i?e.replace(t,i[1]+" \u0438\u0437 "+i[2]+" \u0438\u043D\u0433\u0440\u0435\u0434\u0438\u0435\u043D\u0442\u043E\u0432 \u0432 \u043D\u0430\u043B\u0438\u0447\u0438\u0438"):(i=t.match(/^(\d+) rețete, ordonate după ce ai în frigider$/),i?e.replace(t,"\u0420\u0435\u0446\u0435\u043F\u0442\u043E\u0432: "+i[1]+", \u043F\u043E \u0442\u043E\u043C\u0443, \u0447\u0442\u043E \u0435\u0441\u0442\u044C \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435"):(i=t.match(/^Fără cont: ai deschis (\d+) din (\d+) rețete luna aceasta\./),i?e.replace(t,"\u0411\u0435\u0437 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430: \u043E\u0442\u043A\u0440\u044B\u0442\u043E "+i[1]+" \u0438\u0437 "+i[2]+" \u0440\u0435\u0446\u0435\u043F\u0442\u043E\u0432 \u0432 \u044D\u0442\u043E\u043C \u043C\u0435\u0441\u044F\u0446\u0435. \u041D\u0435\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u043D\u044B\u0435 \u0440\u0435\u0446\u0435\u043F\u0442\u044B \u0438 \u043F\u0438\u0449\u0435\u0432\u0430\u044F \u0446\u0435\u043D\u043D\u043E\u0441\u0442\u044C \u2014 \u0432 Premium Essential."):i18nMore(e,t)))}const I18N_MON={ianuarie:"\u044F\u043D\u0432\u0430\u0440\u044C",februarie:"\u0444\u0435\u0432\u0440\u0430\u043B\u044C",martie:"\u043C\u0430\u0440\u0442",aprilie:"\u0430\u043F\u0440\u0435\u043B\u044C",mai:"\u043C\u0430\u0439",iunie:"\u0438\u044E\u043D\u044C",iulie:"\u0438\u044E\u043B\u044C",august:"\u0430\u0432\u0433\u0443\u0441\u0442",septembrie:"\u0441\u0435\u043D\u0442\u044F\u0431\u0440\u044C",octombrie:"\u043E\u043A\u0442\u044F\u0431\u0440\u044C",noiembrie:"\u043D\u043E\u044F\u0431\u0440\u044C",decembrie:"\u0434\u0435\u043A\u0430\u0431\u0440\u044C"},i18nW=e=>{const t=I18N_RU[e.trim()];if(t)return t;const a=i18nTxt(e);return a??e},I18N_PAT=[[/^Bună, (.+)!$/,e=>"\u041F\u0440\u0438\u0432\u0435\u0442, "+e[1]+"!"],[/^(\d+) produse? în frigider$/,e=>"\u041F\u0440\u043E\u0434\u0443\u043A\u0442\u043E\u0432 \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435: "+e[1]],[/^(\d+) de cumpărat$/,e=>"\u041A\u0443\u043F\u0438\u0442\u044C: "+e[1]],[/^(\d+) de cumpărat, aproximativ ([\d.,]+) MDL$/,e=>"\u041A\u0443\u043F\u0438\u0442\u044C: "+e[1]+", \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E "+e[2]+" MDL"],[/^(\d+) de cumpărat din (\d+)$/,e=>"\u041A\u0443\u043F\u0438\u0442\u044C: "+e[1]+" \u0438\u0437 "+e[2]],[/^· (\d+) din (\d+)$/,e=>"\xB7 "+e[1]+" \u0438\u0437 "+e[2]],[/^(\d+) din (\d+)$/,e=>e[1]+" \u0438\u0437 "+e[2]],[/^(\d+) din (\d+) în stoc$/,e=>e[1]+" \u0438\u0437 "+e[2]+" \u0432 \u043D\u0430\u043B\u0438\u0447\u0438\u0438"],[/^(Plan gratuit|Fără cont): ai deschis (\d+) din (\d+) rețete luna aceasta\. Rețetele nelimitate și valorile nutriționale sunt în Premium Essential\.$/,e=>(e[1]==="Plan gratuit"?"\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u044B\u0439 \u0442\u0430\u0440\u0438\u0444":"\u0411\u0435\u0437 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430")+": \u043E\u0442\u043A\u0440\u044B\u0442\u043E "+e[2]+" \u0438\u0437 "+e[3]+" \u0440\u0435\u0446\u0435\u043F\u0442\u043E\u0432 \u0432 \u044D\u0442\u043E\u043C \u043C\u0435\u0441\u044F\u0446\u0435. \u041D\u0435\u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u043D\u044B\u0435 \u0440\u0435\u0446\u0435\u043F\u0442\u044B \u0438 \u043F\u0438\u0449\u0435\u0432\u0430\u044F \u0446\u0435\u043D\u043D\u043E\u0441\u0442\u044C \u2014 \u0432 Premium Essential."],[/^tot ce ai în frigider \((\d+) produse?\)$/,e=>"\u0432\u0441\u0451, \u0447\u0442\u043E \u0435\u0441\u0442\u044C \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435 ("+e[1]+" \u043F\u0440\u043E\u0434.)"],[/^Planifică mesele săptămânii după ce ai în frigider\. (\d+) din (\d+) mese planificate$/,e=>"\u041F\u043B\u0430\u043D\u0438\u0440\u0443\u0439\u0442\u0435 \u0431\u043B\u044E\u0434\u0430 \u043D\u0430 \u043D\u0435\u0434\u0435\u043B\u044E \u043F\u043E \u0442\u043E\u043C\u0443, \u0447\u0442\u043E \u0435\u0441\u0442\u044C \u0432 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0435. \u0417\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043E: "+e[1]+" \u0438\u0437 "+e[2]],[/^(\d+) din (\d+) mese planificate$/,e=>"\u0417\u0430\u043F\u043B\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u043D\u043E: "+e[1]+" \u0438\u0437 "+e[2]],[/^Săptămâna (.+)$/,e=>"\u041D\u0435\u0434\u0435\u043B\u044F "+e[1]],[/^Opțiunile zilei (.+)$/,e=>I18N_RU[e[1]]?"\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u0434\u043B\u044F \u0434\u043D\u044F: "+I18N_RU[e[1]]:null],[/^(.+) în meniu$/,e=>I18N_RU[e[1]]?I18N_RU[e[1]]+" \u0432 \u043C\u0435\u043D\u044E":null],[/^țintă (.+)$/,e=>"\u0446\u0435\u043B\u044C "+e[1]],[/^din ([\d.,]+) l$/,e=>"\u0438\u0437 "+e[1]+" \u043B"],[/^Ți-ai dat acordul pe ([\d.]+)\. Greutatea, măsurătorile și jurnalul alimentar se salvează în contul tău\.$/,e=>"\u0412\u044B \u0434\u0430\u043B\u0438 \u0441\u043E\u0433\u043B\u0430\u0441\u0438\u0435 "+e[1]+". \u0412\u0435\u0441, \u0437\u0430\u043C\u0435\u0440\u044B \u0438 \u0434\u043D\u0435\u0432\u043D\u0438\u043A \u043F\u0438\u0442\u0430\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F \u0432 \u0432\u0430\u0448\u0435\u043C \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0435."],[/^(\d+) provocări$/,e=>"\u0427\u0435\u043B\u043B\u0435\u043D\u0434\u0436\u0435\u0439: "+e[1]],[/^(\d+) insigne câștigate$/,e=>"\u041F\u043E\u043B\u0443\u0447\u0435\u043D\u043E \u0437\u043D\u0430\u0447\u043A\u043E\u0432: "+e[1]],[/^Automat: (.+)$/,e=>"\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438: "+i18nW(e[1])],[/^(\d+) zile$/,e=>e[1]+" \u0434\u043D."],[/^Total în (\S+)$/,e=>I18N_MON[e[1]]?"\u0418\u0442\u043E\u0433\u043E \u0437\u0430 "+I18N_MON[e[1]]:null],[/^Nicio cheltuială în (\S+) (\d{4})\. Adaug-o mai sus sau scanează un bon\.$/,e=>"\u041D\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434\u043E\u0432 \u0437\u0430 "+(I18N_MON[e[1]]||e[1])+" "+e[2]+" \u0433. \u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0440\u0430\u0441\u0445\u043E\u0434 \u0432\u044B\u0448\u0435 \u0438\u043B\u0438 \u043E\u0442\u0441\u043A\u0430\u043D\u0438\u0440\u0443\u0439\u0442\u0435 \u0447\u0435\u043A."],[/^Îți lipsesc (\d+) ingrediente?\.$/,e=>"\u041D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0438\u043D\u0433\u0440\u0435\u0434\u0438\u0435\u043D\u0442\u043E\u0432: "+e[1]+"."],[/^Îți lipsește un ingredient\.$/,()=>"\u041D\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u043E\u0434\u043D\u043E\u0433\u043E \u0438\u043D\u0433\u0440\u0435\u0434\u0438\u0435\u043D\u0442\u0430."],[/^Tot din (.+?), plus: (.+)$/,e=>"\u0412\u0441\u0451 \u0438\u0437 "+e[1]+", \u043F\u043B\u044E\u0441: "+i18nW(e[2])],[/^(.+) și încă (\d+)\.$/,e=>e[1].split(", ").map(i18nW).join(", ")+" \u0438 \u0435\u0449\u0451 "+e[2]+"."],[/^Pagina nu există · (.+)$/,e=>"\u0421\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430 \xB7 "+e[1]],[/^Procurat: (.+) \(merge în Frigider\)$/,e=>"\u041A\u0443\u043F\u043B\u0435\u043D\u043E: "+e[1]+" (\u043F\u0435\u0440\u0435\u0439\u0434\u0451\u0442 \u0432 \u0425\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A)"],[/^Pune la Produse recomandate: (.+)$/,e=>"\u0412 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u043C\u044B\u0435 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u044B: "+e[1]],[/^Șterge ([^.?!]{1,40})$/,e=>"\u0423\u0434\u0430\u043B\u0438\u0442\u044C: "+e[1]],[/^Bifează tot din (.+)$/,e=>"\u041E\u0442\u043C\u0435\u0442\u0438\u0442\u044C \u0432\u0441\u0451: "+i18nW(e[1])],[/^Gătește cu ([^.?!]{1,40})$/,e=>"\u041F\u0440\u0438\u0433\u043E\u0442\u043E\u0432\u0438\u0442\u044C \u0441: "+e[1]],[/^Scoate (.+) din frigider$/,e=>"\u0423\u0431\u0440\u0430\u0442\u044C \u0438\u0437 \u0445\u043E\u043B\u043E\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0430: "+e[1]],[/^Elimină ([^.?!]{1,40})$/,e=>"\u0423\u0431\u0440\u0430\u0442\u044C: "+e[1]],[/^Salvează la favorite$/,()=>"\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0432 \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u043E\u0435"],[/^Arată mai multe rețete \(încă (\d+)\)$/,e=>"\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0435\u0449\u0451 \u0440\u0435\u0446\u0435\u043F\u0442\u044B (\u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C "+e[1]+")"]];function i18nMore(e,t){for(const[a,i]of I18N_PAT){const n=t.match(a);if(n){const s=i(n);if(s!=null&&s!==t)return e.replace(t,s)}}if(t.includes(" \xB7 ")){const a=t.split(" \xB7 ");let i=!1;const n=a.map(s=>{const l=s.trim()?i18nTxt(s):null;return l!=null&&l!==s?(i=!0,l):s});if(i)return e.replace(t,n.join(" \xB7 "))}if(/, /.test(t)&&t.length<400){const a=t.split(", ");if(a.length>1&&a.every(i=>I18N_RU[i.trim()]||I18N_RU[i.trim().replace(/\.$/,"")]))return e.replace(t,a.map(i=>{const n=i.trim().replace(/\.$/,"");return I18N_RU[i.trim()]||I18N_RU[n]+(i.trim().endsWith(".")?".":"")}).join(", "))}return null}function i18nNode(e){if(LANG!=="ru"||!e)return;if(e.nodeType===3){const s=e.parentNode;if(s&&!I18N_SKIP.test(s.nodeName)&&!(s.closest&&s.closest("[contenteditable],.noi18n"))){const l=i18nTxt(e.nodeValue);l!=null&&l!==e.nodeValue&&(e.nodeValue=l)}return}if(e.nodeType!==1||I18N_SKIP.test(e.nodeName)&&e.nodeName!=="INPUT"&&e.nodeName!=="TEXTAREA"||e.closest&&e.closest("[contenteditable],.noi18n"))return;const t=s=>{for(const l of["placeholder","aria-label","title"]){const r=s.getAttribute&&s.getAttribute(l);if(r){const o=i18nTxt(r);o!=null&&o!==r&&s.setAttribute(l,o)}}};t(e),e.querySelectorAll&&e.querySelectorAll("[placeholder],[aria-label],[title]").forEach(t);const a=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let i;const n=[];for(;i=a.nextNode();)n.push(i);n.forEach(i18nNode)}function i18nStart(){if(LANG==="ru"){if(!I18N_RU)if(window.I18N_RU_DATA)I18N_RU=window.I18N_RU_DATA;else{const e=document.createElement("script");e.src="i18n-ru.js?v=2f11d934",e.onload=()=>{I18N_RU=window.I18N_RU_DATA||{},i18nStart()},document.head.appendChild(e);return}document.documentElement.lang="ru",i18nNode(document.body),new MutationObserver(e=>{for(const t of e)if(t.type==="characterData")i18nNode(t.target);else if(t.type==="attributes"){const a=t.target.getAttribute(t.attributeName),i=a&&i18nTxt(a);i!=null&&i!==a&&t.target.setAttribute(t.attributeName,i)}else t.addedNodes.forEach(i18nNode)}).observe(document.body,{childList:!0,subtree:!0,characterData:!0,attributes:!0,attributeFilter:["placeholder","aria-label","title"]})}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",i18nStart):i18nStart();function quickPrefs(){const e=typeof themeGet=="function"?themeGet():"light",t={light:"dark",dark:"auto",auto:"light"}[e]||"dark",a={light:"Luminos",dark:"\xCEntunecat",auto:"Automat"}[e];return`<div class="qprefs"><button class="chip" onclick="themeSet('${t}');drawPop()">${I("palette")}${a}</button><button class="chip" onclick="langToggle()">${I("chat")}${LANG==="ru"?"Rom\xE2n\u0103":"\u0420\u0443\u0441\u0441\u043A\u0438\u0439"}</button></div>`}function moreOpen(){moreClose(),POP=null,drawPop();const e=ME(),t=new Set(BNAV.map(c=>c[0])),a=c=>c==="mesaje"?e&&S.msgUnread||0:c==="familie"&&e?invitesTo(e.id).length:0,i=c=>`<button class="mtile" ${c.t!=="l"&&S.page===c.p?'aria-current="page"':""} onclick="moreClose();${navGo(c)}"><span class="mic">${I(navIc(c))}${a(c.p)?`<span class="badge red">${a(c.p)}</span>`:""}</span><span>${esc(navLabel(c))}</span></button>`,n=[];let s=[];navModel().forEach(({g:c,items:u})=>{const d=u.filter(p=>p.t==="l"||!t.has(p.p));d.length&&(c?n.push([c.l,d]):s=s.concat(d))}),s.length&&n.push([n.length?"Altele":"",s]);const l=e?[["Contul meu",[["cont","Contul meu","user"],["setari","Set\u0103ri","settings"],...pageOff("premium")?[]:[["premium","Premium","crown"]]]]]:[],r=document.createElement("div");r.id="moresheet",r.className="moresheet",r.setAttribute("role","dialog"),r.setAttribute("aria-modal","true"),r.setAttribute("aria-label","Mai mult"),r.innerHTML=`<div class="mback" onclick="moreClose()"></div><div class="mpanel"><div class="mhead"><b>Mai mult</b><button class="iconbtn" onclick="moreClose()" aria-label="\xCEnchide">${I("x")}</button></div>
   ${n.map(([c,u])=>`${c?`<h4>${esc(c)}</h4>`:""}<div class="mgrd">${u.map(i).join("")}</div>`).join("")}
   ${l.map(([c,u])=>`<h4>${c}</h4><div class="mgrd">${u.map(([d,p,f])=>`<button class="mtile" onclick="moreClose();go('${d}')"><span class="mic">${I(f)}</span><span>${p}</span></button>`).join("")}</div>`).join("")}
   ${e?"":`<div class="rowacts"><button class="btn primary" onclick="moreClose();authModal('login')">${I("login")}Autentificare</button><button class="btn" onclick="moreClose();authModal('register')">Creeaz\u0103 cont</button></div>`}</div>`,document.body.appendChild(r),document.body.classList.add("noscroll"),setTimeout(()=>r.classList.add("on"),10);const o=r.querySelector(".mtile");o&&o.focus({preventScroll:!0})}function moreClose(){const e=document.getElementById("moresheet");e&&e.remove(),document.body.classList.remove("noscroll")}document.addEventListener("keydown",e=>{e.key==="Escape"&&document.getElementById("moresheet")&&moreClose()}),ROUTE_PAGES.push("setari","provocari","antrenori");const PAGE_ADM=["retete","nutritie","frigider","casa","lista","plan","fav","stats","bani","premium","familie","antrenor","antrenori","mesaje","provocari"],pageOffAll=e=>!!((S.pages||{})[e]||{}).off,PG_AUD=[["visitor","Vizitatori"],["member","Membri"],["trainer","Antrenori"],["moderator","Moderatori"],["admin","Administratori"]],audOk=e=>{const t=((S.pages||{})[e]||{}).aud;if(!Array.isArray(t)||!t.length)return!0;const a=ME(),i=a?a.role:"visitor";return i==="super"||t.includes(i)},pageOff=e=>pageOffAll(e)||!audOk(e)||e==="premium"&&appNoSell(),HIDE_OK=["nutritie","frigider","casa","lista","plan","fav","stats","bani","familie","antrenor","antrenori","mesaje","provocari"],myHid=e=>{const t=ME();return!!t&&(t.menuHide||[]).includes(e)};function offBanner(){if(!pageOffAll(S.page)){const e=((S.pages||{})[S.page]||{}).aud||[];return`<div class="box honey small offban">${I("eye")} Pagina e vizibil\u0103 doar pentru: <b>${esc(PG_AUD.filter(t=>e.includes(t[0])).map(t=>t[1]).join(", "))}</b>. O vezi pentru c\u0103 e\u0219ti \xEEn echip\u0103. <button class="link" onclick="S.atab='pages';go('admin')">Administrare \u2192 Pagini</button></div>`}return`<div class="box honey small offban">${I("eye")} Pagina este <b>dezactivat\u0103</b>: vizitatorii \u0219i utilizatorii nu o v\u0103d. O vezi doar tu, ca administrator. <button class="link" onclick="S.atab='pages';go('admin')">Administrare \u2192 Pagini</button></div>`}function kitchenGate(){return`<div class="card gate"><span class="ic h">${I("lock")}</span>${appNoSell()?`<h1>Pagina Cas\u0103</h1>
@@ -1739,9 +1739,10 @@ function jrActions() {
 }
 function jrPlanned(d) {
   const done = new Set(jrListAny(d).filter(x => x.recipe).map(x => x.recipe));
-  const rows = daySlots(d).map(m => ({ m, r: rec(S.plan[d + "|" + m]) })).filter(x => x.r && !done.has(x.r.id));
-  return rows.length ? `<div class="card panel jrplan"><h3>${I("cal")}<span>Din planificator</span></h3><ul class="jrul">${rows.map(x => `<li class="jrli"><span class="jrin"><b>${esc(x.r.n)}</b><span class="small muted">${esc(x.m)}${x.r.k ? " · " + num(x.r.k) + " kcal" : ""}</span></span>
-    <button class="btn sm" onclick="journalAdd({day:${jsq(d)},recipe:${jsq(x.r.id)},slot:${jsq(x.m)},planned:true})">${I("check")}Am mâncat</button></li>`).join("")}</ul></div>` : "";
+  // porția ta din planificator (×1,5 etc.) ajunge și în jurnal, cu caloriile ei
+  const rows = daySlots(d).map(m => ({ m, r: rec(S.plan[d + "|" + m]), me: typeof mpMe == "function" ? mpMe(pmeta(d + "|" + m)) : 1 })).filter(x => x.r && !done.has(x.r.id));
+  return rows.length ? `<div class="card panel jrplan"><h3>${I("cal")}<span>Din planificator</span></h3><ul class="jrul">${rows.map(x => `<li class="jrli"><span class="jrin"><b>${esc(x.r.n)}</b><span class="small muted">${esc(x.m)}${x.r.k ? " · " + num(Math.round(x.r.k * x.me)) + " kcal" : ""}</span></span>
+    <button class="btn sm" onclick="journalAdd({day:${jsq(d)},recipe:${jsq(x.r.id)},slot:${jsq(x.m)},planned:true${x.me !== 1 ? `,portions:${x.me}` : ""}})">${I("check")}Am mâncat</button></li>`).join("")}</ul></div>` : "";
 }
 function jrItem(x, mac) {
   const q = x.grams ? `${num(x.grams)} g` : x.portions ? `${num(x.portions)} ${+x.portions === 1 ? "porție" : "porții"}` : "";
@@ -3852,7 +3853,7 @@ function delPage() {
   const tabs = `<div class="atabs" role="tablist"><button role="tab" aria-selected="false" onclick="LEGAL_TAB='confidentialitate';draw()">${I("shield")}Confidențialitate</button><button role="tab" aria-selected="false" onclick="LEGAL_TAB='termeni';draw()">${I("info")}Termeni</button><button role="tab" aria-selected="true" onclick="LEGAL_TAB='stergere';draw()">${I("trash")}Ștergerea contului</button></div>`;
   const li = x => `<ul>${x.map(t => `<li>${t}</li>`).join("")}</ul>`;
   const mailBtn = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(mail) ? `<p><a class="btn sm" href="mailto:${esc(mail)}?subject=${encodeURIComponent("Ștergerea contului")}">${I("mail")}<span class="noi18n">${esc(mail)}</span></a></p>` : "";
-  return pagehead("Ștergerea contului", "Actualizat la 26.11.2026") + tabs + `
+  return pagehead("Ștergerea contului", "Actualizat la 11.12.2026") + tabs + `
   <article class="card legal delacc">
    <p>Îți poți șterge oricând contul ${a} și datele asociate: din aplicațiile pentru iPhone și Android sau de pe site.</p>
    <h2>Din aplicație sau de pe site</h2>
@@ -3862,9 +3863,9 @@ function delPage() {
    <h2>Dacă nu mai poți intra în cont</h2>
    <p>Trimite-ne un email de pe adresa contului, cu subiectul „Ștergerea contului”. Ștergem contul în cel mult 30 de zile și îți confirmăm pe email.</p>${mailBtn}
    <h2>Ce se șterge</h2>
-   ${li(["contul: numele, emailul, parola și poza de profil;", "frigiderul, listele de cumpărături, planificatorul, favoritele și meniurile salvate;", "jurnalul alimentar, greutatea, măsurătorile, apa, pașii și sportul;", "mesajele private, comentariile, notele date rețetelor, galeria și diplomele;", "rețetele tale nepublicate și importurile cu AI;", "locul tău în familie și în grupul antrenorului, abonamentele și notificările."])}
+   ${li(["contul: numele, emailul, parola și poza de profil;", "frigiderul, listele de cumpărături, planificatorul (cu preferințele pentru meniu), favoritele și meniurile salvate;", "jurnalul alimentar, greutatea, măsurătorile, apa, pașii și sportul;", "mesajele private, comentariile, notele date rețetelor, galeria și diplomele;", "rețetele tale nepublicate și importurile cu AI;", "locul tău în familie și în grupul antrenorului, abonamentele, codul de invitație și notificările."])}
    <h2>Ce rămâne</h2>
-   ${li(["rețetele tale publice rămân pe site, fără numele tău; dacă vrei să dispară, șterge-le înainte de a șterge contul;", "cheltuielile comune pe care le-ai adăugat în familie rămân la familie, fără numele tău;", "produsele adăugate de tine la scanarea codurilor de bare rămân în baza de produse, fără numele tău;", "raportările făcute de tine sau despre conținutul tău rămân, fără numele tău, pentru moderare;", "copiile de siguranță ale bazei de date se șterg automat în cel mult 30 de zile;", "rapoartele de eroare se șterg după 90 de zile;", "documentele contabile ale plăților, cât timp ne obligă legea."])}
+   ${li(["rețetele tale publice rămân pe site, fără numele tău; dacă vrei să dispară, șterge-le înainte de a șterge contul;", "cheltuielile comune pe care le-ai adăugat în familie rămân la familie, fără numele tău;", "produsele adăugate de tine la scanarea codurilor de bare rămân în baza de produse, fără numele tău;", "raportările făcute de tine sau despre conținutul tău rămân, fără numele tău, pentru moderare;", "evidența recomandărilor (data, prima plată și comisionul), fără numele tău, pentru contabilitate;", "copiile de siguranță ale bazei de date se șterg automat în cel mult 30 de zile;", "rapoartele de eroare se șterg după 90 de zile;", "documentele contabile ale plăților, cât timp ne obligă legea."])}
   </article>`;
 }
 { const o = PAGES.legal; PAGES.legal = function () { return LEGAL_TAB === "stergere" ? delPage() : o.apply(this, arguments); }; }
@@ -5017,6 +5018,1326 @@ REP_K.diploma = "Diplomă";
 I18N_PAT.push(
   [/^Deschide diploma (\d+)$/, m => `Открыть диплом ${m[1]}`],
   [/^Diplomele lui (.+)$/, m => `Дипломы: ${m[1]}`]
+);
+
+// ===================== Planificatorul: dietele, postul ortodox și alegerea rețetelor după țintă (11.12.2026) =====================
+// Partea fără interfață (testată și separat, în Node, cu t_plan_core.mjs):
+//  • ce conține o rețetă, după numele ingredientelor (carne și ce fel, pește, lactate, ouă, miere, gelatină, alcool, multe glucide);
+//  • dietele (vegetarian, vegan, pescatarian, low-carb, fără porc, fără carne roșie, halal) și „Nu-mi place”;
+//  • calendarul postului ortodox, pe stil vechi (Mitropolia Moldovei) sau nou (Mitropolia Basarabiei);
+//  • alegerea rețetelor pentru o zi, ca totalul să fie aproape de ținta de calorii și de proteine (cu porția fiecăruia
+//    între ½ și 2), cu cât mai puține repetări și cu ce e deja în frigider.
+
+// textul fără diacritice, cu litere mici: „Smântână Grasă” → „smantana grasa”
+const mpNorm = s => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ş/g, "s").replace(/ţ/g, "t").replace(/\s+/g, " ").trim();
+
+// produsele vegetale care poartă nume de lactate sau de carne, și câteva capcane („porcini” sunt ciuperci); le scoatem înainte de verificare
+const MP_PLANT = /\b(lapte|iaurt|smantana|frisca|branza|branzica|unt|carne|maioneza|cascaval)( vegetal[aei]?| vegan[aei]?| de post| de (cocos|migdale|soia|ovaz|orez|caju|alune|arahide|nuci|nuca|canepa|susan|cacao|shea|mazare|tofu))\b|\b(chiftel\w*|parjoal\w*|burger\w*|snitel\w*|carnat\w*|crenvurst\w*|perisoar\w*|sarmal\w*) (vegan\w*|vegetal\w*|de post|de (soia|legume|naut|linte|fasole|ciuperci|dovlecei|cartofi|morcovi|orez|varza|tofu|spanac|vinete|conopida|broccoli|quinoa|hrisca|mazare|post))\b|\b(ciuperci )?porcini\b|\botet de vin\b|\bagar( agar)?\b|\bgelatina vegetala\b|\bnuca de cocos\b/g;
+// mezelurile „de pui / de curcan / de vită” nu sunt din porc
+const MP_SPEC = /\b(salam\w*|carnat\w*|carnaciori|crenvurst\w*|parizer|sunca|pastrama|kaiser|bacon|mezeluri|jambon|chiftel\w*|perisoare|snitel\w*|ficat|carne tocata|carne|tocatura)( afumat\w*)? de (pui|curcan|gaina|vita|vitel|miel|oaie|berbec|rata|porc)\b/g;
+const MP_RE = {
+  poultry: /\b(pui|puiul|puiului|gaina|gainii|curcan\w*|rata|ratei|rate|gasca|gastei|prepelit\w*|bibilica)\b/,
+  beef: /\b(vita|vitel|vitei|vitelului|bovin\w*|vacuta|antricot|roastbeef|vrabioara)\b/,
+  lamb: /\b(miel|mielul|mielului|oaie|oaia|berbec\w*|capra|ied|iezi)\b/,
+  pork: /\b(porc\w*|bacon|sunca|slanina|costita|costite|ceafa|jambon|kaiser|prosciutto|pancetta|chorizo|untura|jumari|sorici|toba|caltabos|lebar\w*|guanciale|mortadela|salam\w*|carnat\w*|carnaciori|crenvurst\w*|parizer|mistret\w*)\b/,
+  game: /\b(iepure\w*|caprioar\w*|cerb)\b/,
+  // carne fără să spună ce fel (poate fi și porc: la „fără porc” și halal o ocolim)
+  meat: /\b(carne|carnea|carnii|tocata|tocatura|chiftel\w*|perisoar\w*|mititei|sarmal\w*|cotlet\w*|snitel\w*|friptur\w*|muschi|muschiulet\w*|ficat\w*|rinichi|pipote|ciolan|coaste|rasol|piftie|gulas|tochitur\w*|mezeluri|pastrama|frigarui|burger\w*)\b/,
+  fish: /\b(peste|pestele|pestelui|pesti|somon\w*|ton|tonul|macrou|hering\w*|scrumbi\w*|sprot\w*|sardin\w*|sardele|cod|pastrav\w*|crap|salau|stiuca|biban|caras|platica|merluciu\w*|hamsii|ansoa|anchois|icre|caviar|surimi|pangasius|dorada|calcan|halibut|tilapia|babusca|lup de mare|creveti|crevete|midii|calmar\w*|sepi[ae]|caracatit\w*|scoici|fructe de mare|homar|crab\w*|stridii)\b/,
+  dairy: /\b(lapte|laptele|laptelui|iaurt\w*|smantan\w*|frisc\w*|branz\w*|cascaval\w*|telemea|urda|cas|mozzarella|parmezan\w*|parmigiano|feta|ricotta|mascarpone|cheddar|gouda|brie|camembert|gorgonzola|emmental\w*|halloumi|burrata|chefir|kefir|zer|unt|untul|untului|ghee|cottage|ayran|sana|philadelphia)\b/,
+  egg: /\b(ou|oua|oul|ouale|oualor|ouă|galbenus\w*|albus\w*|maionez\w*|omleta|omlete)\b/,
+  honey: /\b(miere|mierea|mierii)\b/,
+  gel: /\b(gelatin\w*)\b/,
+  alc: /\b(vin|vinul|vinului|bere|berea|coniac\w*|rom|lichior\w*|vodca|votca|tuica|palinca|whisk(e)?y|vermut|sampanie|prosecco|rachiu|divin|cognac|brandy|tequila|gin|cidru)\b/,
+  carb: /\b(paine\w*|paste|spaghete|taitei|tagliatelle|penne|fusilli|lasagna|macaroane|orez\w*|cartof\w*|faina|malai|mamalig\w*|zahar\w*|ovaz|fulgi|gris|cuscus|bulgur|hrisca|quinoa|tortilla|lipi[ei]|chifl\w*|bagheta|biscuit\w*|aluat|foietaj|clatite|gem|dulceata|sirop|cereale|porumb|banan\w*|curmale|stafide|pizza|placint\w*|pesmet|crutoane)\b/,
+};
+// ce conține un ingredient (după nume)
+function mpIngCls(name) {
+  let s = " " + mpNorm(name) + " ";
+  s = s.replace(MP_PLANT, " ").replace(/\boua de prepelita\b/g, " oua ").replace(MP_SPEC, " $3 ");
+  const f = {}, has = k => MP_RE[k].test(s);
+  for (const k of ["poultry", "beef", "lamb", "pork", "game", "fish", "dairy", "egg", "honey", "gel", "alc", "carb"]) if (has(k)) f[k] = 1;
+  if (has("meat") && !f.poultry && !f.beef && !f.lamb && !f.pork && !f.game && !f.fish) f.unk = 1;
+  return f;
+}
+// ce conține o rețetă (cache pe obiectul rețetei; se reface dacă se schimbă ingredientele)
+const MP_CLS = new WeakMap();
+function mpCls(r) {
+  if (!r) return {};
+  const names = (r.i || []).map(x => String((x && x[0]) || "")).filter(Boolean);
+  const sig = names.join("|") || ("#" + (r.n || ""));
+  const c = MP_CLS.get(r);
+  if (c && c.sig === sig) return c.f;
+  const f = {};
+  (names.length ? names : [r.n || ""]).forEach(n => Object.assign(f, mpIngCls(n)));
+  if (f.poultry || f.beef || f.lamb || f.pork || f.game || f.unk) f.meat = 1;
+  if (f.beef || f.lamb || f.pork || f.game || f.unk) f.red = 1;
+  if (f.unk) f.maybePork = 1;
+  // fără ingrediente (doar numele) nu știm ce conține: o rețetă nemarcată „vegetariană” nu intră la diete și la post
+  if (!names.length && !r.veg && !f.meat && !f.fish) f.unknown = 1;
+  MP_CLS.set(r, { sig, f });
+  return f;
+}
+// low-carb: cel mult 20 g de glucide pe porție (sau sub un sfert din calorii); fără valori, după ingrediente
+function mpLowCarb(r) {
+  const k = +r.k || 0, c = +r.c || 0, p = +r.p || 0, f = +r.f || 0;
+  if (k > 0 && p + c + f > 0) return c <= 20 || (c * 4) / k <= 0.26;
+  return !mpCls(r).carb;
+}
+const MP_DIS = { key: "", re: [] };
+function mpDisHit(r, list) {
+  const key = list.join("|");
+  if (MP_DIS.key !== key) {
+    MP_DIS.key = key;
+    MP_DIS.re = list.map(t => { const n = mpNorm(t); return n ? [t, new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))] : null; }).filter(Boolean);
+  }
+  if (!MP_DIS.re.length) return null;
+  const txt = (r.i || []).map(x => mpNorm(x && x[0])).join(" | ") || mpNorm(r.n);
+  const h = MP_DIS.re.find(([, re]) => re.test(txt));
+  return h ? h[0] : null;
+}
+// de ce NU se potrivește o rețetă cu preferințele (și cu ziua de post); null = se potrivește
+// dt: tipul zilei din calendarul postului: "fast" (post), "fish" (dezlegare la pește), "dairy" (săptămâna brânzei), "free" / null
+function mpWhy(r, pr, dt) {
+  if (!r) return "nu există";
+  pr = pr || {};
+  const c = mpCls(r), diet = pr.diet || "all";
+  if ((pr.nolike || []).includes(r.id)) return "nu-ți place";
+  if ((pr.dislikes || []).length) { const h = mpDisHit(r, pr.dislikes); if (h) return "conține " + h; }
+  const strict = diet !== "all" || pr.noPork || pr.noRed || pr.halal || dt === "fast" || dt === "fish" || dt === "dairy";
+  if (c.unknown && strict) return "nu știm ce ingrediente are";
+  if ((diet === "veg" || diet === "vegan" || diet === "pesc") && c.meat) return "conține carne";
+  if ((diet === "veg" || diet === "vegan") && c.fish) return "conține pește";
+  if ((diet === "veg" || diet === "vegan" || diet === "pesc" || pr.halal) && c.gel) return "conține gelatină";
+  if (diet === "vegan" && (c.dairy || c.egg || c.honey)) return c.dairy ? "conține lactate" : c.egg ? "conține ouă" : "conține miere";
+  if ((pr.noPork || pr.halal) && c.pork) return "conține carne de porc";
+  if ((pr.noPork || pr.halal) && c.maybePork) return "carne fără să știm ce fel (poate fi porc)";
+  if (pr.halal && c.alc) return "conține alcool";
+  if (pr.noRed && c.red) return "conține carne roșie";
+  if (pr.lowCarb && !mpLowCarb(r)) return "are multe glucide";
+  if (dt === "fast" || dt === "fish") {
+    if (c.meat) return "zi de post: fără carne";
+    if (c.dairy) return "zi de post: fără lactate";
+    if (c.egg) return "zi de post: fără ouă";
+    if (c.fish && dt === "fast") return "zi de post: fără pește";
+  }
+  if (dt === "dairy" && c.meat) return "săptămâna brânzei: fără carne";
+  return null;
+}
+
+// ---------- calendarul postului ortodox ----------
+// Paștele ortodox (calculul iulian), în calendarul civil (+13 zile, valabil 1900–2099)
+function mpPascha(y) {
+  const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7, m = Math.floor((d + e + 114) / 31), day = ((d + e + 114) % 31) + 1;
+  return Date.UTC(y, m - 1, day + 13);
+}
+// tipul zilei: { t: "fast" | "fish" | "dairy" | "free", n: numele } sau null (zi obișnuită)
+// stil vechi (Mitropolia Moldovei): sărbătorile fixe cu 13 zile mai târziu; pește în miercurile și vinerile dintre Duminica
+// Tomii și Rusalii (rânduiala rusă). Stil nou (Mitropolia Basarabiei): datele civile. În Postul Crăciunului și al Apostolilor
+// peștele e doar sâmbăta și duminica (și la sărbătorile mari), varianta mai strictă comună ambelor calendare.
+function mpFast(isoS, style) {
+  if (style !== "old" && style !== "new") return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoS || ""));
+  if (!m) return null;
+  const DAY = 864e5, t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const off = Math.round((t - mpPascha(+m[1])) / DAY);
+  const cd = new Date(t - (style === "old" ? 13 : 0) * DAY), md = (cd.getUTCMonth() + 1) * 100 + cd.getUTCDate();
+  const dow = new Date(t).getUTCDay(), wf = dow === 3 || dow === 5, we = dow === 0 || dow === 6;
+  const R = (k, n) => ({ t: k, n });
+  // perioadele fără post (harți) și săptămâna brânzei
+  if (md >= 1225 || md <= 104) return R("free", "Sfintele Sărbători: fără post");
+  if (off >= -69 && off <= -64) return R("free", "Săptămâna Vameșului și a Fariseului: fără post");
+  if (off >= -55 && off <= -49) return R("dairy", "Săptămâna brânzei: fără carne");
+  if (off >= 0 && off <= 6) return R("free", "Săptămâna Luminată: fără post");
+  if (off >= 50 && off <= 56) return R("free", "Săptămâna Sfintei Treimi: fără post");
+  // Postul Mare
+  if (off >= -48 && off <= -1) {
+    if (off === -7) return R("fish", "Floriile: dezlegare la pește");
+    if (md === 325 && off <= -3) return R("fish", "Buna Vestire: dezlegare la pește");
+    return R("fast", "Postul Mare");
+  }
+  // Postul Sfinților Apostoli Petru și Pavel: de luni după Duminica Tuturor Sfinților până pe 28 iunie
+  if (off >= 57 && md >= 501 && md <= 628) return md === 624 || we ? R("fish", "Postul Sfinților Apostoli: dezlegare la pește") : R("fast", "Postul Sfinților Apostoli");
+  // Postul Adormirii Maicii Domnului: 1–14 august
+  if (md >= 801 && md <= 814) return md === 806 ? R("fish", "Schimbarea la Față: dezlegare la pește") : R("fast", "Postul Adormirii Maicii Domnului");
+  // Postul Crăciunului: 15 noiembrie – 24 decembrie
+  if (md >= 1115 && md <= 1224) return (we && md <= 1219) || md === 1121 || md === 1206 ? R("fish", "Postul Crăciunului: dezlegare la pește") : R("fast", "Postul Crăciunului");
+  // zilele de post de sine stătătoare
+  if (md === 105) return R("fast", "Ajunul Bobotezei");
+  if (md === 829) return R("fast", "Tăierea capului Sfântului Ioan Botezătorul");
+  if (md === 914) return R("fast", "Înălțarea Sfintei Cruci");
+  // miercurea și vinerea
+  if (wf) {
+    if (md === 106) return null;   // Boboteaza: fără post
+    if ([202, 325, 624, 629, 806, 815, 908, 1121].includes(md)) return R("fish", "Sărbătoare: dezlegare la pește");
+    if (off === 24) return R("fish", "Înjumătățirea Cincizecimii: dezlegare la pește");
+    if (style === "old" && off >= 7 && off <= 48) return R("fish", (dow === 3 ? "Miercuri" : "Vineri") + ": dezlegare la pește");
+    return R("fast", dow === 3 ? "Miercuri: post" : "Vineri: post");
+  }
+  return null;
+}
+
+// ---------- alegerea rețetelor pentru o zi ----------
+const MP_MULT = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+const MP_SHARE = { "Mic dejun": 0.25, "Prânz": 0.35, "Cină": 0.3, "Gustare": 0.1, "Chindie": 0.1 };
+const mpShare = s => MP_SHARE[s] || MP_SHARE[String(s).replace(/ \d+$/, "")] || 0.1;
+// porția mai mare sau mai mică decât una obișnuită costă din ce în ce mai mult: ×1,25 aproape nimic, ×2 mult (atunci e mai bună o gustare)
+const mpMeCost = me => { const d = Math.abs(me - 1); return d * 0.05 + d * d * 0.25; };
+// scorul unei zile (mai mic = mai bine): cât de departe e de țintă, proteinele lipsă, porțiile neobișnuite, repetările
+function mpScore(o, picks) {
+  let K = o.fixK || 0, Pk = o.fixP || 0, s = 0;
+  const seen = {};
+  for (const x of picks) {
+    if (!x) continue;
+    K += (+x.c.r.k || 0) * x.me; Pk += (+x.c.r.p || 0) * x.me;
+    s += mpMeCost(x.me) + ((o.used && o.used.get(x.c.r.id)) || 0) * 0.35 + (seen[x.c.r.id] ? 2 : 0) - (x.c.have || 0) * 0.15 - (x.c.fav ? 0.05 : 0) - (x.c.j || 0) - (x.c.b || 0);
+    seen[x.c.r.id] = 1;
+  }
+  if (o.T) { const dk = Math.abs(K - o.T) / o.T; s += dk <= 0.05 ? dk * 2 : 0.1 + (dk - 0.05) * 6; }
+  if (o.P) s += (Math.max(0, o.P - Pk) / o.P) * 3;
+  return { s, K, P: Pk };
+}
+// o = { slots: [nume], cand: { slot: [{ r, have, fav, j, b }] }, T, P, fixK, fixP, used: Map }
+// întoarce { picks: { slot: { id, me } }, K, P, missing: [sloturi fără nicio rețetă potrivită] }
+function mpBestDay(o) {
+  const slots = o.slots.filter(s => (o.cand[s] || []).length), missing = o.slots.filter(s => !(o.cand[s] || []).length);
+  const mults = o.T ? MP_MULT : [1];
+  const cur = slots.map(() => null);
+  // început: fiecare masă, pe rând, cât mai aproape de partea ei din țintă
+  const totShare = slots.reduce((a, s) => a + mpShare(s), 0) || 1;
+  slots.forEach((s, i) => {
+    const want = o.T ? Math.max(0, o.T - (o.fixK || 0)) * mpShare(s) / totShare : 0;
+    let best = null, bs = Infinity;
+    for (const c of o.cand[s]) for (const me of mults) {
+      const sc = (o.T ? Math.abs((+c.r.k || 0) * me - want) / o.T * 3 : 0) + mpMeCost(me) + ((o.used && o.used.get(c.r.id)) || 0) * 0.35
+        + (cur.some(x => x && x.c.r.id === c.r.id) ? 2 : 0) - (c.have || 0) * 0.15 - (c.fav ? 0.05 : 0) - (c.j || 0) - (c.b || 0);
+      if (sc < bs) { bs = sc; best = { c, me }; }
+    }
+    cur[i] = best;
+  });
+  // apoi îmbunătățim pe rând fiecare masă, cu toată ziua în vedere (câteva treceri, până nu se mai schimbă nimic)
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (let i = 0; i < slots.length; i++) {
+      let best = cur[i], bs = mpScore(o, cur).s;
+      for (const c of o.cand[slots[i]]) for (const me of mults) {
+        cur[i] = { c, me };
+        const sc = mpScore(o, cur).s;
+        if (sc < bs - 1e-9) { bs = sc; best = cur[i]; changed = true; }
+      }
+      cur[i] = best;
+    }
+    if (!changed) break;
+  }
+  const fin = mpScore(o, cur), picks = {};
+  slots.forEach((s, i) => { if (cur[i]) picks[s] = { id: cur[i].c.r.id, me: cur[i].me }; });
+  return { picks, K: fin.K, P: fin.P, s: fin.s, missing };
+}
+// starea unei zile față de țintă: ok (±10% și proteinele de cel puțin 90%), warn (±20%, 75%), bad
+function mpSt(K, Pk, T, P) {
+  if (!T) return null;
+  const dk = Math.abs(K - T) / T, pp = P ? Pk / P : 1;
+  return dk <= 0.1 && pp >= 0.9 ? "ok" : dk <= 0.2 && pp >= 0.75 ? "warn" : "bad";
+}
+
+// ===================== Planificatorul: ținte, diete, post, schimbări rapide, resturi, săptămâna-exemplu (11.12.2026) =====================
+// Folosește partea fără interfață din plan_core.js (mpWhy, mpFast, mpBestDay, mpSt).
+//  1. „Planificare automată” completează zilele spre caloriile ȘI proteinele din „Ținta ta” (porția fiecăruia între ½ și 2);
+//     fiecare zi are totalul față de țintă (verde / galben / roșu), iar la sfârșit spunem deschis ce zile nu se pot atinge și de ce.
+//  2. Schimbări rapide: „Schimbă masa” (cu ce se schimbă la calorii și în listă), „Am mâncat în oraș”, „Nu-mi place”,
+//     „Refă restul săptămânii” (doar mesele puse automat; ce ai ales tu rămâne).
+//  3. Preferințe: dieta (vegetarian, vegan, pescatarian), fără porc, fără carne roșie, halal, low-carb și postul ortodox
+//     (stil vechi sau nou). Se salvează în cont (prefs.plan), pe toate dispozitivele.
+//  5. Gătești o dată, mănânci de două ori: cina de luni = prânzul de marți (porțiile se pun la masa gătită, resturile nu mai
+//     cer ingrediente); rețetele arată cantitățile pentru o porție, pentru familie și pentru toată rețeta.
+//  9. Săptămâna-exemplu: din calculatorul de calorii, și pentru vizitatori, înainte de cont sau de plată.
+// Câmpuri noi în S.pmeta[zi|masă]: auto (pusă de planificator), me (porția ta), out ({n, k, p}: „în oraș”),
+// lo (resturi de la masa…), lo2 / lo2p (masa gătită dublu: unde merg resturile și câte porții), autoSlot (gustare adăugată automat).
+UK.push("mprefs");
+Object.assign(PATHS, {
+  swap: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  thumbdown: '<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>',
+  pot: '<path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>',
+  sliders: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/>',
+  fish: '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>'
+});
+
+// ---------- preferințele (în cont, cu ora salvării; cea mai nouă câștigă) ----------
+const MP_DEF = { diet: "all", lowCarb: false, noPork: false, noRed: false, halal: false, fast: "off", dislikes: [], nolike: [], people: null, batch: false, ts: 0 };
+const MPX = { pushed: 0, last: null, dis: [], nol: [] };
+function mp() {
+  const p = S.mprefs && typeof S.mprefs == "object" ? S.mprefs : {};
+  return { ...MP_DEF, ...p, dislikes: Array.isArray(p.dislikes) ? p.dislikes : [], nolike: Array.isArray(p.nolike) ? p.nolike : [] };
+}
+const mpPeople = () => Math.max(1, Math.min(12, Math.round(+mp().people || +S.people || 1)));
+const mpKnowPeople = () => +mp().people > 0 || +S.people > 0;
+function mpSet(ch) {
+  S.mprefs = { ...mp(), ...ch, ts: Date.now() };
+  if (+ch.people > 0) S.people = +ch.people;
+  save(); mpPush();
+}
+async function mpPush() {
+  if (!SRV || !ME()) return;
+  const uid = S.uid, r = await api("/me/prefs", { method: "PUT", body: { plan: S.mprefs }, noConsent: true });
+  const p = r.ok && r.data && r.data.prefs && r.data.prefs.plan;
+  if (p && S.uid === uid) { const a = ME(); a && (a.planSrv = p); S.mprefs = { ...p }; persist(); }
+}
+{ const o = srvMirror; srvMirror = function (u) {
+  const a = o.apply(this, arguments);
+  try { if (a && u && "plan" in u) { a.planSrv = u.plan && typeof u.plan == "object" ? u.plan : null; setTimeout(() => mpFromMe(a.id), 0); } } catch (x) {}
+  return a;
+}; }
+function mpFromMe(uid) {
+  const a = ME(); if (!a || a.id !== uid || S.uid !== uid || !("planSrv" in a)) return;
+  const loc = S.mprefs && typeof S.mprefs == "object" ? S.mprefs : null, srv = a.planSrv, lt = loc ? +loc.ts || 0 : 0, st = srv ? +srv.ts || 0 : 0;
+  if (srv && (!loc || st > lt)) { S.mprefs = { ...srv }; if (+srv.people > 0) S.people = +srv.people; persist(); editing() || draw(); }
+  else if (loc && lt > st && !MPX.pushed) { MPX.pushed = 1; mpPush(); }
+}
+
+// ---------- ajutoare ----------
+const mpGoal = () => { const g = S.goal; return g && typeof g == "object" && +g.kcal > 0 ? g : null; };
+// ținta folosită: caloriile doar dacă rețetele au calorii; proteinele doar dacă rețetele au proteine (pachetul cu valori complete)
+function mpTgt() {
+  const g = mpGoal(), all = recipes();
+  const T = g && all.some(r => +r.k > 0) ? +g.kcal : 0, P = T && +g.prot > 0 && all.some(r => +r.p > 0) ? +g.prot : 0;
+  return { T, P, gT: g ? +g.kcal : 0, gP: g ? +g.prot || 0 : 0 };
+}
+const mpMe = m => { const x = +((m || {}).me); return x >= 0.25 && x <= 3 ? x : 1; };
+const mpOut = m => (m && m.out && typeof m.out == "object" ? m.out : null);
+const mpKey = (d, s) => d + "|" + s;
+const mpWeek = () => [...Array(7)].map((x, i) => iso(addD(planMon(), i)));
+const mpFmt = x => String(Math.round(x * 100) / 100).replace(".", ",");
+const mpPor = me => Math.max(1, Math.ceil(mpPeople() - 1 + (me || 1) - 1e-9));
+const mpDayT = d => { const f = mpFast(d, mp().fast); return f ? f.t : null; };
+const mpOnList = k => (S.shop || []).some(i => i && i.src && i.src.s && i.src.s[srcKey(k)] != null);
+const mpDayN = d => dayName(new Date(d + "T00:00"));
+const MP_SLOT_ART = { "Mic dejun": "micul dejun", "Prânz": "prânzul", "Cină": "cina", Gustare: "gustarea", Chindie: "chindia" };
+const mpLoTxt = src => { const [d, s] = String(src).split("|"); return `resturi de la ${MP_SLOT_ART[mealType(s)] || String(s).toLowerCase()} de ${mpDayN(d).toLowerCase()}`; };
+// totalul unei zile (porția ta din fiecare masă + mesele „în oraș”)
+function mpDayStat(d) {
+  let k = 0, p = 0, n = 0, pk = 0;
+  daySlots(d).forEach(s => {
+    const key = mpKey(d, s), m = pmeta(key), r = rec(S.plan[key]), o = mpOut(m);
+    if (r) { const me = mpMe(m); k += (+r.k || 0) * me; p += (+r.p || 0) * me; n++; if (+r.p > 0) pk++; }
+    else if (o) { k += +o.k || 0; p += +o.p || 0; n++; if (+o.p > 0) pk++; }
+  });
+  return { k: Math.round(k), p: Math.round(p), n, pk };
+}
+dayKcal = function (d) { return mpDayStat(d).k; };
+goalDay = function () { return ""; };   // insigna veche: acum rândul de sub titlul zilei (mpDayRow)
+// leagăturile pentru resturi: dacă una din cele două mese s-a schimbat (mutată, înlocuită, ștearsă), cealaltă redevine obișnuită
+function mpLoFix() {
+  const pm = S.pmeta || {}; let ch = false;
+  for (const [k, m] of Object.entries(pm)) {
+    if (!m || !m.lo) continue;
+    const sm = pm[m.lo];
+    if (!(sm && S.plan[k] && S.plan[m.lo] === S.plan[k] && sm.lo2 === k)) { delete m.lo; ch = true; }
+  }
+  for (const [k, m] of Object.entries(pm)) {
+    if (!m || !m.lo2) continue;
+    const lm = pm[m.lo2];
+    if (!(lm && lm.lo === k && S.plan[k] && S.plan[k] === S.plan[m.lo2])) {
+      const r = rec(S.plan[k]), base = +m.por || (r ? recPor(r) : 1);
+      m.por = Math.max(1, base - (+m.lo2p || 0)); delete m.lo2; delete m.lo2p; ch = true;
+    }
+  }
+  for (const [k, m] of Object.entries(pm)) if (!m || !Object.keys(m).length) { delete pm[k]; ch = true; }
+  return ch;
+}
+// resturile nu mai cer ingrediente (le are deja masa gătită dublu, care are porțiile în plus)
+{ const o = mealIngs; mealIngs = function (r, m) {
+  if (m && m.lo && r && S.plan[m.lo] === r.id && pmeta(m.lo).lo2) return [];
+  return o.apply(this, arguments);
+}; }
+// „Gătit pentru săptămână”: porțiile resturilor sunt deja la masa gătită
+{ const o = weekData; weekData = function () {
+  const w = o.apply(this, arguments);
+  try {
+    w.rows.forEach(x => {
+      const m = pmeta(x.pk);
+      if (m.lo && S.plan[m.lo] === x.r.id && w.rows.some(y => y.pk === m.lo)) { const e = w.recs.find(y => y.r.id === x.r.id); if (e) e.por = Math.max(0, e.por - (+m.por || recPor(x.r))); }
+    });
+  } catch (x) {}
+  return w;
+}; }
+// „Salvează” din fereastra mesei: păstrăm porția ta și resturile (fereastra veche le-ar pierde); o masă atinsă nu mai e „automată”
+{ const o = mealSave; mealSave = function (e) {
+  if (!e || e.type !== "plan") return o.apply(this, arguments);
+  const k = e.k + "|" + e.key, old = { ...pmeta(k) }, sel = $("mpme") ? +$("mpme").value : 0, porIn = $("mmp") ? Math.round(+$("mmp").value) : 0;
+  const r0 = o.apply(this, arguments);
+  try {
+    const m = (S.pmeta && S.pmeta[k]) || {}, keep = {}, r = rec(S.plan[k]);
+    if (old.lo) keep.lo = old.lo;
+    if (old.lo2) { keep.lo2 = old.lo2; keep.lo2p = old.lo2p; }
+    const me = sel || mpMe(old);
+    if (me !== 1) keep.me = me;
+    if (sel && sel !== mpMe(old) && r && porIn === (+old.por || recPor(r))) keep.por = mpPor(sel) + (old.lo2 ? +old.lo2p || 0 : 0);
+    if (Object.keys(keep).length && S.plan[k]) { S.pmeta = S.pmeta || {}; S.pmeta[k] = { ...m, ...keep }; save(); draw(); }
+  } catch (x) {}
+  return r0;
+}; }
+// o rețetă pusă de mână în plan: porțiile pentru câte persoane sunt în casă (dacă știm)
+{ const o = mealSetRecipe; mealSetRecipe = function (e) {
+  const r0 = o.apply(this, arguments);
+  try {
+    if (e && e.type === "plan" && mpKnowPeople()) {
+      const k = e.k + "|" + e.key, r = rec(S.plan[k]);
+      if (r && !pmeta(k).por && mpPeople() !== recPor(r)) { S.pmeta = S.pmeta || {}; S.pmeta[k] = { ...pmeta(k), por: mpPeople() }; save(); draw(); }
+    }
+  } catch (x) {}
+  return r0;
+}; }
+{ const o = planPut; planPut = function (d, meal, id) {
+  const before = new Set(daySlots(d).filter(s => S.plan[mpKey(d, s)] === id));
+  const r0 = o.apply(this, arguments);
+  try {
+    if (r0 && mpKnowPeople()) {
+      const r = rec(id);
+      daySlots(d).forEach(s => { const k = mpKey(d, s); if (r && S.plan[k] === id && !before.has(s) && !pmeta(k).por && mpPeople() !== recPor(r)) { S.pmeta = S.pmeta || {}; S.pmeta[k] = { ...pmeta(k), por: mpPeople() }; } });
+      save();
+    }
+  } catch (x) {}
+  return r0;
+}; }
+// ștergerea unei mese: resturile ei rămân în plan ca mese obișnuite; resturile șterse scad porțiile mesei gătite
+{ const o = mealClear; mealClear = function (e) {
+  let lk = null, src = null, srcList = false, list = false;
+  if (e && e.type === "plan") {
+    const k = e.k + "|" + e.key, m = pmeta(k);
+    if (m.lo2 && pmeta(m.lo2).lo === k && S.plan[m.lo2]) { lk = m.lo2; list = mpOnList(k); }
+    if (m.lo && pmeta(m.lo).lo2 === k) { src = m.lo; srcList = mpOnList(m.lo); }
+  }
+  const r0 = o.apply(this, arguments);
+  try {
+    if (lk && S.pmeta && S.pmeta[lk]) { delete S.pmeta[lk].lo; if (list) planShopOne(lk); }
+    if (src && S.pmeta && S.pmeta[src]) { mpLoFix(); if (srcList) { shopDropSrc([src]); planShopOne(src); } }
+    if (lk || src) { save(); draw(); }
+  } catch (x) {}
+  return r0;
+}; }
+
+// ---------- planificarea (zile întregi) ----------
+function mpCand(pool, slot, pr, dt, o) {
+  return pool.filter(r => fitsMeal(r, slot) && !mpWhy(r, pr, dt)).map(r => ({
+    r, have: o.av ? compat(r, o.av) / Math.max(1, (r.i || []).length) : 0, fav: (S.fav || []).includes(r.id), j: (o.J && o.J[r.id]) || 0, b: o.b ? o.b(r) : 0 }));
+}
+// days: zilele de completat (din săptămâna văzută); o.redo: întâi scoatem mesele puse automat (o.redoKeys: doar acestea)
+function mpRun(days, o = {}) {
+  const pr = mp(), { T, P } = mpTgt(), pool = recipes().filter(r => !T || +r.k > 0), av = avail(), J = {};
+  pool.forEach(r => (J[r.id] = Math.random() * 0.03));
+  const snap = undoSnap(["plan", "pmeta", "pdays", "ppos", "shop"]);
+  let dropped = 0;
+  if (o.redo) {
+    const rm = [];
+    days.forEach(d => daySlots(d).forEach(s => { const k = mpKey(d, s), m = pmeta(k); if (m.auto && S.plan[k] && (!o.redoKeys || o.redoKeys.includes(k))) rm.push(k); }));
+    if (rm.length) dropped = shopDropSrc(rm);
+    rm.forEach(k => {
+      const i = k.indexOf("|"), d = k.slice(0, i), s = k.slice(i + 1), m = pmeta(k);
+      delete S.plan[k];
+      if (S.pmeta) m.t && !m.autoSlot ? (S.pmeta[k] = { t: m.t }) : delete S.pmeta[k];
+      if (m.autoSlot && isExtra(s)) { S.pdays[d] = daySlots(d).filter(x => x !== s && isExtra(x)); S.ppos && delete S.ppos[k]; }
+    });
+    mpLoFix();
+  }
+  // de câte ori e deja fiecare rețetă în săptămână (resturile nu se numără)
+  const used = new Map();
+  mpWeek().forEach(d => daySlots(d).forEach(s => { const k = mpKey(d, s), id = S.plan[k]; if (id && !pmeta(k).lo) used.set(id, (used.get(id) || 0) + 1); }));
+  const placed = [], rep = [];
+  days.forEach(d => {
+    const dt = mpDayT(d), slots = daySlots(d);
+    let fixK = 0, fixP = 0;
+    const open = [];
+    slots.forEach(s => {
+      const k = mpKey(d, s), m = pmeta(k), r = rec(S.plan[k]), out = mpOut(m);
+      if (r) { fixK += (+r.k || 0) * mpMe(m); fixP += (+r.p || 0) * mpMe(m); }
+      else if (out) { fixK += +out.k || 0; fixP += +out.p || 0; }
+      else open.push(s);
+    });
+    // gătit dublu: cina de ieri devine prânzul de azi (dacă se potrivește cu ziua de azi)
+    if (pr.batch && open.includes("Prânz")) {
+      const pk = mpKey(iso(addD(new Date(d + "T00:00"), -1)), "Cină"), pm = pmeta(pk), r = rec(S.plan[pk]);
+      if (r && !pm.lo && !pm.lo2 && fitsMeal(r, "Prânz") && !mpWhy(r, pr, dt)) {
+        const me = mpMe(pm), lk = mpKey(d, "Prânz"), lp = mpPor(me), t0 = pmeta(lk).t;
+        S.plan[lk] = r.id; S.pmeta = S.pmeta || {};
+        S.pmeta[lk] = { auto: 1, lo: pk, ...(t0 ? { t: t0 } : {}), ...(me !== 1 ? { me } : {}), por: lp };
+        S.pmeta[pk] = { ...pm, lo2: lk, lo2p: lp, por: (+pm.por || recPor(r)) + lp };
+        fixK += (+r.k || 0) * me; fixP += (+r.p || 0) * me; open.splice(open.indexOf("Prânz"), 1); placed.push(lk);
+      }
+    }
+    let res = { picks: {}, missing: [] }, snack = false;
+    if (open.length) {
+      const nd = iso(addD(new Date(d + "T00:00"), 1)), ndt = mpDayT(nd), cand = {};
+      const lunchNext = pr.batch && days.includes(nd) && !S.plan[mpKey(nd, "Prânz")] && !mpOut(pmeta(mpKey(nd, "Prânz")));
+      open.forEach(s => (cand[s] = mpCand(pool, s, pr, dt, { av, J, b: s === "Cină" && lunchNext ? r => (fitsMeal(r, "Prânz") && !mpWhy(r, pr, ndt) ? 0.08 : 0) : null })));
+      res = mpBestDay({ slots: open, cand, T, P, fixK, fixP, used });
+      // prea puțin pentru țintă: încercăm și o gustare
+      if (T && o.snack !== false && !slots.some(s => mealType(s) === "Gustare")) {
+        const sc = mpCand(pool, "Gustare", pr, dt, { av, J });
+        if (sc.length) {
+          const r2 = mpBestDay({ slots: [...open, "Gustare"], cand: { ...cand, Gustare: sc }, T, P, fixK, fixP, used });
+          if (r2.picks.Gustare && r2.s + MP_SNACK < res.s) { res = r2; snack = true; }
+        }
+      }
+      Object.entries(res.picks).forEach(([s, x]) => {
+        let slot = s;
+        if (s === "Gustare" && snack) { if (!addDaySlot(d, "Gustare")) return; slot = daySlots(d).filter(y => mealType(y) === "Gustare").pop(); }
+        const k = mpKey(d, slot), t0 = pmeta(k).t;
+        S.plan[k] = x.id; S.pmeta = S.pmeta || {};
+        S.pmeta[k] = { auto: 1, ...(t0 ? { t: t0 } : {}), ...(x.me !== 1 ? { me: x.me } : {}), por: mpPor(x.me), ...(s === "Gustare" && snack ? { autoSlot: 1 } : {}) };
+        used.set(x.id, (used.get(x.id) || 0) + 1); placed.push(k);
+      });
+    }
+    const st = mpDayStat(d);
+    rep.push({ d, dt, k: st.k, p: st.p, n: st.n, missing: res.missing || [], st: mpSt(st.k, P && st.pk ? st.p : 0, T, P && st.pk ? P : 0) });
+  });
+  mpLoFix();
+  if (dropped) placed.forEach(k => planShopOne(k));   // lista era făcută din mesele scoase: o completăm pentru cele noi
+  save(); draw();
+  MPX.last = snap;
+  return { placed, rep, snap, dropped, T, P };
+}
+const MP_SNACK = 0.15;   // o gustare în plus „costă” cât o porție de ×1,7: o punem doar când ajută clar
+const mpDaysFrom = () => { const t = todayS(), w = mpWeek(); return w.some(d => d >= t) ? w.filter(d => d >= t) : w; };
+function mpAuto() {
+  if (!feat("auto_plan")) return featLocked("auto_plan");
+  const res = mpRun(mpDaysFrom());
+  mpAfter(res, res.placed.length ? "Am completat săptămâna" : "Săptămâna e deja planificată", "Săptămâna e deja planificată. Golește mesele pe care vrei să le aleg eu sau folosește „Refă restul săptămânii”.");
+}
+function mpRedo() {
+  if (!feat("auto_plan")) return featLocked("auto_plan");
+  ask("Refaci restul săptămânii?", "Aleg din nou mesele puse automat, de azi până duminică, după ținta și preferințele tale. Mesele alese de tine și cele „în oraș” rămân neatinse.", "Refă", () => {
+    const res = mpRun(mpDaysFrom(), { redo: true });
+    mpAfter(res, res.placed.length ? "Am refăcut restul săptămânii" : "Nu am avut ce reface", "");
+  });
+}
+function mpRedoDay(d) {
+  if (!feat("auto_plan")) return featLocked("auto_plan");
+  closeModal();
+  const res = mpRun([d], { redo: true });
+  mpAfter(res, res.placed.length ? "Am refăcut ziua" : "Ziua e deja planificată", "");
+}
+autoPlan = mpAuto;
+goalPlan = function () { return mpAuto(); };
+function mpUndo() { if (!MPX.last) return; Object.entries(MPX.last).forEach(([k, v]) => { S[k] = v; }); MPX.last = null; save(); closeModal(); draw(); toast("Am pus totul la loc"); }
+// după planificare: totul în regulă → un mesaj; altfel, raportul pe zile, spus deschis
+const mpTr = s => (LANG === "ru" && I18N_RU ? i18nW(s) : s);
+function mpAfter(res, msg, empty) {
+  const badDays = res.rep.filter(x => (x.n || x.missing.length) && (x.st === "warn" || x.st === "bad" || x.missing.length));
+  if (!res.placed.length && !badDays.length) return toast(empty || msg);
+  if (!badDays.length) return undoToast(msg, res.snap);
+  mpReport(res, msg);
+}
+function mpWhyDay(x, T, P) {
+  const out = [];
+  if (x.missing.length) out.push(`Nicio rețetă potrivită pentru ${x.missing.map(s => MP_SLOT_ART[mealType(s)] || s.toLowerCase()).join(", ")}${x.dt === "fast" || x.dt === "fish" ? " într-o zi de post" : ""}.`);
+  if (T && x.k < T * 0.9) out.push(`Lipsesc cam ${num(Math.round((T - x.k) / 10) * 10)} kcal: rețetele potrivite sunt prea ușoare, chiar și cu porții mai mari.`);
+  if (T && x.k > T * 1.1) out.push(`Cu ${num(Math.round((x.k - T) / 10) * 10)} kcal peste țintă: mesele alese de tine sau cele din oraș au deja multe calorii.`);
+  if (P && x.p < P * 0.9) out.push(`Proteine: ${x.p} din ${P} g.${x.dt === "fast" || x.dt === "fish" ? " În zilele de post ajută fasolea, lintea, năutul și tofu." : ""}`);
+  return out;
+}
+function mpReport(res, title) {
+  const { T, P } = res;
+  openModal(`<div class="sheet-b"><div style="padding-right:36px"><p class="eyebrow">${I("target")} Planificare</p><h2 style="font-size:22px">${esc(title)}</h2>
+  <p class="small muted">${T ? "Unele zile nu ajung la țintă cu rețetele potrivite. Ți le arătăm deschis, ca să le poți completa tu." : "Unele mese au rămas goale: nu am găsit rețete potrivite."}</p></div>
+  <ul class="mprep">${res.rep.filter(x => x.n || x.missing.length).map(x => {
+    const why = mpWhyDay(x, T, P), f = mpFast(x.d, mp().fast);
+    return `<li class="st-${x.st || "none"}"><div class="mprh"><b>${esc(mpDayN(x.d))}</b>${f && f.t !== "free" ? `<span class="mpfast t-${f.t}">${esc(mpFastLbl(f.t))}</span>` : ""}${T ? `<span class="mpk ${x.st}">${num(x.k)} / ${num(T)} kcal</span>` : ""}${P ? `<span class="small muted">${x.p} / ${P} g proteine</span>` : ""}</div>
+     ${why.length ? `<ul class="mpwhy">${why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : `<p class="small muted">În țintă.</p>`}</li>`;
+  }).join("")}</ul>
+  <p class="small muted">Poți adăuga o gustare, poți schimba o masă cu „Schimbă masa” sau poți alege altă dietă din „Preferințe”.</p>
+  <div class="rowacts"><button class="btn primary" onclick="closeModal()">Am înțeles</button><button class="btn" onclick="mpUndo()">${I("reset")}Anulează planificarea</button></div></div>`, 1);
+}
+
+// ---------- pagina planificatorului ----------
+const mpFastLbl = t => (t === "fast" ? "Post" : t === "fish" ? "Post · pește" : t === "dairy" ? "Fără carne" : "");
+function mpDayRow(d) {
+  const f = mpFast(d, mp().fast), { T, P } = mpTgt(), st = mpDayStat(d), parts = [];
+  if (T && st.n) {
+    parts.push(`<button type="button" class="mpk ${mpSt(st.k, 0, T, 0)}" onclick="mpDayInfo('${d}')" title="Caloriile zilei față de țintă">${num(st.k)} / ${num(T)} kcal</button>`);
+    if (P && st.pk) parts.push(`<button type="button" class="mpk ${mpPst(st.p, P)}" onclick="mpDayInfo('${d}')" title="Proteinele zilei față de țintă">${st.p} / ${P} g proteine</button>`);
+  }
+  if (f && f.t !== "free") parts.push(`<span class="mpfast t-${f.t}" title="${esc(f.n)}">${I(f.t === "fish" ? "fish" : "leaf")}${esc(mpFastLbl(f.t))}</span>`);
+  return parts.length ? `<div class="mpday">${parts.join("")}</div>` : "";
+}
+const mpPst = (p, P) => (p >= P * 0.9 ? "ok" : p >= P * 0.75 ? "warn" : "bad");
+function mpDayInfo(d) {
+  const { T, P } = mpTgt(), st = mpDayStat(d), f = mpFast(d, mp().fast), why = mpWhyDay({ ...st, dt: f && f.t, missing: [] }, T, P);
+  toast(why.length ? why.map(mpTr).join(" ") : mpTr("Ziua e în țintă."));
+}
+function mpBar() {
+  if (!ME()) return "";
+  const pr = mp(), g = mpGoal(), { T, P } = mpTgt(), chips = [];
+  const dl = { veg: "Vegetarian", vegan: "Vegan", pesc: "Pescatarian" }[pr.diet];
+  dl && chips.push(dl);
+  pr.fast !== "off" && chips.push(pr.fast === "old" ? "Post: stil vechi" : "Post: stil nou");
+  pr.noPork && chips.push("Fără porc"); pr.noRed && chips.push("Fără carne roșie"); pr.halal && chips.push("Halal"); pr.lowCarb && chips.push("Low-carb");
+  mpKnowPeople() && chips.push(mpPeople() === 1 ? "1 persoană" : `${mpPeople()} persoane`);
+  pr.batch && chips.push("Gătesc dublu");
+  (pr.dislikes.length || pr.nolike.length) && chips.push("Nu-mi plac: " + (pr.dislikes.length + pr.nolike.length));
+  const tgt = g ? `<span class="mptgt">${I("target")}<span>Ținta ta:</span> <b>${num(g.kcal)} kcal</b>${+g.prot ? `<span>·</span><b>${g.prot} g proteine</b>` : ""}</span>${g && !T ? `<span class="small muted">Rețetele nu au încă valori nutriționale: planific fără calorii.</span>` : ""}`
+    : `<span class="mptgt muted">${I("target")}<span>Fără țintă: planific după tipul mesei și ce ai în frigider.</span></span>`;
+  return `<div class="mpbar">${tgt}${feat("auto_plan") ? `<button class="link" onclick="goalModal()">${g ? "schimbă ținta" : "setează ținta"}</button>` : ""}
+   <button type="button" class="mpchips" onclick="mpPrefsModal()" aria-label="Preferințe pentru meniu">${chips.length ? chips.map(c => `<span class="tag">${esc(c)}</span>`).join("") : `<span class="tag">${I("sliders")}Dietă, post, persoane</span>`}</button></div>`;
+}
+{ const o = PAGES.plan; PAGES.plan = function () {
+  if (PTAB === "menus") return o.apply(this, arguments);
+  if (mpLoFix()) save();
+  let h = o.apply(this, arguments);
+  try {
+    h = h.replace(/<button class="btn" onclick="(goalPlan|goalModal)\(\)">[\s\S]*?<\/button>/, `<button class="btn" onclick="mpPrefsModal()">${I("sliders")}Preferințe</button>`);
+    h = h.replace(`<button class="btn sm" onclick="prepModal()">`, `<button class="btn sm" onclick="mpRedo()">${feat("auto_plan") ? I("reset") : I("lock")}Refă restul săptămânii</button><button class="btn sm" onclick="prepModal()">`);
+    h = h.replace(/<p class="small muted goalline">[\s\S]*?<\/p>/, "");
+    if (!ME()) h = h.replace(`<div class="week planweek">`, `<div class="freebar tone-g mpexbar">${I("cal")}<span>Vezi cum ar arăta o săptămână făcută după ținta ta de calorii.</span><button class="link" onclick="mpExample()">Săptămână-exemplu ${I("arrow")}</button></div><div class="week planweek">`);
+    else h = h.replace(`<div class="week planweek">`, mpBar() + `<div class="week planweek">`);
+    if (ME() && !feat("auto_plan") && !appNoSell()) h = h.replace(/(<div class="freebar">[\s\S]*?)(<button class="link" onclick="go\('premium'\)">)/, `$1<button class="link" onclick="mpExample()">Vezi o săptămână-exemplu</button>$2`);
+    mpWeek().forEach(d => {
+      const i = h.indexOf(`data-pk="${d}"><div class="day-h">`); if (i < 0) return;
+      const j = h.indexOf("</div>", i + 30); if (j < 0) return;
+      h = h.slice(0, j + 6) + mpDayRow(d) + h.slice(j + 6);
+    });
+  } catch (x) { console.error(x); }
+  return h;
+}; }
+// vizitatorul (planificatorul cere cont): săptămâna-exemplu, înainte de cont
+{ const o = gatePage; gatePage = function (e) {
+  const h = o.apply(this, arguments);
+  return e === "plan" ? h.replace(/<\/div><\/div>$/, `</div><p class="mpgatex"><button class="link" onclick="mpExample()">${I("cal")}Vezi o săptămână-exemplu după ținta ta ${I("arrow")}</button></p></div>`) : h;
+}; }
+// o masă din plan: „în oraș”, resturi, porția ta, butonul „Schimbă masa”
+{ const o = slotHTML; slotHTML = function (e, t, a, i) {
+  if (!e || e.type !== "plan") return o.apply(this, arguments);
+  const cx = ctxArg(e), out = !t && mpOut(a);
+  if (out) return `<div class="slotw has mpout ${isExtra(e.key) ? "extra" : ""}" data-key="${esc(e.key)}">${isExtra(e.key) && i ? `<span class="mgrip" aria-hidden="true">${I("grip")}</span>` : ""}<button class="slot" onclick="mpOutModal(${cx})"><small>${esc(e.key)}</small><span class="pick"><span class="mpouti">${I("utensils")}</span><span>${esc(out.n || "Am mâncat în oraș")}<em class="minfo">~${num(+out.k || 0)} kcal${+out.p ? ` · ${num(+out.p)} g proteine` : ""}</em></span></span></button>${i ? `<button class="slotx" onclick="mealClear(${cx})" aria-label="Șterge ${esc(e.key)}" title="Șterge masa">${I("x")}</button>` : ""}</div>`;
+  let h = o.apply(this, arguments);
+  if (!t) return h;
+  try {
+    const me = mpMe(a), extra = [];
+    if (a.lo && S.plan[a.lo] === t.id) extra.push(`${I("pot")}<span>${esc(mpLoTxt(a.lo))}</span>`);
+    else if (a.lo2 && S.plan[a.lo2] === t.id) extra.push(`${I("pot")}<span>gătești dublu</span>`);
+    if (me !== 1) extra.push(`<span>porția ta ×${mpFmt(me)}</span>`);
+    if (extra.length) {
+      const nm = `<span>${esc(t.n)}`, x = h.indexOf(nm), y = x >= 0 ? h.indexOf("</span>", x + nm.length) : -1;
+      const em = x >= 0 ? h.indexOf("</em>", x + nm.length) : -1;
+      const eo = em > 0 && em < y ? h.lastIndexOf(`<em class="minfo">`, em) : -1;
+      const sep = `<span aria-hidden="true"> · </span>`, ex = `<span class="mpx">${extra.join(sep)}</span>`;
+      if (eo > x) h = h.slice(0, eo) + `<em class="minfo mpw"><span>` + h.slice(eo + 18, em) + `</span>${sep}${ex}` + h.slice(em);
+      else if (y > 0) h = h.slice(0, y) + `<em class="minfo mpw">${ex}</em>` + h.slice(y);
+    }
+    if (i) h = h.replace(`class="slotw `, `class="slotw mpsw `).replace(`<button class="slotx"`, `<button class="slotsw" onclick="mpSwap(${cx})" aria-label="Schimbă masa" title="Schimbă masa">${I("swap")}</button><button class="slotx"`);
+  } catch (x) {}
+  return h;
+}; }
+// fereastra unei mese: schimbările rapide și porția ta
+{ const o = mealModal; mealModal = function (e) {
+  const r0 = o.apply(this, arguments);
+  try { if (e && e.type === "plan") mpMealExtras(e); } catch (x) { console.error(x); }
+  return r0;
+}; }
+function mpMealExtras(e) {
+  const k = e.k + "|" + e.key, m = pmeta(k), r = rec(S.plan[k]), sh = document.querySelector("#modal .sheet-b");
+  if (!r || !sh) return;
+  const cx = ctxArg(e), por = $("mmp");
+  if (por) por.closest("label").insertAdjacentHTML("afterend", `<label class="lbl">Porția ta<select id="mpme" class="field">${MP_MULT.map(x => `<option value="${x}" ${x === mpMe(m) ? "selected" : ""}>${x === 1 ? "obișnuită" : "×" + mpFmt(x)}</option>`).join("")}</select></label>`);
+  const lo = m.lo && S.plan[m.lo] === r.id && pmeta(m.lo).lo2 === k, why = mpWhy(r, mp(), mpDayT(e.k));
+  const box = lo
+    ? `<div class="box mpquick"><p class="small">${I("pot")} <b>${esc(mpLoTxt(m.lo).replace(/^r/, "R"))}</b>. <span class="muted">Ingredientele și porțiile sunt la masa gătită atunci.</span></p><div class="rowacts"><button class="btn sm" onclick="mpOpenSrc('${esc(m.lo)}')">Deschide masa gătită</button><button class="btn sm" onclick="mpLeftOff('${esc(k)}')">${I("x")}Fără resturi aici</button></div></div>`
+    : `<div class="box mpquick"><p class="small"><b>Schimbări rapide</b></p><div class="mpqa">
+      <button class="btn sm" onclick="mpSwap(${cx})">${I("swap")}Schimbă masa</button>
+      <button class="btn sm" onclick="mpOutModal(${cx})">${I("utensils")}Am mâncat în oraș</button>
+      <button class="btn sm" onclick="mpDislike(${cx})">${I("thumbdown")}Nu-mi place</button>
+      ${m.lo2 && pmeta(m.lo2).lo === k ? `<button class="btn sm" onclick="mpLeftOff('${esc(m.lo2)}')">${I("pot")}Nu mai gătesc dublu</button>` : `<button class="btn sm" onclick="mpLeftModal(${cx})">${I("pot")}Gătesc dublu</button>`}</div>
+      ${m.lo2 && pmeta(m.lo2).lo === k ? `<p class="small muted">${I("pot")} Gătești dublu: ${esc(mpLoWhere(m.lo2))}. Porțiile de aici le includ.</p>` : ""}
+      ${why ? `<p class="small warnc">${I("alarm")} Nu se potrivește cu preferințele tale: ${esc(why)}.</p>` : ""}</div>`;
+  const acts = sh.querySelector(":scope > .rowacts");
+  acts ? acts.insertAdjacentHTML("afterend", box) : sh.insertAdjacentHTML("beforeend", box);
+}
+const mpLoWhere = lk => { const [d, s] = String(lk).split("|"); return `resturile merg la ${MP_SLOT_ART[mealType(s)] || String(s).toLowerCase()} de ${mpDayN(d).toLowerCase()}`; };
+function mpOpenSrc(k) { const i = k.indexOf("|"); mealModal({ type: "plan", k: k.slice(0, i), key: k.slice(i + 1) }); }
+// o zi: „Refă ziua”
+{ const o = dayModal; dayModal = function (d) {
+  const r0 = o.apply(this, arguments);
+  try {
+    const f = mpFast(d, mp().fast), sh = document.querySelector("#modal .sheet-b");
+    if (sh) {
+      const last = sh.querySelector(":scope > .rowacts:last-child");
+      const html = `${f && f.t !== "free" ? `<p class="small mpdf">${I(f.t === "fish" ? "fish" : "leaf")} <b>${esc(f.n)}</b></p>` : ""}<div class="rowacts"><button class="btn" onclick="mpRedoDay('${d}')">${feat("auto_plan") ? I("reset") : I("lock")}Refă ziua după țintă</button></div>`;
+      last ? last.insertAdjacentHTML("beforebegin", html) : sh.insertAdjacentHTML("beforeend", html);
+    }
+  } catch (x) {}
+  return r0;
+}; }
+
+// ---------- „Schimbă masa”: variantele, cu ce se schimbă ziua și lista ----------
+function mpFixed(d, skip) {
+  let K = 0, P = 0;
+  daySlots(d).forEach(x => {
+    if (x === skip) return;
+    const k = mpKey(d, x), m = pmeta(k), r = rec(S.plan[k]), out = mpOut(m);
+    if (r) { K += (+r.k || 0) * mpMe(m); P += (+r.p || 0) * mpMe(m); } else if (out) { K += +out.k || 0; P += +out.p || 0; }
+  });
+  return { K, P };
+}
+function mpAlts(d, s, curId) {
+  const pr = mp(), { T, P } = mpTgt(), dt = mpDayT(d), k0 = mpKey(d, s), fx = mpFixed(d, s), av = avail(), used = new Map();
+  mpWeek().forEach(dd => daySlots(dd).forEach(x => { const k = mpKey(dd, x), id = S.plan[k]; if (id && k !== k0 && !pmeta(k).lo) used.set(id, (used.get(id) || 0) + 1); }));
+  const list = recipes().filter(r => r.id !== curId && fitsMeal(r, s) && !mpWhy(r, pr, dt) && (!T || +r.k > 0)).map(r => {
+    const c = { r, have: compat(r, av) / Math.max(1, (r.i || []).length), fav: (S.fav || []).includes(r.id), j: 0 };
+    const b = mpBestDay({ slots: [s], cand: { [s]: [c] }, T, P, fixK: fx.K, fixP: fx.P, used }), x = b.picks[s];
+    return { r, me: x ? x.me : 1, K: b.K, P: b.P, s: b.s };
+  }).sort((a, b) => a.s - b.s);
+  return { list, fx, T, P };
+}
+function mpSwap(e) {
+  const k = e.k + "|" + e.key, cur = rec(S.plan[k]), m = pmeta(k), A = mpAlts(e.k, e.key, cur && cur.id), av = avail();
+  const { T, P } = A, now = mpDayStat(e.k), top = A.list.slice(0, 6);
+  const onList = (S.shop || []).filter(i => i && !i.d && i.src && i.src.s && i.src.s[srcKey(k)] != null && Object.keys(i.src.s).length === 1).map(i => i.n);
+  const row = x => {
+    const buy = [...new Set((x.r.i || []).map(y => y[0]).filter(n => n && !av.has(n)))];
+    const kk = Math.round(x.K), pp = Math.round(x.P), st = mpSt(kk, P ? pp : 0, T, P);
+    return `<li class="mpalt"><span class="thumb">${tile(x.r)}</span><span class="grow"><b>${esc(x.r.n)}</b>
+      <span class="small muted">${x.r.t} min${+x.r.k ? ` · ${num(Math.round(x.r.k * x.me))} kcal` : ""}${x.me !== 1 ? ` · porția ×${mpFmt(x.me)}` : ""}</span>
+      ${T ? `<span class="small mpprev"><span>Ziua:</span> ${num(now.k)} → <b class="mpk ${st}">${num(kk)}</b> <span>/ ${num(T)} kcal</span>${P ? ` <span>· proteine</span> ${now.p} → <b>${pp}</b> <span>g</span>` : ""}</span>` : ""}
+      <span class="small ${buy.length ? "muted" : "okc"}">${buy.length ? `<span>De cumpărat:</span> ${esc(buy.slice(0, 4).join(", "))}${buy.length > 4 ? ` +${buy.length - 4}` : ""}` : "Ai tot ce trebuie în frigider"}</span></span>
+      <button class="btn sm primary" onclick="mpSwapGo('${esc(k)}','${esc(x.r.id)}',${x.me})">Alege</button></li>`;
+  };
+  openModal(`<div class="sheet-b"><div style="padding-right:36px"><p class="eyebrow">${I("swap")} ${esc(mpDayN(e.k))} · ${esc(e.key)}</p><h2 style="font-size:22px">Schimbă masa</h2>
+   ${cur ? `<p class="small muted"><span>Acum:</span> <b>${esc(cur.n)}</b>${+cur.k ? ` · ${num(Math.round(cur.k * mpMe(m)))} kcal` : ""}</p>` : ""}
+   ${onList.length ? `<p class="small"><span>Din lista de cumpărături ies:</span> ${esc(onList.slice(0, 6).join(", "))}${onList.length > 6 ? ` +${onList.length - 6}` : ""}<span>; intră ce lipsește pentru masa nouă.</span></p>` : ""}</div>
+   ${top.length ? `<ul class="mpalts">${top.map(row).join("")}</ul>` : `<p class="small muted">Nu am găsit altă rețetă potrivită pentru ${esc(e.key.toLowerCase())}, după preferințele tale${mpDayT(e.k) === "fast" || mpDayT(e.k) === "fish" ? " și ziua de post" : ""}.</p>`}
+   <div class="rowacts"><button class="btn" onclick="mealPick(${ctxArg(e)})">${I("grid")}Toate rețetele</button><button class="btn ghost" onclick="closeModal()">Renunță</button></div></div>`, 1);
+}
+function mpSwapGo(k, id, me) {
+  const snap = undoSnap(["plan", "pmeta", "shop", "pdays", "ppos"]), m = pmeta(k), list = mpOnList(k);
+  if (list) shopDropSrc([k]);
+  S.plan[k] = id; S.pmeta = S.pmeta || {};
+  S.pmeta[k] = { ...(m.t ? { t: m.t } : {}), ...(me !== 1 ? { me } : {}), por: mpPor(me) };   // aleasă de tine: „Refă” n-o mai atinge
+  mpLoFix();
+  if (list) planShopOne(k);
+  save(); closeModal(); draw();
+  undoToast(list ? "Masa a fost schimbată; lista de cumpărături e actualizată" : "Masa a fost schimbată", snap);
+}
+
+// ---------- „Am mâncat în oraș” ----------
+function mpOutModal(e) {
+  const k = e.k + "|" + e.key, m = pmeta(k), out = mpOut(m) || {}, r = rec(S.plan[k]), { gT, gP } = mpTgt();
+  const dK = +out.k || (r && +r.k ? Math.round(r.k * mpMe(m)) : gT ? Math.round((gT * mpShare(e.key)) / 50) * 50 : 700);
+  const dP = out.p != null ? out.p : r && +r.p ? Math.round(r.p * mpMe(m)) : gP ? Math.round(gP * mpShare(e.key)) : "";
+  const later = daySlots(e.k).slice(daySlots(e.k).indexOf(e.key) + 1).some(s => pmeta(mpKey(e.k, s)).auto);
+  openModal(`<div class="sheet-b"><div style="padding-right:36px"><p class="eyebrow">${I("utensils")} ${esc(mpDayN(e.k))} · ${esc(e.key)}</p><h2 style="font-size:22px">Am mâncat în oraș</h2>
+   <p class="small muted">${r ? "Masa planificată iese din plan și din lista de cumpărături. " : ""}Scrie cam câte calorii a avut, ca ziua să fie socotită corect.</p></div>
+   <form class="stack" onsubmit="event.preventDefault();mpOutSave(${ctxArg(e)})" novalidate>
+    <label class="lbl">Ce ai mâncat <span class="muted">(opțional)</span><input id="mpon" class="field" maxlength="60" value="${esc(out.n || "")}" placeholder="ex. pizza, meniul zilei"></label>
+    <div class="chips" aria-label="Estimări rapide">${[["Ușor", 450], ["Obișnuit", 700], ["Copios", 1000], ["Fast-food", 1100]].map(([l, v]) => `<button type="button" class="chip" onclick="$('mpok').value=${v}">${l} · ~${num(v)} kcal</button>`).join("")}</div>
+    <div class="form"><label class="lbl">Calorii, aproximativ<input id="mpok" class="field w120" type="number" min="0" max="4000" step="10" value="${dK}"></label>
+     <label class="lbl">Proteine, g <span class="muted">(opțional)</span><input id="mpop" class="field w120" type="number" min="0" max="300" step="1" value="${esc(String(dP))}"></label></div>
+    ${gT && feat("auto_plan") ? `<label class="switch"><input type="checkbox" id="mpofit" ${later ? "checked" : ""}><span>Potrivesc la țintă mesele de după, puse automat</span></label>` : ""}
+    <div class="rowacts"><button class="btn primary">${I("check")}Salvează</button>${mpOut(m) ? `<button type="button" class="btn" onclick="mealClear(${ctxArg(e)})">${I("trash")}Scoate</button>` : ""}<button type="button" class="btn" onclick="closeModal()">Renunță</button></div>
+   </form></div>`, 1, "#mpok");
+}
+function mpOutSave(e) {
+  const k = e.k + "|" + e.key, kc = Math.round(+$("mpok").value), pv = $("mpop").value.trim(), pp = pv === "" ? null : Math.round(+pv);
+  if (!($("mpok").value.trim() !== "" && kc >= 0 && kc <= 4000)) return toast("Caloriile: între 0 și 4000.");
+  if (pp != null && !(pp >= 0 && pp <= 300)) return toast("Proteinele: între 0 și 300 g.");
+  const fit = $("mpofit") && $("mpofit").checked, name = $("mpon").value.trim().slice(0, 60), m = pmeta(k);
+  const snap = undoSnap(["plan", "pmeta", "pdays", "ppos", "shop"]), lk = m.lo2 && pmeta(m.lo2).lo === k ? m.lo2 : null;
+  let dropped = 0;
+  if (S.plan[k]) { dropped = shopDropSrc([k]); delete S.plan[k]; }
+  S.pmeta = S.pmeta || {};
+  S.pmeta[k] = { ...(m.t ? { t: m.t } : {}), out: { ...(name ? { n: name } : {}), k: kc, ...(pp != null ? { p: pp } : {}) } };
+  mpLoFix();
+  if (lk && dropped && S.plan[lk]) planShopOne(lk);   // resturile de mâine se gătesc acum separat
+  closeModal();
+  if (fit) { const later = daySlots(e.k).slice(daySlots(e.k).indexOf(e.key) + 1).map(s => mpKey(e.k, s)); mpRun([e.k], { redo: true, redoKeys: later, snack: false }); }
+  save(); draw();
+  undoToast(dropped ? "Masa e notată „în oraș”; ingredientele ei au ieșit din listă" : "Masa e notată „în oraș”", snap);
+}
+
+// ---------- „Nu-mi place” ----------
+function mpDislike(e) {
+  const k = e.k + "|" + e.key, r = rec(S.plan[k]); if (!r) return;
+  const pr = mp(), names = [...new Set((r.i || []).map(x => x[0]).filter(Boolean))];
+  openModal(`<div class="sheet-b"><div style="padding-right:36px"><p class="eyebrow">${I("thumbdown")} Nu-mi place</p><h2 style="font-size:22px">${esc(r.n)}</h2>
+   <p class="small muted">Ce alegi aici nu mai apare în planurile următoare și nici la „Schimbă masa”. Le scoți oricând din Preferințe.</p></div>
+   <label class="switch"><input type="checkbox" id="mpdr" ${pr.nolike.includes(r.id) ? "checked" : ""}><span>Nu mai vreau rețeta asta</span></label>
+   ${names.length ? `<div><p class="small"><b>Sau doar unele ingrediente:</b></p><div class="hseg mpdis">${names.map(n => `<label><input type="checkbox" value="${esc(n)}" ${pr.dislikes.some(x => mpNorm(x) === mpNorm(n)) ? "checked" : ""}><span>${esc(n)}</span></label>`).join("")}</div></div>` : ""}
+   <label class="switch"><input type="checkbox" id="mpdsw" checked><span>Schimbă acum masa cu alta potrivită</span></label>
+   <div class="rowacts"><button class="btn primary" onclick="mpDislikeSave(${ctxArg(e)})">${I("check")}Salvează</button><button class="btn" onclick="closeModal()">Renunță</button></div></div>`, 1);
+}
+function mpDislikeSave(e) {
+  const k = e.k + "|" + e.key, r = rec(S.plan[k]); if (!r) return closeModal();
+  const pr = mp(), boxes = [...document.querySelectorAll(".mpdis input")], on = boxes.filter(x => x.checked).map(x => x.value.toLowerCase()), off = boxes.filter(x => !x.checked).map(x => mpNorm(x.value));
+  const no = $("mpdr").checked, sw = $("mpdsw").checked;
+  if (!no && !on.length && !pr.dislikes.some(x => off.includes(mpNorm(x))) && !pr.nolike.includes(r.id)) return toast("Alege rețeta sau cel puțin un ingredient.");
+  const dis = [...new Set([...pr.dislikes.filter(x => !off.includes(mpNorm(x))), ...on])].slice(0, 60);
+  const nol = no ? [...new Set([...pr.nolike, r.id])].slice(-200) : pr.nolike.filter(x => x !== r.id);
+  mpSet({ dislikes: dis, nolike: nol });
+  closeModal();
+  if (sw && mpWhy(r, mp(), mpDayT(e.k))) {
+    const a = mpAlts(e.k, e.key, r.id).list[0];
+    if (a) return mpSwapGo(k, a.r.id, a.me);
+    toast("Am salvat. Nu am găsit altă rețetă potrivită pentru masa asta.");
+  } else toast("Am salvat: nu mai apare în planurile următoare");
+  draw();
+}
+
+// ---------- „Gătesc dublu”: resturile pentru o masă din următoarele două zile ----------
+function mpLeftModal(e) {
+  const k = e.k + "|" + e.key, r = rec(S.plan[k]); if (!r) return;
+  const d0 = new Date(e.k + "T00:00"), opts = [];
+  for (let i = 0; i <= 2; i++) {
+    const d = iso(addD(d0, i)), sl = daySlots(d);
+    sl.forEach((s, j) => { if (isExtra(s) || (i === 0 && j <= sl.indexOf(e.key))) return; opts.push([mpKey(d, s), (i === 0 ? "Azi" : i === 1 ? "Mâine" : mpDayN(d)) + " · " + s]); });
+  }
+  const def = (opts.find(x => x[0].endsWith("|Prânz") && !x[1].startsWith("Azi")) || opts[0] || [])[0];
+  openModal(`<div class="sheet-b"><div style="padding-right:36px"><p class="eyebrow">${I("pot")} Gătesc dublu</p><h2 style="font-size:22px">${esc(r.n)}</h2>
+   <p class="small muted">Gătești o dată, mănânci de două ori: porțiile pentru a doua masă se adaugă la aceasta (și în lista de cumpărături), iar masa de atunci nu mai cere ingrediente.</p></div>
+   <label class="lbl">Mănânc resturile la<select id="mplt" class="field">${opts.map(([v, l]) => `<option value="${esc(v)}" ${v === def ? "selected" : ""}>${esc(l)}${S.plan[v] ? " (înlocuiește ce e acum)" : ""}</option>`).join("")}</select></label>
+   <p class="small muted">Gătită ține în frigider 2–3 zile.</p>
+   <div class="rowacts"><button class="btn primary" onclick="mpLeftGo('${esc(k)}',$('mplt').value)">${I("check")}Salvează</button><button class="btn" onclick="closeModal()">Renunță</button></div></div>`, 1);
+}
+function mpLeftGo(k, lk) {
+  const r = rec(S.plan[k]); if (!r || !lk || lk === k) return;
+  const snap = undoSnap(["plan", "pmeta", "shop", "pdays", "ppos"]), list = mpOnList(k);
+  if (S.plan[lk]) shopDropSrc([lk]);
+  const m = { ...pmeta(k) };
+  // resturile erau deja altundeva: le mutăm aici
+  if (m.lo2 && m.lo2 !== lk && pmeta(m.lo2).lo === k) { delete S.plan[m.lo2]; const om = pmeta(m.lo2); om.t ? (S.pmeta[m.lo2] = { t: om.t }) : delete S.pmeta[m.lo2]; m.por = Math.max(1, (+m.por || recPor(r)) - (+m.lo2p || 0)); delete m.lo2; delete m.lo2p; }
+  const lm = pmeta(lk), me = mpMe(m), lp = mpPor(me);
+  S.plan[lk] = r.id; S.pmeta = S.pmeta || {};
+  S.pmeta[lk] = { ...(lm.t ? { t: lm.t } : {}), lo: k, ...(me !== 1 ? { me } : {}), por: lp };
+  delete m.auto;
+  S.pmeta[k] = { ...m, lo2: lk, lo2p: lp, por: (+m.por || recPor(r)) + lp };
+  mpLoFix();
+  if (list) { shopDropSrc([k]); planShopOne(k); }
+  save(); closeModal(); draw();
+  undoToast("Gătești o dată, mănânci de două ori: porțiile sunt puse la masa gătită", snap);
+}
+function mpLeftOff(lk) {
+  const lm = pmeta(lk), k = lm.lo, snap = undoSnap(["plan", "pmeta", "shop", "pdays", "ppos"]);
+  delete S.plan[lk]; S.pmeta && (lm.t ? (S.pmeta[lk] = { t: lm.t }) : delete S.pmeta[lk]);
+  if (k && S.pmeta && S.pmeta[k] && S.pmeta[k].lo2 === lk) {
+    const m = S.pmeta[k]; m.por = Math.max(1, (+m.por || 1) - (+m.lo2p || 0)); delete m.lo2; delete m.lo2p;
+    if (mpOnList(k)) { shopDropSrc([k]); planShopOne(k); }
+  }
+  save(); closeModal(); draw();
+  undoToast("Resturile au fost scoase din plan", snap);
+}
+
+// ---------- „Preferințe” ----------
+function mpFastTxt(st) {
+  if (st !== "old" && st !== "new") return "În plan nu țin cont de zilele de post.";
+  const f = mpFast(todayS(), st);
+  return "În zilele de post planific fără carne, lactate și ouă; peștele doar în zilele cu dezlegare. " + (f && f.t !== "free" ? `Azi: ${f.n}.` : "Azi nu e zi de post.");
+}
+function mpDisChips() {
+  const it = [...MPX.dis.map(x => ["d", x, x]), ...MPX.nol.map(id => ["r", id, (byId(id) || {}).n || id])];
+  return it.length ? it.map(([t, v, l]) => `<button type="button" class="chip x" onclick="mpDisDel('${t}',${jsq(v)})" aria-label="Scoate ${esc(l)}">${t === "r" ? I("thumbdown") : ""}${esc(l)} ${I("x")}</button>`).join("") : `<span class="small muted">Nimic deocamdată. Adaugă aici sau din „Nu-mi place”, la o masă din plan.</span>`;
+}
+function mpDisDel(t, v) { t === "r" ? (MPX.nol = MPX.nol.filter(x => x !== v)) : (MPX.dis = MPX.dis.filter(x => x !== v)); $("mpdisl").innerHTML = mpDisChips(); }
+function mpDisAdd() {
+  const v = $("mpdisq").value.replace(/[<>"`]/g, "").replace(/\s+/g, " ").trim().toLowerCase().slice(0, 40);
+  if (v.length < 2) return toast("Scrie un ingredient (cel puțin 2 litere).");
+  MPX.dis.some(x => mpNorm(x) === mpNorm(v)) || MPX.dis.push(v);
+  $("mpdisq").value = ""; $("mpdisl").innerHTML = mpDisChips(); $("mpdisq").focus();
+}
+function mpPrefsModal() {
+  if (!ME()) return authModal("register");
+  const pr = mp(), g = mpGoal();
+  MPX.dis = pr.dislikes.slice(); MPX.nol = pr.nolike.slice();
+  const seg = (name, opts, cur) => `<div class="hseg" role="radiogroup">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}" ${cur === v ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>`;
+  openModal(`<div class="sheet-b mpprefs"><div style="padding-right:36px"><p class="eyebrow">${I("sliders")} Planificator</p><h2 style="font-size:22px">Preferințe pentru meniu</h2>
+   <p class="small muted">Planificarea automată, „Schimbă masa” și săptămâna-exemplu țin cont de ele. Se salvează în contul tău, pe toate dispozitivele.</p></div>
+   <div class="box"><div class="mptgtrow"><span>${I("target")} <b>Ținta pe zi:</b> ${g ? `${num(g.kcal)} kcal${+g.prot ? ` · ${g.prot} g proteine` : ""}` : "nesetată"}</span>${feat("auto_plan") ? `<button type="button" class="btn sm" onclick="closeModal();goalModal()">${g ? "Schimbă ținta" : "Setează ținta"}</button>` : ""}</div></div>
+   <fieldset class="mpfs"><legend class="lbl">Dieta</legend>${seg("mpdiet", [["all", "Fără restricții"], ["veg", "Vegetarian"], ["vegan", "Vegan"], ["pesc", "Pescatarian"]], pr.diet)}</fieldset>
+   <fieldset class="mpfs"><legend class="lbl">Fără</legend><div class="hseg">${[["noPork", "Carne de porc"], ["noRed", "Carne roșie"], ["halal", "Halal"], ["lowCarb", "Low-carb"]].map(([k, l]) => `<label><input type="checkbox" id="mp_${k}" ${pr[k] ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
+    <p class="small muted">Halal: fără porc, alcool și gelatină; carnea o cumperi cu certificat halal. Low-carb: cel mult 20 g de glucide pe porție.</p></fieldset>
+   <fieldset class="mpfs"><legend class="lbl">Postul ortodox</legend>${seg("mpfast", [["off", "Nu țin post"], ["old", "Stil vechi (Mitropolia Moldovei)"], ["new", "Stil nou (Mitropolia Basarabiei)"]], pr.fast)}
+    <p class="small muted" id="mpfasttxt">${esc(mpFastTxt(pr.fast))}</p></fieldset>
+   <fieldset class="mpfs"><legend class="lbl">Familia și gătitul</legend>
+    <label class="lbl mpppl">Câte persoane mănâncă<input id="mpppl" class="field w90" type="number" min="1" max="12" step="1" value="${mpPeople()}"></label>
+    <p class="small muted">Porțiile din plan și cantitățile din rețete se fac pentru atâtea persoane.</p>
+    <label class="switch"><input type="checkbox" id="mpbatch" ${pr.batch ? "checked" : ""}><span>Gătesc o dată, mănânc de două ori: cina rămâne și pentru prânzul de a doua zi</span></label></fieldset>
+   <fieldset class="mpfs"><legend class="lbl">Nu-mi plac</legend><div class="chips" id="mpdisl">${mpDisChips()}</div>
+    <form class="form" onsubmit="event.preventDefault();mpDisAdd()"><input id="mpdisq" class="field grow" maxlength="40" placeholder="ex. ceapă, ciuperci" aria-label="Un ingredient care nu-ți place"><button class="btn sm">${I("plus")}Adaugă</button></form></fieldset>
+   <div class="rowacts"><button class="btn primary" onclick="mpPrefsSave()">${I("check")}Salvează</button><button class="btn" onclick="closeModal()">Renunță</button></div></div>`, 1);
+  document.querySelectorAll("input[name=mpfast]").forEach(x => (x.onchange = () => { $("mpfasttxt").textContent = mpFastTxt(x.value); i18nNode && i18nNode($("mpfasttxt")); }));
+}
+function mpPrefsSave() {
+  const v = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value, c = id => !!($(id) && $(id).checked);
+  const ppl = Math.round(+$("mpppl").value);
+  if (!(ppl >= 1 && ppl <= 12)) return toast("Persoane: între 1 și 12.");
+  const old = mp();
+  const nx = { diet: v("mpdiet") || "all", fast: v("mpfast") || "off", noPork: c("mp_noPork"), noRed: c("mp_noRed"), halal: c("mp_halal"), lowCarb: c("mp_lowCarb"), people: ppl, batch: c("mpbatch"), dislikes: MPX.dis.slice(0, 60), nolike: MPX.nol.slice(-200) };
+  const changed = ["diet", "fast", "noPork", "noRed", "halal", "lowCarb", "people", "batch"].some(k => old[k] !== nx[k]) || JSON.stringify(old.dislikes) !== JSON.stringify(nx.dislikes) || JSON.stringify(old.nolike) !== JSON.stringify(nx.nolike);
+  mpSet(nx); closeModal(); draw();
+  toast("Preferințele au fost salvate");
+  const auto = mpDaysFrom().some(d => daySlots(d).some(s => pmeta(mpKey(d, s)).auto));
+  if (changed && S.page === "plan" && feat("auto_plan") && auto) setTimeout(() => ask("Refac restul săptămânii?", "Aleg din nou mesele puse automat, de azi până duminică, după noile preferințe. Mesele alese de tine rămân.", "Refă", () => { const res = mpRun(mpDaysFrom(), { redo: true }); mpAfter(res, "Am refăcut restul săptămânii", ""); }), 300);
+}
+// Setări → „Dietă și post”
+function mpPrefsPanel() {
+  if (!ME()) return "";
+  const pr = mp(), rows = [["Dieta", { all: "Fără restricții", veg: "Vegetarian", vegan: "Vegan", pesc: "Pescatarian" }[pr.diet]], ["Postul ortodox", { off: "Nu țin post", old: "Stil vechi (Mitropolia Moldovei)", new: "Stil nou (Mitropolia Basarabiei)" }[pr.fast]],
+    ["Fără", [pr.noPork && "carne de porc", pr.noRed && "carne roșie", pr.halal && "halal", pr.lowCarb && "low-carb"].filter(Boolean).join(", ") || "—"], ["Persoane", String(mpPeople())], ["Gătesc dublu", pr.batch ? "Da" : "Nu"], ["Nu-mi plac", String(pr.dislikes.length + pr.nolike.length)]];
+  return `<div class="card panel"><h3>${I("sliders")} Meniul din planificator</h3><p class="small muted">Dieta, postul, ce nu-ți place și pentru câte persoane gătești. Le folosesc planificarea automată și „Schimbă masa”.</p>
+   ${rows.map(([k, v]) => `<div class="kv"><span>${k}</span><b>${esc(v)}</b></div>`).join("")}
+   <div class="rowacts"><button class="btn" onclick="mpPrefsModal()">${I("edit")}Schimbă</button></div></div>`;
+}
+
+// ---------- rețeta: cantitățile pentru o porție, pentru familie sau pentru toată rețeta ----------
+const RVP = { id: null, mode: "all" };
+{ const o = openRecipeCore; openRecipeCore = function (e) {
+  const r0 = o.apply(this, arguments);
+  try { mpRecPor(e); } catch (x) {}
+  return r0;
+}; }
+function mpRecPor(id) {
+  const r = byId(id), ul = document.querySelector("#modal .ilist");
+  if (!r || !ul || r.lite || !(r.i || []).some(x => typeof x[1] == "number" && x[1] > 0)) return;
+  if (RVP.id !== id) { RVP.id = id; RVP.mode = "all"; }
+  const n = recPor(r), fam = mpKnowPeople() ? mpPeople() : 0;
+  const opts = [["one", "1 porție"], ...(fam > 1 && fam !== n ? [["fam", `Familia (${fam})`]] : []), ["all", `Toată rețeta (${n})`]];
+  ul.insertAdjacentHTML("beforebegin", `<div class="mprpor"><span class="small muted">Cantități pentru</span><div class="hseg" role="radiogroup" aria-label="Cantități pentru">${opts.map(([v, l]) => `<label><input type="radio" name="mprp" value="${v}" ${RVP.mode === v ? "checked" : ""} onchange="mpRecPorSet('${esc(id)}',this.value)"><span>${l}</span></label>`).join("")}</div></div>`);
+  if (RVP.mode !== "all") mpRecPorSet(id, RVP.mode);
+}
+function mpRecPorSet(id, mode) {
+  RVP.mode = mode;
+  const r = byId(id), ul = document.querySelector("#modal .ilist"); if (!r || !ul) return;
+  const n = recPor(r), f = (mode === "one" ? 1 : mode === "fam" ? mpPeople() : n) / n;
+  const sc = f === 1 ? r : { ...r, i: r.i.map(([a, q, u]) => [a, typeof q == "number" ? Math.round(q * f * 100) / 100 : q, u]) };
+  const tmp = document.createElement("div"); tmp.innerHTML = ingList(sc, !!ME() && !feat("fridge_match"));
+  tmp.firstElementChild && ul.replaceWith(tmp.firstElementChild);
+}
+// Rețete → „De post” (fără carne, lactate, ouă și pește)
+RCATS.includes("De post") || RCATS.splice(RCATS.indexOf("Vegetarian") + 1, 0, "De post");
+{ const o = filtered; filtered = function () { const a = o.apply(this, arguments); return S.rcat === "De post" ? a.filter(r => !mpWhy(r, {}, "fast")) : a; }; }
+
+// ---------- săptămâna-exemplu (și pentru vizitatori) ----------
+const MPEX = { d: null, diet: "all", goal: null, full: null, hasK: false, hasP: false };
+function mpExFromCalc() {
+  const v = typeof hcRead == "function" ? hcRead() : null, r = v && hcCalc(v);
+  if (!r) return toast("Completează vârsta, înălțimea și greutatea.");
+  MPEX.full = { w: v.w, h: v.h, age: v.age, sex: v.sex, act: v.act, aim: v.aim, kcal: r.kcal, prot: r.prot, fat: r.fat, carb: r.carb, at: todayS(), ts: Date.now() };
+  mpExample({ kcal: r.kcal, prot: r.prot }, true);
+}
+function mpExample(goal, fromCalc) {
+  if (!fromCalc) MPEX.full = null;
+  goal = goal || mpGoal() || { kcal: 2000, prot: 100, demo: 1 };
+  MPEX.goal = { kcal: +goal.kcal, prot: +goal.prot || 0, demo: !!goal.demo };
+  const pr = mp();
+  MPEX.diet = ME() && ["veg", "vegan", "pesc"].includes(pr.diet) ? pr.diet : ME() && pr.fast !== "off" ? "cal" : "all";
+  mpExBuild(); mpExDraw();
+}
+function mpExBuild() {
+  const all = recipes(), hasK = all.some(r => +r.k > 0), hasP = hasK && all.some(r => +r.p > 0), T = hasK ? MPEX.goal.kcal : 0, P = hasP ? MPEX.goal.prot : 0;
+  const base = ME() ? mp() : MP_DEF, used = new Map(), J = {}, pool = all.filter(r => !T || +r.k > 0);
+  pool.forEach(r => (J[r.id] = Math.random() * 0.03));
+  const pr = { ...base, diet: ["veg", "vegan", "pesc"].includes(MPEX.diet) ? MPEX.diet : MPEX.diet === "post" || MPEX.diet === "cal" ? base.diet : "all" };
+  MPEX.d = [...Array(7)].map((x, i) => {
+    const d = iso(addD(monday(), i)), dt = MPEX.diet === "post" ? "fast" : MPEX.diet === "cal" ? (mpFast(d, base.fast) || {}).t || null : null, cand = {};
+    MEALS.forEach(s => (cand[s] = pool.filter(r => fitsMeal(r, s) && !mpWhy(r, pr, dt)).map(r => ({ r, j: J[r.id] }))));
+    let res = mpBestDay({ slots: MEALS.slice(), cand, T, P, used });
+    if (T) {
+      const sc = pool.filter(r => fitsMeal(r, "Gustare") && !mpWhy(r, pr, dt)).map(r => ({ r, j: J[r.id] }));
+      if (sc.length) { const r2 = mpBestDay({ slots: [...MEALS, "Gustare"], cand: { ...cand, Gustare: sc }, T, P, used }); if (r2.picks.Gustare && r2.s + MP_SNACK < res.s) res = r2; }
+    }
+    Object.values(res.picks).forEach(p => used.set(p.id, (used.get(p.id) || 0) + 1));
+    return { d, dt, picks: res.picks, K: Math.round(res.K), P: Math.round(res.P), missing: res.missing };
+  });
+  MPEX.hasK = hasK; MPEX.hasP = hasP;
+}
+function mpExDay(x) {
+  const T = MPEX.goal.kcal, P = MPEX.hasP ? MPEX.goal.prot : 0, st = MPEX.hasK ? mpSt(x.K, P ? x.P : 0, T, P) : null;
+  const order = [...MEALS, "Gustare"].filter(s => x.picks[s] || x.missing.includes(s));
+  return `<div class="mpexday"><div class="mpexh"><b>${esc(mpDayN(x.d))}</b>${x.dt && x.dt !== "free" ? `<span class="mpfast t-${x.dt}">${esc(mpFastLbl(x.dt))}</span>` : ""}${MPEX.hasK ? `<span class="mpk ${st}">${num(x.K)} / ${num(T)} kcal</span>` : ""}${P ? `<span class="small muted">${x.P} g proteine</span>` : ""}</div>
+   <ul>${order.map(s => { const p = x.picks[s], r = p && byId(p.id); return `<li><small>${esc(s)}</small>${r ? `<button class="link" onclick="openRecipe('${esc(r.id)}')">${esc(r.n)}</button><span class="small muted">${p.me !== 1 ? `×${mpFmt(p.me)}` : ""}${MPEX.hasK && +r.k ? `${p.me !== 1 ? " · " : ""}${num(Math.round(r.k * p.me))} kcal` : ""}</span>` : `<span class="small muted">nicio rețetă potrivită</span>`}</li>`; }).join("")}</ul></div>`;
+}
+function mpExDraw() {
+  const T = MPEX.goal.kcal, P = MPEX.goal.prot, me = ME(), pr = mp();
+  const chips = [["all", "Fără restricții"], ["veg", "Vegetarian"], ["vegan", "Vegan"], ...(MPEX.diet === "pesc" ? [["pesc", "Pescatarian"]] : []), ["post", "De post"], ...(me && pr.fast !== "off" ? [["cal", "După calendarul postului"]] : [])];
+  const html = `<div class="sheet-b mpex"><div style="padding-right:36px"><p class="eyebrow">${I("cal")} Săptămână-exemplu</p><h2 style="font-size:22px">7 zile pentru ținta ta</h2>
+   <p class="mpextgt"><b>${num(T)}</b> <span>kcal pe zi</span>${P ? `<span>·</span><b>${P} g</b> <span>proteine</span>` : ""}</p>
+   <p class="small muted">${MPEX.goal.demo ? "Ținta de aici e un exemplu. Calculează-ți ținta pe prima pagină și săptămâna se face după ea. " : ""}Așa arată un plan făcut automat din rețetele de pe site: porțiile se potrivesc ca fiecare zi să fie aproape de țintă.</p></div>
+   <div class="hseg" role="radiogroup" aria-label="Dieta">${chips.map(([v, l]) => `<label><input type="radio" name="mpexd" value="${v}" ${MPEX.diet === v ? "checked" : ""} onchange="MPEX.diet=this.value;mpExBuild();mpExDraw()"><span>${l}</span></label>`).join("")}</div>
+   <div class="mpexdays">${MPEX.d.map(mpExDay).join("")}</div>
+   ${MPEX.hasK ? "" : `<p class="small muted">Valorile nutriționale ale rețetelor nu sunt disponibile acum, așa că zilele sunt alcătuite doar după tipul mesei.</p>`}
+   <div class="rowacts">${me ? (feat("auto_plan") ? `<button class="btn primary" onclick="mpExApply()">${I("cal")}Pune săptămâna în planificator</button>` : lockBtn("auto_plan", "Pune săptămâna în planificator", "primary")) : `<button class="btn primary" onclick="mpExReg()">${I("user")}Creează cont gratuit</button><button class="btn" onclick="closeModal();authModal('login')">Am cont</button>`}<button class="btn" onclick="mpExBuild();mpExDraw()">${I("reset")}Altă variantă</button></div></div>`;
+  const cur = document.querySelector("#modal .mpex");
+  if (cur) { cur.outerHTML = html; typeof i18nNode == "function" && i18nNode(document.querySelector("#modal .mpex")); } else openModal(html, 1);
+}
+function mpExApply() {
+  if (!feat("auto_plan")) return featLocked("auto_plan");
+  const snap = undoSnap(["plan", "pmeta", "pdays", "ppos", "shop"]), t = todayS();
+  let n = 0;
+  (MPEX.d || []).forEach((x, i) => {
+    const d = iso(addD(monday(), i));
+    if (d < t) return;
+    Object.entries(x.picks).forEach(([s, p]) => {
+      let slot = s;
+      if (s === "Gustare") {
+        const free = daySlots(d).find(y => mealType(y) === "Gustare" && !S.plan[mpKey(d, y)] && !mpOut(pmeta(mpKey(d, y))));
+        if (free) slot = free; else { if (!addDaySlot(d, "Gustare")) return; slot = daySlots(d).filter(y => mealType(y) === "Gustare").pop(); }
+      }
+      const k = mpKey(d, slot);
+      if (S.plan[k] || mpOut(pmeta(k))) return;
+      S.plan[k] = p.id; S.pmeta = S.pmeta || {};
+      S.pmeta[k] = { auto: 1, ...(p.me !== 1 ? { me: p.me } : {}), por: mpPor(p.me) };
+      n++;
+    });
+  });
+  save(); closeModal(); PWK = 0; PTAB = "week"; go("plan");
+  n ? undoToast("Săptămâna-exemplu e în planificator", snap) : toast("Mesele din zilele rămase erau deja planificate");
+}
+// vizitatorul: își face cont, ținta (din calculator) intră în cont, apoi săptămâna în planificator
+function mpExReg() {
+  const g = MPEX.full;
+  HOME_AFTER = { f: async () => { if (g && typeof hcPush == "function") await hcPush(g); if (feat("auto_plan") && MPEX.d) mpExApply(); else { PWK = 0; PTAB = "week"; go("plan"); toast("Contul e gata. Pune rețetele în plan sau deschide din nou săptămâna-exemplu."); } }, at: Date.now() };
+  closeModal(); authModal("register");
+}
+{ const o = hcResHtml; hcResHtml = function (r) {
+  const h = o.apply(this, arguments);
+  return r ? h.replace(`<p class="hc-note">`, `<button type="button" class="btn sm hc-ex" onclick="mpExFromCalc()">${I("cal")}Vezi o săptămână-exemplu</button><p class="hc-note">`) : h;
+}; }
+
+// ---------- aspect ----------
+{ const st = document.createElement("style"); st.textContent = `
+.mpbar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:2px 0 12px;font:500 14px var(--f-ui)}
+.mpbar .mptgt{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.mpbar .mptgt .i{color:var(--green)}
+.mpbar .mpchips{display:inline-flex;gap:6px;flex-wrap:wrap;border:0;background:none;padding:0;cursor:pointer;text-align:left}.mpbar .mpchips:hover .tag{border-color:var(--sage)}.mpbar .mpchips .tag .i{width:13px;height:13px}
+.mpday{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 2px}
+.mpk{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;border:0;border-radius:999px;padding:2px 9px;font:600 11.5px var(--f-ui);background:var(--soft);color:var(--muted);white-space:nowrap;cursor:pointer}
+button.mpk:hover{filter:brightness(.97)}
+.mpk.ok{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green-tx,var(--green))}
+.mpk.warn{background:color-mix(in srgb,var(--honey) 24%,transparent);color:var(--honey-ink,var(--ink))}
+.mpk.bad{background:color-mix(in srgb,var(--danger) 13%,transparent);color:var(--danger)}
+.mpk .mppv{font-weight:500;opacity:.9}
+b.mpk{padding:0 6px;font-size:12px}
+.mpfast{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font:600 11.5px var(--f-ui);background:color-mix(in srgb,var(--sage,#8aa58f) 22%,transparent);color:var(--green-dk,var(--ink));white-space:nowrap}
+.mpfast .i{width:13px;height:13px}.mpfast.t-fish{background:color-mix(in srgb,#3b82c4 16%,transparent);color:#245d8f}
+html[data-dark] .mpfast.t-fish{color:#9cc8f0}
+.slotw.mpsw.has .slot{min-height:64px}
+.slotsw{position:absolute;top:34px;right:6px;width:26px;height:26px;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.slotsw:hover{background:var(--soft);color:var(--green)}.slotsw svg{width:15px;height:15px}
+.slotw.mpout .slot{background:color-mix(in srgb,var(--sage,#8aa58f) 12%,var(--surface));border-style:dashed;border-color:var(--line)}
+.mpouti{width:56px;height:40px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--muted)}
+.minfo.mpw{display:block;line-height:1.4}.minfo.mpw .i{display:inline-block;vertical-align:-2px;margin-right:2px}.minfo .mpx{color:var(--green-dk,var(--green))}
+.mpquick .mpqa{display:flex;gap:8px;flex-wrap:wrap}.mpquick p{margin:0}
+.mprep,.mpalts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mprep>li{padding:10px 12px;border-radius:12px;background:var(--soft);border-left:4px solid var(--line)}
+.mprep>li.st-ok{border-left-color:var(--green)}.mprep>li.st-warn{border-left-color:var(--honey)}.mprep>li.st-bad{border-left-color:var(--danger)}
+.mprh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mpwhy{margin:6px 0 0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.mpalt{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;background:var(--soft)}
+.mpalt .grow{display:flex;flex-direction:column;gap:3px;min-width:0}.mpalt .thumb{align-self:flex-start}
+.mpprev b{font-weight:800}.okc{color:var(--green-tx,var(--green))}
+.mpprefs .mpfs{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mpprefs .mpfs>legend{margin-bottom:8px}.mptgtrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.mpprefs .hseg span{min-height:34px;font-size:13.5px}.mpppl{max-width:220px}
+.mpdis{margin-top:6px}.mpdis span{min-height:32px;font-size:13px}
+.mprpor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 2px}.mprpor .hseg span{min-height:30px;font-size:13px;padding:0 12px}
+.hc-ex{margin-top:2px}
+.mpex .mpextgt{font:500 16px var(--f-ui);display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin:2px 0}.mpex .mpextgt b{font-size:20px}
+.mpexdays{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mpexday{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.mpexh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mpexh b{margin-right:auto}
+.mpexday ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.mpexday li{display:grid;grid-template-columns:72px 1fr;gap:0 6px;align-items:baseline;font-size:13px}
+.mpexday li small{grid-row:span 2;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.mpexday li .link{text-align:left;font-weight:600}.mpexbar{margin:0 0 12px}
+.mpdf{margin:0;display:flex;gap:6px;align-items:center}
+.mpgatex{margin:6px 0 0;text-align:center}.mpgatex .link{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+@media (max-width:640px){.mpexdays{grid-template-columns:1fr}}
+`; document.head.appendChild(st); }
+
+// ---------- traducerea în rusă: textele cu numere ----------
+{
+  const SG = { "micul dejun": "завтрака", "prânzul": "обеда", "cina": "ужина", "gustarea": "перекуса", "chindia": "полдника", "mic dejun": "завтрака", "prânz": "обеда", "cină": "ужина", "gustare": "перекуса", "chindie": "полдника" };
+  const SA = { "micul dejun": "завтрак", "prânzul": "обед", "cina": "ужин", "gustarea": "перекус", "chindia": "полдник" };
+  const DV = { luni: "в понедельник", marți: "во вторник", miercuri: "в среду", joi: "в четверг", vineri: "в пятницу", sâmbătă: "в субботу", duminică: "в воскресенье" };
+  const sl = x => SG[String(x).replace(/ \d+$/, "")] || x;
+  I18N_PAT.push(
+    [/^([\d.]+) \/ ([\d.]+) kcal$/, m => `${m[1]} / ${m[2]} ккал`],
+    [/^\/ ([\d.]+) kcal$/, m => `/ ${m[1]} ккал`],
+    [/^(\d+) \/ (\d+) g proteine$/, m => `${m[1]} / ${m[2]} г белка`],
+    [/^(~?)([\d.]+) kcal$/, m => `${m[1]}${m[2]} ккал`],
+    [/^· ([\d.]+) kcal$/, m => `· ${m[1]} ккал`],
+    [/^([\d.,]+) g proteine$/, m => `${m[1]} г белка`],
+    [/^(\d+) g$/, m => `${m[1]} г`],
+    [/^(R|r)esturi de la (micul dejun|prânzul|cina|gustarea|chindia) de (luni|marți|miercuri|joi|vineri|sâmbătă|duminică)$/, m => `${m[1] === "R" ? "Остатки" : "остатки"} ${SG[m[2]]} ${DV[m[3]]}`],
+    [/^Gătești dublu: resturile merg la (micul dejun|prânzul|cina|gustarea|chindia) de (luni|marți|miercuri|joi|vineri|sâmbătă|duminică)\. Porțiile de aici le includ\.$/, m => `Готовите вдвойне: остатки — на ${SA[m[1]]} ${DV[m[2]]}. Порции здесь их уже включают.`],
+    [/^porția ta ×([\d,]+)$/, m => `ваша порция ×${m[1]}`],
+    [/^porția ×([\d,]+)$/, m => `порция ×${m[1]}`],
+    [/^(\d+) persoane$/, m => `${m[1]} чел.`],
+    [/^Nu-mi plac: (\d+)$/, m => `Не нравится: ${m[1]}`],
+    [/^Familia \((\d+)\)$/, m => `Семья (${m[1]})`],
+    [/^Toată rețeta \((\d+)\)$/, m => `Весь рецепт (${m[1]})`],
+    [/^Lipsesc cam ([\d.]+) kcal: rețetele potrivite sunt prea ușoare, chiar și cu porții mai mari\.$/, m => `Не хватает около ${m[1]} ккал: подходящие рецепты слишком лёгкие, даже с большими порциями.`],
+    [/^Cu ([\d.]+) kcal peste țintă: mesele alese de tine sau cele din oraș au deja multe calorii\.$/, m => `На ${m[1]} ккал больше цели: выбранные вами блюда или еда вне дома уже калорийные.`],
+    [/^Proteine: (\d+) din (\d+) g\.( În zilele de post ajută fasolea, lintea, năutul și tofu\.)?$/, m => `Белки: ${m[1]} из ${m[2]} г.${m[3] ? " В постные дни помогают фасоль, чечевица, нут и тофу." : ""}`],
+    [/^Nicio rețetă potrivită pentru (.+?)( într-o zi de post)?\.$/, m => `Нет подходящих рецептов для: ${m[1].split(", ").map(sl).join(", ")}${m[2] ? " (постный день)" : ""}.`],
+    [/^Nu am găsit altă rețetă potrivită pentru (.+), după preferințele tale( și ziua de post)?\.$/, m => `Не нашёл другого подходящего рецепта для ${sl(m[1])} по вашим предпочтениям${m[2] ? " и постному дню" : ""}.`],
+    [/^Nu se potrivește cu preferințele tale: (.+)\.$/, m => `Не подходит к вашим предпочтениям: ${I18N_RU[m[1]] || (/^conține (.+)$/.test(m[1]) ? "содержит " + m[1].slice(8) : m[1])}.`],
+    [/^Azi: (.+)\.$/, m => `Сегодня: ${i18nW(m[1])}.`],
+    [/^În zilele de post planific fără carne, lactate și ouă; peștele doar în zilele cu dezlegare\. (.+)$/, m => `В постные дни планирую без мяса, молочного и яиц; рыбу — только в дни, когда она разрешена. ${i18nW(m[1])}`],
+    [/^(.+) \(înlocuiește ce e acum\)$/, m => `${i18nW(m[1])} (заменит текущее)`],
+    [/^Scoate (.{1,60})$/, m => `Убрать: ${m[1]}`]
+  );
+}
+
+// ===================== Programul de recomandare (11.12.2026) =====================
+// • Contul meu → „Invită prieteni”: codul personal, linkul (…/?ref=COD), ce primesc prietenul și cel care recomandă, rezultatele.
+// • Linkul cu ?ref=COD: codul se ține minte 30 de zile (localStorage „tbf_ref”) și apare la „Cont nou”, în câmpul „Cod de invitație”.
+// • Administrare → Monetizare → „Program de recomandare” (Administratorul principal): pornit/oprit, pachetul, zilele, comisionul
+//   antrenorilor, creatorii cu comision propriu, comisioanele de plătit (bifate „Plătit” după ce le trimite).
+// • Fereastra „Premium” a unui cont: „Suma plătită” (prima cumpărare a unui prieten recomandat dă zile și comision).
+// Nu apare deloc cu monetizarea oprită și în aplicațiile din magazine (appNoSell), nici când programul e oprit.
+Object.assign(PATHS, { gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>' });
+const RF = { me: null, uid: null, busy: false, adm: null, admErr: null, paid: {} };
+const refOn = () => !!SRV && !appNoSell() && !!(S.settings && S.settings.refOn);
+const refLei = v => num(Math.round((+v || 0) * 100) / 100);
+function refStored() { try { const x = JSON.parse(localStorage.getItem("tbf_ref") || "null"); return x && x.c && Date.now() - x.at < 30 * 864e5 ? String(x.c) : ""; } catch (e) { return ""; } }
+function refClear() { try { localStorage.removeItem("tbf_ref"); } catch (e) {} }
+// linkul de invitație: ținem minte codul și îl scoatem din adresă
+(function () {
+  try {
+    const u = new URL(location.href), c = (u.searchParams.get("ref") || "").trim();
+    if (!u.searchParams.has("ref")) return;
+    if (/^[A-Za-z0-9-]{4,20}$/.test(c)) localStorage.setItem("tbf_ref", JSON.stringify({ c: c.toUpperCase(), at: Date.now() }));
+    u.searchParams.delete("ref");
+    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  } catch (e) {}
+})();
+// setările publice (programul pornit?), codul la înregistrare, mesajele după o înregistrare sau o cumpărare
+{ const o = api; api = async function (p, opts) {
+  try {
+    if (p === "/auth/register" && opts && opts.body && typeof opts.body == "object" && !opts.body.ref) {
+      const f = $("arf") ? $("arf").value.trim() : "", c = f || refStored();
+      if (c) opts.body = { ...opts.body, ref: c };
+    }
+  } catch (x) {}
+  const r = await o.apply(this, arguments);
+  try {
+    if (p === "/settings" && r && r.ok && r.data && r.data.referral) { S.settings = S.settings || {}; S.settings.refOn = !!r.data.referral.on; S.settings.refDays = +r.data.referral.days || 0; }
+    if (p === "/auth/register" && r && r.ok && r.data) {
+      refClear();
+      const d = r.data.referral && r.data.referral.days;
+      if (d) setTimeout(() => toast(`Ai primit ${d} de zile de Premium din invitație`), 3200);
+    }
+    if (/^\/admin\/users\/[^/]+\/plan$/.test(p) && r && r.ok && r.data && r.data.referral) {
+      const x = r.data.referral; RF.adm = null;
+      setTimeout(() => toast(`Recomandare: ${x.name || "cine a recomandat"} a primit ${x.days} zile${x.commission ? `, comision ${refLei(x.commission)} lei` : ""}`), 1800);
+    }
+  } catch (x) {}
+  return r;
+}; }
+// vizitatorul venit cu un link de invitație: o dată, un mesaj cu ce primește
+async function refWelcome(n) {
+  n = n || 0;
+  const c = refStored();
+  if (!c || ME()) return;
+  if (!(S.settings && "refOn" in S.settings)) { if (n < 6) setTimeout(() => refWelcome(n + 1), 1500); return; }
+  if (!refOn()) return;
+  let x = {}; try { x = JSON.parse(localStorage.getItem("tbf_ref") || "{}") || {}; } catch (e) {}
+  if (x.shown) return;
+  const r = await api("/ref/" + encodeURIComponent(c));
+  if (!r.ok) { if (r.status === 404) refClear(); return; }
+  try { localStorage.setItem("tbf_ref", JSON.stringify({ ...x, shown: 1 })); } catch (e) {}
+  if (!ME()) toast(r.data.days ? `Ai o invitație: primești ${r.data.days} de zile de Premium când îți faci cont` : "Ai o invitație de la un prieten", { label: "Creează cont", fn: () => authModal("register") });
+}
+setTimeout(refWelcome, 2500);
+// „Cont nou”: câmpul pentru codul de invitație
+{ const o = authModal; authModal = function (e) {
+  const r0 = o.apply(this, arguments);
+  try {
+    if (e === "register" && refOn()) {
+      const p2 = $("ap2"), c = refStored();
+      p2 && p2.closest("label").insertAdjacentHTML("afterend", `<label class="lbl">Cod de invitație <span class="muted">(opțional)</span><input id="arf" class="field" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(c)}" placeholder="ex. ANAX7K2Q"></label>`);
+    }
+  } catch (x) {}
+  return r0;
+}; }
+
+// ---------- Contul meu → „Invită prieteni” ----------
+async function refLoad() {
+  RF.busy = true; RF.uid = S.uid;
+  const r = await api("/me/referral");
+  RF.busy = false; RF.me = r.ok ? r.data : { on: false };
+  if (S.page !== "cont") return;
+  if (!editing()) return draw();
+  // o fereastră e deschisă (sau se scrie ceva): punem cardul direct în pagină, fără să redesenăm totul
+  const at = document.querySelector("#app .card.panel.wide.setlink"), c = !document.querySelector(".refc") && refOn() && refCard();
+  c && at && at.insertAdjacentHTML("beforebegin", c);
+}
+function refCard() {
+  if (RF.uid !== S.uid) { RF.me = null; RF.uid = S.uid; }
+  if (!RF.me) { RF.busy || refLoad(); return ""; }
+  const d = RF.me, st = d.stats || {};
+  if (!d.on || !d.code) return "";
+  const plan = d.plan || "Premium", link = location.origin + "/?ref=" + d.code;
+  return `<div class="card panel wide refc"><div class="sechead"><h3>${I("gift")} Invită prieteni</h3>${d.pct ? `<span class="tag honey">${d.pct}% comision</span>` : ""}</div>
+  <ul class="refwhy">
+   ${d.friendDays ? `<li>${I("gift")}<span><span>Prietenul primește</span> <b>${d.friendDays} zile de ${esc(plan)}</b> <span>când își face cont cu codul tău.</span></span></li>` : ""}
+   ${d.refDays ? `<li>${I("crown")}<span><span>Tu primești</span> <b>${d.refDays} zile de ${esc(plan)}</b> <span>când prietenul își cumpără primul pachet.</span></span></li>` : ""}
+   ${d.pct ? `<li>${I("coin")}<span><span>Comisionul tău:</span> <b>${d.pct}%</b> <span>din prima plată a prietenului.</span></span></li>` : ""}
+  </ul>
+  <div class="refcode"><span class="small muted">Codul tău</span><b class="refbig">${esc(d.code)}</b>
+   <div class="rowacts"><button class="btn sm" onclick="refCopy('code')">${I("copy")}Copiază codul</button><button class="btn sm" onclick="refCopy('link')">${I("copy")}Copiază linkul</button><button class="btn sm primary" onclick="refShare()">${I("share")}Trimite linkul</button></div></div>
+  <p class="small muted reflink">${esc(link)}</p>
+  <div class="refst"><div><b>${st.signed || 0}</b><span>înscriși</span></div><div><b>${st.bought || 0}</b><span>au cumpărat</span></div><div><b>${st.days || 0}</b><span>zile primite</span></div>
+   ${d.pct || st.due || st.paid ? `<div><b>${refLei(st.due)} lei</b><span>comision de primit</span></div><div><b>${refLei(st.paid)} lei</b><span>comision primit</span></div>` : ""}</div>
+  ${d.pct ? `<p class="small muted">Comisionul ți-l trimite echipa Try To Be FIT, după ce prietenul plătește primul pachet. Îți scriem când e trimis.</p>` : ""}</div>`;
+}
+{ const o = PAGES.cont; PAGES.cont = function () {
+  const h = o.apply(this, arguments);
+  if (!refOn() || !ME()) return h;
+  const c = refCard();
+  return c ? h.replace(`<div class="card panel wide setlink">`, c + `<div class="card panel wide setlink">`) : h;
+}; }
+const refLink = () => (RF.me && RF.me.code ? location.origin + "/?ref=" + RF.me.code : "");
+async function refCopy(what) {
+  const d = RF.me; if (!d || !d.code) return;
+  const v = what === "code" ? d.code : refLink();
+  try { await navigator.clipboard.writeText(v); toast(what === "code" ? "Codul a fost copiat" : "Linkul a fost copiat"); }
+  catch (e) { prompt("Copiază:", v); }
+}
+async function refShare() {
+  const d = RF.me; if (!d || !d.code) return;
+  const brand = (S.theme && S.theme.brand) || "Try To Be FIT", url = refLink();
+  const ru = LANG === "ru", txt = d.friendDays
+    ? (ru ? `Дарю тебе ${d.friendDays} дн. Premium в ${brand}: рецепты, планировщик блюд и дневник питания. Мой код: ${d.code}` : `Îți fac cadou ${d.friendDays} de zile de Premium pe ${brand}: rețete, planificator de mese și jurnal alimentar. Codul meu: ${d.code}`)
+    : (ru ? `Попробуй ${brand}: рецепты, планировщик блюд и дневник питания. Мой код: ${d.code}` : `Încearcă ${brand}: rețete, planificator de mese și jurnal alimentar. Codul meu: ${d.code}`);
+  try {
+    if (window.GustoAndroid && GustoAndroid.share) return GustoAndroid.share(txt, url);
+    if (window.GUSTO_APP && window.webkit && webkit.messageHandlers && webkit.messageHandlers.gusto) return webkit.messageHandlers.gusto.postMessage({ share: { text: txt, url } });
+  } catch (e) {}
+  if (navigator.share) try { await navigator.share({ title: brand, text: txt, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  refCopy("link");
+}
+
+// ---------- Administrare → Monetizare → „Program de recomandare” ----------
+async function refAdmLoad() {
+  RF.admBusy = true;
+  const r = await api("/admin/referral");
+  RF.admBusy = false;
+  if (r.ok) { RF.adm = r.data; RF.admErr = null; } else RF.admErr = (r.data && r.data.error) || (r.status === 404 ? "Încarcă ultimul server.js în gusto-api." : "Nu am putut încărca.");
+  S.atab === "mon" && draw();
+}
+function refAdmPanel() {
+  if (!RF.adm && !RF.admErr) { RF.admBusy || refAdmLoad(); return ""; }
+  if (RF.admErr) return `<div class="card panel wide"><h3>${I("gift")} Program de recomandare</h3><div class="box aierr">${esc(RF.admErr)}</div></div>`;
+  const d = RF.adm, c = d.referral, st = d.stats, due = d.rows.filter(x => x.commission > 0 && !x.paid_out), rest = d.rows.filter(x => !(x.commission > 0 && !x.paid_out));
+  const plan = d.plan ? d.plan.name : "—";
+  return `<div class="card panel wide refadm"><div class="sechead"><h3>${I("gift")} Program de recomandare</h3>
+   <label class="togl"><input type="checkbox" role="switch" class="tog" id="rfon" ${c.on ? "checked" : ""} onchange="refAdmSave(1)" aria-label="Programul de recomandare pornit"><b>${c.on ? "ON" : "OFF"}</b></label></div>
+  ${c.on ? `<div class="wgst on">${I("check")}<div><b>Programul e pornit.</b> <span>Prietenul primește</span> <b>${c.friendDays} zile de ${esc(plan)}</b><span>; cine recomandă primește</span> <b>${c.refDays} zile</b> <span>la prima cumpărare a prietenului; antrenorii primesc</span> <b>${c.pct}%</b> <span>comision.</span></div></div>`
+    : `<div class="wgst off">${I("x")}<div><b>Programul e oprit.</b> Codurile nu mai dau zile, iar „Invită prieteni” nu se mai vede.</div></div>`}
+  <div class="form rfform">
+   <label class="lbl grow">Pachetul pentru zile<select id="rfplan" class="field"><option value="">Automat: ${esc(plan)}</option>${d.plans.map(p => `<option value="${esc(p.id)}" ${String(c.planId || "") === String(p.id) ? "selected" : ""}>${esc(p.name)}${p.on ? "" : " (ascuns pe pagina Premium)"}</option>`).join("")}</select></label>
+   <label class="lbl">Zile pentru prieten<input id="rffd" class="field w90" type="number" min="0" max="90" value="${c.friendDays}"></label>
+   <label class="lbl">Zile pentru cine recomandă<input id="rfrd" class="field w90" type="number" min="0" max="90" value="${c.refDays}"></label>
+   <label class="lbl">Comision antrenori, %<input id="rfpct" class="field w90" type="number" min="0" max="50" value="${c.pct}"></label>
+   <button class="btn primary" onclick="refAdmSave()">${I("check")}Salvează</button></div>
+  <p class="small muted">Prietenul primește zilele când își face cont cu codul. Cine l-a recomandat primește zilele (și, dacă e antrenor sau creator, comisionul) când prietenul își cumpără primul pachet: i-l acorzi din Administrare → Utilizatori → „Premium”, cu suma plătită.</p>
+  <div class="refst"><div><b>${st.codes}</b><span>coduri</span></div><div><b>${st.signed}</b><span>conturi prin recomandare</span></div><div><b>${st.bought}</b><span>au cumpărat</span></div><div><b>${refLei(st.due)} lei</b><span>comision de plătit</span></div><div><b>${refLei(st.paid)} lei</b><span>comision plătit</span></div></div>
+  <h4 class="rfh">De plătit</h4>${due.length ? refTable(due) : `<p class="small muted">Niciun comision de plătit.</p>`}
+  <details class="rfall"><summary>Toate recomandările <span class="badge">${rest.length}</span></summary>${rest.length ? refTable(rest) : `<p class="small muted">Încă nu sunt.</p>`}</details>
+  <h4 class="rfh">Creatori cu comision</h4><p class="small muted">Antrenorii primesc comisionul de mai sus. Pentru un creator (de exemplu, un blogger), alege aici comisionul lui, după emailul contului.</p>
+  ${d.partners.length ? `<ul class="rfpart">${d.partners.map(p => `<li><span class="grow"><b>${esc(p.name)}</b> <span class="small muted">${esc(p.email)} · ${esc(p.code)}</span></span><span class="tag honey">${p.pct}%</span><button class="btn sm" onclick="refPartner(${jsq(p.email)},null)">${I("x")}Scoate</button></li>`).join("")}</ul>` : ""}
+  <form class="form" onsubmit="event.preventDefault();refPartner($('rfpe').value,$('rfpp').value)"><label class="lbl grow">Emailul creatorului<input id="rfpe" class="field" type="email" placeholder="adresa@exemplu.md"></label><label class="lbl">Comision, %<input id="rfpp" class="field w90" type="number" min="0" max="50" value="20"></label><button class="btn">${I("plus")}Adaugă</button></form></div>`;
+}
+function refTable(rows) {
+  return `<div class="rfwrap"><table class="rftab"><thead><tr><th>Data</th><th>A recomandat</th><th>Prietenul</th><th>Prima plată</th><th>Comision</th><th></th></tr></thead><tbody>${rows.map(x => `<tr>
+   <td>${esc(fmtDate(x.created))}</td>
+   <td><b>${esc(x.rname || "cont șters")}</b>${x.remail ? `<br><span class="small muted">${esc(x.remail)}</span>` : ""}</td>
+   <td>${esc(x.fname || "cont șters")}${x.same_ip ? `<br><span class="tag rfwarn" title="S-a înregistrat din rețeaua în care a intrat recent cel care l-a recomandat. Verifică înainte să plătești.">aceeași rețea</span>` : ""}</td>
+   <td>${x.converted ? `${refLei(x.amount)} lei<br><span class="small muted">${esc(fmtDate(x.converted))}</span>` : `<span class="small muted">încă nu</span>`}</td>
+   <td>${x.commission > 0 ? `<b>${refLei(x.commission)} lei</b> <span class="small muted">(${x.pct}%)</span>` : "—"}</td>
+   <td>${x.commission > 0 ? (x.paid_out ? `<span class="small">plătit ${esc(fmtDate(x.paid_out))}</span> <button class="link small" onclick="refPaid('${esc(x.id)}',false)">anulează</button>` : `<button class="btn sm primary" onclick="refPaid('${esc(x.id)}',true)">${I("check")}Plătit</button>`) : ""}</td></tr>`).join("")}</tbody></table></div>`;
+}
+async function refAdmSave(fromToggle) {
+  const on = $("rfon").checked, b = { on, planId: $("rfplan").value || null, friendDays: Math.round(+$("rffd").value), refDays: Math.round(+$("rfrd").value), pct: Math.round(+$("rfpct").value) };
+  const r = await api("/admin/referral", { method: "PUT", body: b });
+  if (!r.ok) { fromToggle && ($("rfon").checked = !on); return toast((r.data && r.data.error) || "Nu am putut salva."); }
+  RF.adm = r.data; S.settings = S.settings || {}; S.settings.refOn = !!(r.data.referral.on && r.data.monetization); RF.me = null;
+  draw(); toast(on ? "Programul de recomandare a fost salvat" : "Programul de recomandare e oprit");
+}
+function refPaid(id, on) {
+  const x = (RF.adm && RF.adm.rows || []).find(y => y.id === id); if (!x) return;
+  const go = async () => {
+    const r = await api(`/admin/referral/${encodeURIComponent(id)}/paid`, { method: "POST", body: { paid: on } });
+    if (!r.ok) return toast((r.data && r.data.error) || "Nu am putut salva.");
+    RF.adm = r.data; draw(); toast(on ? "Comisionul e marcat ca plătit" : "Comisionul e din nou de plătit");
+  };
+  on ? ask("Ai trimis comisionul?", `Marchezi ca plătit comisionul de <b>${esc(refLei(x.commission))} lei</b> pentru <b>${esc(x.rname || "cont șters")}</b>. Banii îi trimiți tu (transfer bancar sau numerar); aici doar ții evidența.`, "Da, e plătit", go) : go();
+}
+async function refPartner(email, pct) {
+  email = String(email || "").trim();
+  if (!email) return toast("Scrie emailul contului.");
+  const r = await api("/admin/referral/partner", { method: "PUT", body: { email, pct: pct === null || pct === "" ? null : Math.round(+pct) } });
+  if (!r.ok) return toast((r.data && r.data.error) || "Nu am putut salva.");
+  RF.adm = r.data; draw(); toast(pct === null ? "Comisionul propriu a fost scos" : "Creatorul a fost salvat");
+}
+{ const o = ATAB_FN.mon; ATAB_FN.mon = function () {
+  const h = o.apply(this, arguments);
+  return SRV && monetOn() && (ME() || {}).role === "super" ? h + refAdmPanel() : h;
+}; }
+// fereastra „Premium” a unui cont: suma plătită și, dacă a venit prin recomandare, cine l-a adus
+const REFPAID = {};
+{ const o = premModal; premModal = function (e) {
+  const r0 = o.apply(this, arguments);
+  try {
+    if (SRV && monetOn()) {
+      const fs = document.querySelector("#modal .pmval");
+      if (fs) { fs.insertAdjacentHTML("afterend", `<label class="lbl">Suma plătită, lei <span class="muted">(doar dacă omul a plătit)</span><input id="pmpaid" class="field w120" inputmode="decimal" maxlength="10" placeholder="0"></label><div id="pmref"></div>`); refFor(e); }
+    }
+  } catch (x) {}
+  return r0;
+}; }
+async function refFor(uid) {
+  const r = await api("/admin/users/" + encodeURIComponent(uid) + "/referral"), el = $("pmref");
+  if (!el || !r.ok || !r.data || !r.data.referral) return;
+  const x = r.data.referral;
+  el.innerHTML = `<p class="small box honey rfnote">${I("gift")} <span><span>A venit prin recomandarea lui</span> <b>${esc(x.by || "un cont șters")}</b> <span>(cod ${esc(x.code)}).</span> ${x.done ? "<span>Prima lui cumpărare e deja socotită.</span>" : x.on ? `<span>Dacă scrii suma plătită, cel care l-a recomandat primește</span> <b>${x.days} zile</b>${x.pct ? ` <span>și comision</span> <b>${x.pct}%</b>` : ""}.` : "<span>Programul de recomandare e oprit acum.</span>"}</span></p>`;
+  typeof i18nNode == "function" && i18nNode(el);
+}
+{ const o = premAsk; premAsk = function (e) { REFPAID[e] = $("pmpaid") ? String($("pmpaid").value || "").replace(",", ".").trim() : ""; return o.apply(this, arguments); }; }
+{ const o = premApply; premApply = function (e, t) {
+  const v = REFPAID[e]; delete REFPAID[e];
+  if (v && t && typeof t == "object") {
+    const n = +v;
+    if (!(Number.isFinite(n) && n >= 0 && n <= 1e6)) { toast("Suma plătită nu este validă."); return; }
+    if (n > 0) t.amount = Math.round(n * 100) / 100;
+  }
+  return o.apply(this, arguments);
+}; }
+{ const st = document.createElement("style"); st.textContent = `
+.refc .refwhy{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.refc .refwhy li{display:flex;gap:10px;align-items:flex-start}.refc .refwhy li>.i{color:var(--green);margin-top:2px}
+.refcode{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--green-soft);border:1px dashed color-mix(in srgb,var(--green) 45%,transparent)}
+.refcode .refbig{font:800 22px var(--f-ui);letter-spacing:.12em;color:var(--green-dk,var(--ink))}.refcode .rowacts{margin-left:auto;width:auto}
+.reflink{word-break:break-all;margin:-4px 0 0}
+.refst{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.refst>div{padding:10px 12px;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;gap:2px}.refst b{font:800 18px var(--f-ui)}.refst span{font-size:12px;color:var(--muted)}
+.refadm .rfform{align-items:flex-end}.refadm .rfh{margin:6px 0 0;font-size:15px}
+.rfwrap{overflow-x:auto}.rftab{width:100%;border-collapse:collapse;font-size:13px}.rftab th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.rftab td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.rftab .btn.sm{white-space:nowrap}
+.rfwarn{background:var(--warn-soft,var(--honey-soft));border-color:transparent;color:var(--honey-ink,var(--ink));margin-top:4px}
+.rfall summary{cursor:pointer;font-weight:700;font-size:14px}.rfpart{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rfpart li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.rfnote{display:flex;gap:8px;align-items:flex-start;margin:0}.rfnote>.i{flex:none;margin-top:2px}
+@media (max-width:640px){.refcode .rowacts{margin-left:0;width:100%}}
+`; document.head.appendChild(st); }
+I18N_PAT.push(
+  [/^Ai primit (\d+) de zile de Premium din invitație$/, m => `Вы получили ${m[1]} дн. Premium по приглашению`],
+  [/^Ai o invitație: primești (\d+) de zile de Premium când îți faci cont$/, m => `У вас приглашение: ${m[1]} дн. Premium после создания аккаунта`],
+  [/^(\d+)% comision$/, m => `комиссия ${m[1]}%`],
+  [/^(\d+) zile de (.+)$/, m => `${m[1]} дн. ${m[2]}`],
+  [/^([\d.,]+) lei$/, m => `${m[1]} лей`],
+  [/^\(cod (.+)\)\.$/, m => `(код ${m[1]}).`],
+  [/^plătit ([\d.]+)$/, m => `оплачено ${m[1]}`],
+  [/^Recomandare: (.+) a primit (\d+) zile(, comision ([\d.,]+) lei)?$/, m => `Рекомендация: ${m[1]} получил(а) ${m[2]} дн.${m[3] ? `, комиссия ${m[4]} лей` : ""}`],
+  [/^(Zilele pentru prieten|Zilele pentru cine recomandă|Comisionul antrenorilor \(%\)): un număr întreg între (\d+) și (\d+)\.$/, m => `${I18N_RU[m[1]] || m[1]}: целое число от ${m[2]} до ${m[3]}.`],
+  [/^(.+) \(ascuns pe pagina Premium\)$/, m => `${m[1]} (скрыт на странице Premium)`]
 );
 load(),PROD_SEED.forEach(([e,t,a,i,n])=>{S.products&&!S.products[e]&&(S.products[e]={cat:t,img:a,p:i,u:n})}),routeBoot();{const e=location.hash||"",t=/^#reset=([A-Za-z0-9_-]{20,100})$/.exec(e),a=/^#(confidentialitate|termeni)$/.exec(e);if(t){RESET_TOKEN=t[1];try{history.replaceState(null,"",location.pathname+location.search)}catch{}}a&&(S.page="legal",LEGAL_TAB=a[1])}const PAGE_HASH=/^#(frigider|lista|plan|casa|retete|mesaje|cont|nutritie)$/;{const e=PAGE_HASH.exec(location.hash||"");if(e){S.page=e[1];try{history.replaceState(null,"",location.pathname+location.search)}catch{}}}window.addEventListener("hashchange",()=>{const e=PAGE_HASH.exec(location.hash||"");if(e){try{history.replaceState(null,"",location.pathname+location.search)}catch{}go(e[1])}});{const e=/^#verify=([A-Za-z0-9_-]{20,100})$/.exec(location.hash||"");if(e){try{history.replaceState(null,"",location.pathname+location.search)}catch{}SRV&&api("/auth/verify",{method:"POST",body:{token:e[1]}}).then(async t=>{toast(t.ok?"Adresa de email a fost confirmat\u0103. Mul\u021Bumim!":t.data&&t.data.error||"Linkul de confirmare nu este valid."),t.ok&&typeof meRefresh=="function"&&(await meRefresh(),draw())})}}{const e=/^#join=([A-Za-z0-9-]{6,14})$/.exec(location.hash||"");if(e){S.joinCode=e[1].toUpperCase().replace(/[^A-Z0-9]/g,""),S.page="familie";try{history.replaceState(null,"",location.pathname+location.search)}catch{}}}if(!Array.isArray(S.home)||S.home.some(e=>!e||!e.type)){S.home=clone(DEF_HOME);try{save()}catch{}}SRV&&srvMigrate(),applyTheme(S.theme),HASHREADY=ensureHashes(),draw();{const e=$("boot");e&&(e.style.transition="opacity .25s",e.style.opacity="0",setTimeout(()=>e.remove(),260))}SRV&&srvBoot().then(()=>{const e=ROUTE_REC&&s2RecBySlug(ROUTE_REC);ROUTE_REC=null,e&&(S.page!=="retete"&&S.page!=="acasa"&&(S.page="retete",draw()),openRecipe(e.id))}).catch(()=>{}),RESET_TOKEN&&setTimeout(resetModal,400),SRV&&"serviceWorker"in navigator&&location.protocol==="https:"&&window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})}),window.addEventListener("offline",()=>{document.body.classList.add("offline"),toast("E\u0219ti offline. Lista \u0219i frigiderul merg mai departe; modific\u0103rile se trimit c\xE2nd revine internetul.")}),window.addEventListener("online",()=>{document.body.classList.remove("offline"),typeof srvDirty=="function"&&S.pend&&(SYNC.dirty=!0,srvPush()),typeof shopDirty=="function"&&SHOPX.fam&&shopDirty(),toast("Internetul a revenit. Sincronizez.")}),navigator.onLine||document.body.classList.add("offline");
 
