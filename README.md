@@ -1,103 +1,51 @@
-# Gusto — rețete, frigider, cumpărături și planificator
+# Try To Be FIT — site (trytobefit.md)
 
-Prototip funcțional al platformei web de rețete, planificare și gestiune a cumpărăturilor, cu designul **Gusto** (verde salvie, crem și miere).
+Platformă de rețete, frigider, listă de cumpărături, planificator de mese, familie și antrenori personali, în română, rusă și engleză.
 
-**Site live:** https://averyst90.github.io/food-platform/
+**Site:** https://trytobefit.md · **Server (API):** https://api.trytobefit.md · Aplicațiile pentru iPhone și Android deschid același site.
 
-> Totul rulează în browser, dintr-un singur fișier `index.html`, fără server. Datele se salvează în `localStorage`, deci rămân doar pe dispozitivul celui care folosește site-ul. Vezi secțiunea **Limitele prototipului**.
+> Acest depozit conține **doar interfața** (site static pe GitHub Pages). Conturile, datele, rolurile, drepturile, Premium-ul, familiile și relațiile antrenor–client sunt păstrate și verificate **pe server**, în depozitul privat `gusto-api` (Node.js + PostgreSQL). Versiunea veche, fără server (prototipul cu `localStorage`), nu mai este cea folosită pe site.
 
-## Conturi demonstrative
+## Ce este în depozit
 
+| Fișier / folder | Rol |
+|---|---|
+| `index.html` | Toată interfața (HTML, CSS și JavaScript în același fișier) |
+| `404.html` | Copie identică a `index.html`, ca adresele de tipul `/frigider` sau `/lista` să se deschidă direct |
+| `i18n-ru.js`, `i18n-en.js` | Traducerile în rusă și engleză (se încarcă doar pentru limba aleasă) |
+| `sw.js` | Lucrul fără internet: lista și frigiderul se deschid și cu semnal slab |
+| `reteta/`, `sitemap.xml`, `robots.txt` | Paginile publice ale rețetelor, pentru motoarele de căutare (le generează serverul) |
+| `img/`, `photo/`, `poze/`, `fonts/` | Imagini și fonturi |
+| `ci/verificare.mjs`, `.github/workflows/` | Verificarea automată la fiecare încărcare: codul se poate citi, paginile se deschid fără erori, `404.html` = `index.html` |
 
+## Securitatea, pe scurt
 
-## Ce poți face în site
+Toate deciziile importante se iau pe server, la fiecare cerere. Interfața doar ascunde butoanele pe care cineva nu are voie să le folosească.
 
-**Vizitator (fără cont)**
-- Caută rețete după ingredientele pe care le ai, filtrează pe categorii și sortează.
-- Vede pagina principală, rețetele (fără valori nutriționale) și planurile Premium.
-- Își poate crea cont cu email și parolă.
+- **Sesiunea:** cookie `HttpOnly`, `Secure`, `SameSite=Lax`, valabil 30 de zile; pe server se păstrează doar amprenta (hash) tokenului. Ieșirea din cont închide sesiunea; schimbarea parolei le închide pe celelalte; un cont blocat nu mai poate folosi sesiunea.
+- **Parolele:** bcrypt. Blocare temporară după multe parole greșite (pe cont și pe adresa IP) și cel mult 5 conturi noi pe oră de la aceeași adresă IP.
+- **Rolurile** (membru, antrenor, moderator, administrator, administrator principal) și drepturile se verifică pe server. Nimeni nu își poate schimba propriul rol; un administrator nu poate modifica alți administratori.
+- **Datele altora:** fiecare cerere este limitată la datele contului autentificat (jurnal, poze, mesaje, cheltuieli, familie). Un antrenor vede doar clienții lui.
+- **Premium și funcțiile plătite** le decide serverul: după limita lunară de rețete gratuite rețeta nu mai este trimisă deloc, valorile nutriționale se trimit doar cu funcția activă, iar funcțiile cu AI cer funcția activă și acordul persoanei. Plățile online nu sunt încă integrate; Premium se acordă de administratori.
+- **Baza de date:** toate interogările folosesc parametri (fără SQL lipit din text).
+- **Fișiere:** se primesc doar imagini JPEG, PNG sau WebP, verificate după conținut, de cel mult 1,2 MB; o cerere are cel mult 3 MB.
+- **CORS:** serverul răspunde cu date doar paginilor de pe trytobefit.md.
+- **Textele scrise de oameni** (nume, rețete, produse, mesaje) se afișează cu `esc()`. În codul butoanelor (`onclick="…"`) valorile intră doar prin `jsq()` (JSON + HTML), niciodată ca `'${…}'`.
+- **Verificare:** pe 20.12.2026, 68 de teste automate pe un server de probă (datele altora, roluri, Premium, SQL injection, sesiuni, CORS, limite) au trecut toate.
 
-**Membru (gratuit)**
-- Rețete favorite, „Frigiderul meu” (150 de produse cu imagine, cantități, date de expirare, alerte pentru produse care expiră curând), liste de cumpărături și planificator manual de mese.
-- Sugestii de rețete în funcție de ce ai în frigider.
-- Limită de rețete deschise pe lună (implicit 5, reglabilă din Administrare → Monetizare). Valorile nutriționale nu se afișează deloc în planul gratuit.
-- Rezumat anti-risipă pe ultimele 4 săptămâni.
+**De lucrat:** Content-Security-Policy încă permite `'unsafe-inline'` (din cauza butoanelor cu `onclick`); bibliotecile încărcate de pe CDN (zxing, html2canvas, jsPDF) nu au încă `integrity`; fișierul `index.html` urmează să fie împărțit treptat în module.
 
-**Membru Premium**
-- Rețete nelimitate, calorii și macronutrienți la fiecare rețetă, planificator automat de mese, rapoarte anti-risipă pe 4, 8 și 12 săptămâni.
-- Accesul durează cât perioada planului (lunar: 30 de zile, anual: 365 de zile). La expirare, accesul Premium se retrage automat.
+## Date în browser
 
-**Familie (Premium sau activată de administrator)**
-- Membrii își trimit invitații după emailul contului și formează o familie (cel mult 6 persoane).
-- Fiecare alege dacă folosește frigiderul comun al familiei sau pe al lui; poate schimba oricând.
-- Din „Contul meu” funcția de familie se poate dezactiva: ieși din familie și revii la frigiderul personal.
-- Un administrator poate activa familia pentru orice membru, fără să-i dea Premium (butonul „Activează familia” din Utilizatori).
+`localStorage` păstrează o copie de lucru (ca lista și frigiderul să meargă și fără internet), limba, tema și marcajul sesiunii. Sursa de adevăr este serverul: copia se trimite la server când revine internetul.
 
-**Antrenor personal**
-- Rol nou, atribuit de un administrator. Antrenorul are „Cabinet antrenor”: grupul de studenți (adăugare și eliminare după email), meniuri dedicate și calendar.
-- Meniurile sunt confidențiale (le văd doar antrenorul și studentul respectiv) și se copiază dintr-un click pentru alt student.
-- Calendarul are vedere pe zi (pe ore), săptămână și lună, cu rezumatul ședințelor. Studentul vede în „Antrenorul meu” același calendar, doar cu orele lui, și își poate pune meniul în planificator.
+Cu `?demo=1` în adresă, site-ul pornește în **modul demonstrativ**: totul rămâne în browserul respectiv, nu se trimite nimic la server și nu se poate ajunge la datele altcuiva.
 
-**Mese flexibile**
-- În planificator și în meniurile antrenorului, pe lângă mic dejun, prânz și cină, se pot adăuga sau șterge gustări și chindii pentru fiecare zi.
+## Publicare
 
-**Moderator**
-- Prezentare generală și gestionarea rețetelor și imaginilor. Un administrator îi poate acorda drepturi în plus.
+1. **Add file → Upload files** în acest depozit.
+2. Încarcă `index.html` și `404.html` (mereu împreună, identice); `i18n-ru.js` și `i18n-en.js` doar când s-au schimbat.
+3. **Commit changes**. Verificarea automată („Verificare site”) rulează singură; bifa verde înseamnă că e în regulă.
+4. După 1–2 minute, deschide https://trytobefit.md și apasă **Ctrl + F5**.
 
-**Administrator**
-- Rețete, Produse, Aspect (editor vizual), Utilizatori și roluri, Monetizare, Securitate. Poate gestiona membri și moderatori.
-
-**Administrator principal**
-- Tot ce poate un administrator, plus gestionarea altor administratori și fila Sistem (export, import și resetare date).
-
-## Roluri și drepturi
-
-| Drept | Moderator | Administrator | Admin. principal |
-|---|:-:|:-:|:-:|
-| Rețete și imagini | da | da | da |
-| Baza de produse | – | da | da |
-| Editor vizual | – | da | da |
-| Utilizatori și roluri | – | da | da |
-| Monetizare | – | da | da |
-| Blocări și securitate | – | da | da |
-| Administratori | – | – | da |
-| Sistem | – | – | da |
-
-Un administrator poate acorda unui moderator drepturi în plus, doar în limita propriilor drepturi. Nimeni nu își poate schimba propriul rol. Un administrator nu poate modifica alți administratori sau administratorul principal.
-
-## Administrare, pe scurt
-
-- **Rețete și produse:** adăugare, editare, ștergere, imagine pentru fiecare, ingrediente, calorii și macronutrienți.
-- **Editor vizual:** butonul „Editează pagina” de pe Acasă. Blocurile paginii (hero, rețete, widgeturi, banner, text, avantaje) se adaugă, se mută, se copiază și se ascund. Fiecare bloc poate fi arătat doar vizitatorilor, doar membrilor sau doar celor cu Premium. Modificările sunt ciornă până apeși **Publică**. „Culori și nume” schimbă tema și numele brandului.
-- **Monetizare:** planuri (nume, preț în MDL, număr de zile, activ/inactiv, „Popular”) și limita de rețete gratuite pe lună.
-- **Securitate:** blocare de conturi, adrese de email și adrese IP, mod mentenanță, închiderea înregistrărilor noi și jurnal de activitate. Pentru testare, site-ul folosește o adresă IP simulată: blochezi o adresă, apoi schimbi IP-ul simulat la acea adresă ca să vezi ecranul de acces blocat.
-- **Conturi:** după 5 parole greșite la rând, autentificarea se blochează 60 de secunde.
-
-## Limitele prototipului
-
-- Datele salvate de versiunile anterioare ale site-ului nu se mută în această versiune (la prima deschidere apar datele demonstrative noi).
-
-Acest site arată cum arată și cum se comportă platforma, dar **nu este o aplicație de producție**:
-
-- **Nu există server sau bază de date.** Datele stau în `localStorage` și nu se văd între dispozitive sau între utilizatori. Un membru nu vede ce face altul.
-- **Rolurile se verifică în browser, nu pe server.** Cineva care știe să folosească instrumentele de dezvoltator își poate schimba rolul. Parolele sunt păstrate doar ca hash (PBKDF2) în browserul propriu, ceea ce nu înlocuiește securitatea unui server.
-- **Plata Premium este simulată.** Nu există Stripe. „Cumpărarea” unui plan activează Premium pe loc, fără plată.
-- **Nu se trimit emailuri.** Resetarea parolei și confirmarea contului cer un server.
-- **Blocarea IP este simulată.** Un site static nu poate vedea adresa IP reală a vizitatorilor.
-- **Listele partajate cu familia** apar ca funcție viitoare. Butonul „Partajează” doar generează un text pe care îl poți copia.
-- **Conținut demonstrativ:** 17 rețete și 150 de produse. Cerința de 100+ rețete la lansare se acoperă din panoul de administrare sau printr-un import în masă, care are nevoie de backend.
-
-## Publicare pe GitHub Pages
-
-1. Deschide depozitul `food-platform` pe GitHub.
-2. Apasă **Add file → Upload files**.
-3. Trage în pagină fișierul `index.html` (înlocuiește versiunea veche). Poți încărca la fel și `README.md`.
-4. Jos, apasă **Commit changes**.
-5. La **Settings → Pages**, la „Branch” alege `main` și folderul `/ (root)`, apoi **Save**.
-6. După 1–2 minute, deschide https://averyst90.github.io/food-platform/ și apasă **Ctrl + F5** (pe telefon: reîncarcă pagina de două ori) ca să vezi versiunea nouă.
-
-Fișierul `.nojekyll` (gol) spune GitHub-ului să servească fișierul exact cum este. Dacă este deja în depozit, nu trebuie încărcat din nou.
-
-## Pasul următor: versiunea cu server
-
-Pentru lansare reală, partea de interfață de aici se păstrează, iar logica se mută pe server: Next.js, PostgreSQL, plăți Stripe cu webhook, verificarea rolurilor pe server, emailuri și blocare IP reală.
+**Niciodată** chei, parole sau tokenuri în acest depozit: este public. Ele stau doar în variabilele serverului.
